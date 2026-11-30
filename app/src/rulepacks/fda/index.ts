@@ -3,6 +3,7 @@
 // Drug CGMP Inspection" (6 Mar 2026). 15 business days: Federal Register 2009 (E9-19107), restated in the 2026 draft.
 
 import { parseLongDate } from '../../core/businessDays';
+import { firstSentence } from '../../core/text';
 import type { EvidenceProfile, Observation, ParsedLetter, ResponseSection, RulePack } from '../../core/rulepack';
 
 // US federal holidays (observed dates), 2025–2027.
@@ -78,10 +79,6 @@ function citationsIn(s: string): string[] {
   return [...s.matchAll(/21 CFR\s+(\d+\.\d+(?:\([a-z0-9]+\))*)/gi)].map((m) => `21 CFR ${m[1]}`);
 }
 
-function firstSentence(s: string): string {
-  const m = s.match(/^(.+?[.!?])(\s|$)/);
-  return (m ? m[1] : s).trim();
-}
 
 function isSectionHeading(line: string): boolean {
   return line.length > 0 && line.length < 70 && !/[.:;,]$/.test(line) && /^[A-Z]/.test(line) && !/^o\s/.test(line);

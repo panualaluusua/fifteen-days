@@ -19,3 +19,16 @@ Scope is locked on 7 Dec. Anything new goes below, not into a slice.
   every SOP version looks back-dated (`EFFECTIVE_BEFORE_RECORDED`) and case 7 cannot be shown live. Intended
   record date is in each version message ("recorded YYYY-MM-DD"). Decide in slice 1: read the record date
   from the version message for demo pages, or accept the warning on live data.
+
+## Added 30 Nov 2026 (overnight build, Claude Code)
+- **Duplicate seed records QE-15..QE-21** in Jira (seed idempotency bug, fixed). Delete them before the demo
+  (needs Panu's OK: permanent delete).
+- **Marketplace bonus vs. app compatibility:** an app that is Confluence-required + Jira-optional can only be listed
+  as a *paid* app. Decide: paid listing, or split into a Confluence-only app (no Jira writes).
+- **Countdown for the demo:** the public letter is dated 2 Nov 2026, so on demo day it shows "late". Options: a
+  "received on" date field in the Workbench, or demo with a synthetic Form 483 dated close to the recording.
+- **Teamwork Graph** (bonus): not started; see slice 1 plan for the timebox.
+- **`app.rovo` metadata** required for `rovo:mcp` apps from 5 Jan 2027; add before submission.
+- **Evidence precision:** observation 1 lists six SOPs (CAPA, process validation as well as OOS). Fine for a demo;
+  later rank SOPs by keyword hits and show the top three.
+- **Effectiveness checks / root cause** are always human gaps; a later version could read them from linked CAPA fields.

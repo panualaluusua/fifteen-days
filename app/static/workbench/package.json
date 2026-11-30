@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
-    "dev": "vite"
+    "dev": "vite",
+    "preview:mock": "vite --mode mock --port 5199 --strictPort"
   },
   "dependencies": {
     "@forge/bridge": "^7.4.0",

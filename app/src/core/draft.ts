@@ -3,6 +3,7 @@
 // marker "[GAP: ...]" that a person must replace before the observation can be approved.
 
 import { addBusinessDays, addCalendarDays } from './businessDays';
+import { firstSentence } from './text';
 import type { EvidenceItem, EvidenceMap } from './evidence';
 import type { Observation, ParsedLetter, ResponseSection, RulePack } from './rulepack';
 
@@ -71,10 +72,6 @@ function itemLine(i: EvidenceItem): string {
   return `${i.id}${i.date ? ` (${i.date}, ${status})` : ` (${status})`}: ${i.title}. [${i.id}]`;
 }
 
-function firstSentence(s: string, max = 220): string {
-  const one = s.replace(/\s+/g, ' ').trim().match(/^(.+?[.!?])(\s|$)/)?.[1] ?? s.trim();
-  return one.length > max ? `${one.slice(0, max - 1)}…` : one;
-}
 
 function sectionDraft(
   sec: ResponseSection,
@@ -120,7 +117,7 @@ export function proposeCommitments(
   const out: Commitment[] = obs.requestedActions.map((a, i) => ({
     id: `${obs.number}.${i + 1}`,
     observationNumber: obs.number,
-    text: firstSentence(a),
+    text: firstSentence(a, 220),
     source: 'requested-action' as const,
     dueDate: addCalendarDays(responseDue, 60),
     status: 'proposed' as const,

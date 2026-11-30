@@ -48,3 +48,21 @@ export function adfToText(node: unknown): string {
   if (top.length) lines.unshift(top.join(''));
   return lines.join('\n');
 }
+
+const ABBREVIATIONS = /(?:\b(?:U\.S|e\.g|i\.e|etc|vs|No|Inc|Ltd|Co|Dr|Mr|Ms|Mrs|approx)|\b[A-Z])$/;
+
+/** First sentence, not fooled by abbreviations such as "U.S." or "e.g."; trimmed to max characters. */
+export function firstSentence(s: string, max = Infinity): string {
+  const t = s.replace(/\s+/g, ' ').trim();
+  const re = /[.!?](?=\s+[A-Z(“"]|$)/g;
+  let m: RegExpExecArray | null;
+  let end = t.length;
+  while ((m = re.exec(t))) {
+    if (!ABBREVIATIONS.test(t.slice(0, m.index))) {
+      end = m.index + 1;
+      break;
+    }
+  }
+  const one = t.slice(0, end);
+  return one.length > max ? `${one.slice(0, max - 1)}…` : one;
+}

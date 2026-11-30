@@ -58,4 +58,5 @@ const d = await draftResponse(p, pageId, null);
 if (!d.ok) throw new Error(d.error);
 console.log(`due ${d.value.draft!.responseDue}; commitments ${d.value.draft!.commitments.length}; ${Date.now() - t0} ms`);
 writeFileSync('../evals/out-live-draft.json', JSON.stringify(d.value.draft, null, 2));
+writeFileSync('static/workbench/dev/case.json', JSON.stringify(d.value, null, 2));
 console.log(d.value.draft!.observations[0].sections.map((s) => `--- ${s.title}\n${s.text}`).join('\n'));

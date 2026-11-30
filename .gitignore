@@ -6,3 +6,4 @@ node_modules/
 app/dist/
 app/coverage/
 app/static/workbench/build/
+app/static/workbench/dev/case.json
