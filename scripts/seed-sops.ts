@@ -104,6 +104,33 @@ const SOPS: Sop[] = [
     purpose: 'Describes calibration of measuring equipment.',
     revs: [{ recorded: '2025-08-01', version: '1.0', effective: '2025-08-15', status: 'Effective' }],
   },
+  // Slice 3 demo: procedures behind the warning-letter observations (inspection 11–18 May 2026).
+  {
+    sopId: 'SOP-031', title: 'SOP-031 Out-of-specification (OOS) investigation',
+    purpose: 'Describes the investigation of out-of-specification (OOS) and out-of-trend laboratory results, phase I laboratory investigation and phase II full-scale investigation, and the link to deviation and CAPA.',
+    revs: [
+      { recorded: '2024-08-20', version: '1.0', effective: '2024-09-01', status: 'Effective', note: 'Phase I laboratory investigation only. An OOS may be invalidated when an assignable laboratory cause is suspected.' },
+      { recorded: '2026-06-24', version: '2.0', effective: '2026-07-01', status: 'Effective', note: 'An OOS is invalidated only with conclusive evidence of laboratory error. When no laboratory cause is confirmed, the investigation is extended to manufacturing (phase II). QA approves every invalidation.' },
+    ],
+  },
+  {
+    sopId: 'SOP-045', title: 'SOP-045 CAPA management',
+    purpose: 'Describes corrective and preventive action (CAPA): initiation from deviations, OOS investigations and complaints, root cause analysis, action plan, and effectiveness check.',
+    revs: [{ recorded: '2025-01-05', version: '1.0', effective: '2025-01-15', status: 'Effective', note: 'Every CAPA has an owner, a due date and an effectiveness check defined at approval.' }],
+  },
+  {
+    sopId: 'SOP-050', title: 'SOP-050 Process validation and continued process verification',
+    purpose: 'Describes process validation: process design, process performance qualification (PPQ) batches, acceptance criteria, and continued process verification of production batches.',
+    revs: [
+      { recorded: '2023-05-20', version: '1.0', effective: '2023-06-01', status: 'Effective', note: 'Three PPQ batches; report approved by QA.' },
+      { recorded: '2025-11-18', version: '2.0', effective: '2025-12-01', status: 'Effective', note: 'A PPQ batch with a confirmed OOS result fails the PPQ; the report cannot be approved until the root cause is resolved.' },
+    ],
+  },
+  {
+    sopId: 'SOP-022', title: 'SOP-022 GMP training management',
+    purpose: 'Describes GMP training: training matrix, training on new procedure versions before use, and training records.',
+    revs: [{ recorded: '2024-01-02', version: '1.0', effective: '2024-01-10', status: 'Effective', note: 'Staff are trained on a new procedure version before it becomes effective.' }],
+  },
   {
     sopId: 'SOP-070', title: 'SOP-070 Equipment calibration (old copy)',
     purpose: 'Duplicate page with the same SOP ID (ambiguous case).',

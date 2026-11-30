@@ -1,0 +1,47 @@
+{
+  "_about": "Evaluation set for slice 2 (splitObservations). Letters are public FDA warning letters (US government works) downloaded 30 Nov 2026 from fda.gov; text extracted with tools in this folder. Expected values were checked by reading each letter.",
+  "letters": [
+    {
+      "file": "letters/lgm-pharma-solutions-llc-736085-11022026.txt",
+      "kind": "warning-letter",
+      "reference": "320-27-18",
+      "letterDate": "2026-11-02",
+      "establishmentId": "3017140477",
+      "inspectionStart": "2026-05-11",
+      "inspectionEnd": "2026-05-18",
+      "observations": [
+        { "number": 1, "citations": ["21 CFR 211.192"], "findingType": "investigation", "requestedActions": 3 },
+        { "number": 2, "citations": ["21 CFR 211.100(a)"], "findingType": "production-process", "requestedActions": 3 }
+      ]
+    },
+    {
+      "file": "letters/alkem-laboratories-limited-736113-11182026.txt",
+      "kind": "warning-letter",
+      "reference": "320-27-25",
+      "letterDate": "2026-11-18",
+      "establishmentId": "3006370524",
+      "inspectionStart": "2026-04-20",
+      "inspectionEnd": "2026-05-01",
+      "observations": [
+        { "number": 1, "citations": ["21 CFR 211.192"], "findingType": "investigation", "requestedActions": 5 },
+        { "number": 2, "citations": ["21 CFR 211.100(a)"], "findingType": "production-process", "requestedActions": 3 },
+        { "number": 3, "citations": ["21 CFR 211.67(b)"], "findingType": "equipment-cleaning", "requestedActions": 1 }
+      ]
+    },
+    {
+      "file": "letters/natural-essentials-inc-738543-11102026.txt",
+      "kind": "warning-letter",
+      "reference": "320-27-22",
+      "letterDate": "2026-11-10",
+      "establishmentId": "1520307",
+      "inspectionStart": "2026-06-22",
+      "inspectionEnd": "2026-06-26",
+      "observations": [
+        { "number": 1, "citations": ["21 CFR 211.192"], "findingType": "investigation", "requestedActions": 3 },
+        { "number": 2, "citations": ["21 CFR 211.160(b)"], "findingType": "laboratory", "requestedActions": 5 },
+        { "number": 3, "citations": ["21 CFR 211.84(d)(1)"], "findingType": "materials", "requestedActions": 3 },
+        { "number": 4, "citations": ["21 CFR 211.194(a)"], "findingType": "records-data", "requestedActions": 2 }
+      ]
+    }
+  ]
+}

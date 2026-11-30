@@ -1,0 +1,26 @@
+DEPARTMENT OF HEALTH AND HUMAN SERVICES
+FOOD AND DRUG ADMINISTRATION
+DATE(S) OF INSPECTION
+03/09/2026-03/13/2026*
+FEI NUMBER
+9990001
+NAME AND TITLE OF INDIVIDUAL TO WHOM REPORT ISSUED
+Synthetic Example, Head of Quality
+FIRM NAME
+Aurora Tablets Oy (synthetic demo firm)
+
+This document lists observations made by the FDA representative(s) during the inspection of your facility.
+
+DURING AN INSPECTION OF YOUR FIRM WE OBSERVED:
+
+OBSERVATION 1
+Procedures for the investigation of out-of-specification results were not followed. Specifically, deviation DEV-1007 for an out-of-specification dissolution result was closed without a documented root cause.
+
+OBSERVATION 2
+Employees engaged in packaging operations did not receive training in the current version of the line clearance procedure before performing the operation.
+
+OBSERVATION 3
+The visitor log at the main entrance was not reviewed.
+
+*DATES OF INSPECTION
+03/09/2026(Mon),03/10/2026(Tue),03/11/2026(Wed),03/12/2026(Thu),03/13/2026(Fri)
