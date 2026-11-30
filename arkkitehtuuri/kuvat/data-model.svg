@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 830" width="1600" height="830" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="1600" height="830" fill="#FFFFFF"/>
+<text x="60.0" y="46.0" font-size="26" font-weight="700" fill="#1B1B1F" text-anchor="start">Fifteen Days – data model</text>
+<text x="60.0" y="72.0" font-size="15" font-weight="400" fill="#4A4A52" text-anchor="start">Concepts and relations. Core: a finding points to the SOP version that was in force on the finding date (bi-temporal).</text>
+<rect x="60.0" y="190.0" width="1480.0" height="150.0" rx="16" fill="#FFFFFF" stroke="#FF5F46" stroke-width="1.8"/>
+<text x="78.0" y="214.0" font-size="12" font-weight="700" fill="#E8432E" text-anchor="start">INSPECTION AND RESPONSE (created and stored by the app)</text>
+<rect x="60.0" y="390.0" width="1480.0" height="150.0" rx="16" fill="#FAFAFA" stroke="#8A9AA6" stroke-width="1.8"/>
+<text x="78.0" y="414.0" font-size="12" font-weight="700" fill="#8A9AA6" text-anchor="start">SOURCE DATA: CONFLUENCE AND JIRA (read by the app)</text>
+<rect x="60.0" y="600.0" width="780.0" height="150.0" rx="16" fill="#FFFFFF" stroke="#FF5F46" stroke-width="1.8"/>
+<text x="78.0" y="624.0" font-size="12" font-weight="700" fill="#E8432E" text-anchor="start">TRACEABILITY AND PEOPLE</text>
+<rect x="1294.7" y="118.0" width="150.6" height="44.0" rx="22.0" fill="#FF5F46" stroke="none" stroke-width="1.6"/>
+<text x="1370.0" y="146.5" font-size="18" font-weight="600" fill="#FFFFFF" text-anchor="middle">QA lead</text>
+<rect x="180.0" y="230.0" width="240.0" height="80.0" rx="12" fill="#FFFFFF" stroke="#FF5F46" stroke-width="1.8"/>
+<text x="192.0" y="248.0" font-size="11" font-weight="700" fill="#E8432E" text-anchor="start">Confluence page</text>
+<text x="192.0" y="274.0" font-size="15" font-weight="700" fill="#1B1B1F" text-anchor="start">Inspection</text>
+<text x="192.0" y="294.0" font-size="12" font-weight="400" fill="#4A4A52" text-anchor="start">[FEI, date, 483 / WL]</text>
+<rect x="520.0" y="230.0" width="240.0" height="80.0" rx="12" fill="#FFFFFF" stroke="#FF5F46" stroke-width="1.8"/>
+<text x="532.0" y="248.0" font-size="11" font-weight="700" fill="#E8432E" text-anchor="start">Forge Storage</text>
+<text x="532.0" y="274.0" font-size="15" font-weight="700" fill="#1B1B1F" text-anchor="start">Finding</text>
+<text x="532.0" y="294.0" font-size="12" font-weight="400" fill="#4A4A52" text-anchor="start">[no., type, finding date]</text>
+<rect x="860.0" y="230.0" width="240.0" height="80.0" rx="12" fill="#FFFFFF" stroke="#FF5F46" stroke-width="1.8"/>
+<text x="872.0" y="248.0" font-size="11" font-weight="700" fill="#E8432E" text-anchor="start">FDA 2026</text>
+<text x="872.0" y="274.0" font-size="15" font-weight="700" fill="#1B1B1F" text-anchor="start">Response part</text>
+<text x="872.0" y="294.0" font-size="12" font-weight="400" fill="#4A4A52" text-anchor="start">[4 parts · covered / gap]</text>
+<rect x="1250.0" y="230.0" width="240.0" height="80.0" rx="12" fill="#FFFFFF" stroke="#FF5F46" stroke-width="1.8"/>
+<text x="1262.0" y="248.0" font-size="11" font-weight="700" fill="#E8432E" text-anchor="start">Jira issue</text>
+<text x="1262.0" y="274.0" font-size="15" font-weight="700" fill="#1B1B1F" text-anchor="start">Commitment</text>
+<text x="1262.0" y="294.0" font-size="12" font-weight="400" fill="#4A4A52" text-anchor="start">[Jira task, owner, due]</text>
+<rect x="180.0" y="430.0" width="240.0" height="80.0" rx="12" fill="#FFFFFF" stroke="#8A9AA6" stroke-width="1.8"/>
+<text x="192.0" y="448.0" font-size="11" font-weight="700" fill="#8A9AA6" text-anchor="start">Confluence page</text>
+<text x="192.0" y="474.0" font-size="15" font-weight="700" fill="#1B1B1F" text-anchor="start">SOP</text>
+<text x="192.0" y="494.0" font-size="12" font-weight="400" fill="#4A4A52" text-anchor="start">[SOP-ID, owner]</text>
+<rect x="520.0" y="430.0" width="240.0" height="80.0" rx="12" fill="#FFFFFF" stroke="#8A9AA6" stroke-width="1.8"/>
+<text x="532.0" y="448.0" font-size="11" font-weight="700" fill="#8A9AA6" text-anchor="start">page properties</text>
+<text x="532.0" y="474.0" font-size="15" font-weight="700" fill="#1B1B1F" text-anchor="start">SOP version</text>
+<text x="532.0" y="494.0" font-size="12" font-weight="400" fill="#4A4A52" text-anchor="start">[version, effective, superseded]</text>
+<rect x="860.0" y="430.0" width="240.0" height="80.0" rx="12" fill="#FFFFFF" stroke="#8A9AA6" stroke-width="1.8"/>
+<text x="872.0" y="448.0" font-size="11" font-weight="700" fill="#8A9AA6" text-anchor="start">Jira issue</text>
+<text x="872.0" y="474.0" font-size="15" font-weight="700" fill="#1B1B1F" text-anchor="start">Deviation</text>
+<text x="872.0" y="494.0" font-size="12" font-weight="400" fill="#4A4A52" text-anchor="start">[event date, status]</text>
+<rect x="1250.0" y="430.0" width="240.0" height="80.0" rx="12" fill="#FFFFFF" stroke="#8A9AA6" stroke-width="1.8"/>
+<text x="1262.0" y="448.0" font-size="11" font-weight="700" fill="#8A9AA6" text-anchor="start">Jira issue</text>
+<text x="1262.0" y="474.0" font-size="15" font-weight="700" fill="#1B1B1F" text-anchor="start">CAPA</text>
+<text x="1262.0" y="494.0" font-size="12" font-weight="400" fill="#4A4A52" text-anchor="start">[status, effectiveness]</text>
+<rect x="180.0" y="640.0" width="240.0" height="80.0" rx="12" fill="#FFFFFF" stroke="#8A9AA6" stroke-width="1.8"/>
+<text x="192.0" y="684.0" font-size="15" font-weight="700" fill="#1B1B1F" text-anchor="start">Person</text>
+<text x="192.0" y="704.0" font-size="12" font-weight="400" fill="#4A4A52" text-anchor="start">[Atlassian user / TWG]</text>
+<rect x="520.0" y="640.0" width="240.0" height="80.0" rx="12" fill="#FFFFFF" stroke="#FF5F46" stroke-width="1.8"/>
+<text x="532.0" y="658.0" font-size="11" font-weight="700" fill="#E8432E" text-anchor="start">Forge Storage</text>
+<text x="532.0" y="684.0" font-size="15" font-weight="700" fill="#1B1B1F" text-anchor="start">Evidence link</text>
+<text x="532.0" y="704.0" font-size="12" font-weight="400" fill="#4A4A52" text-anchor="start">[source URL, version, fetched]</text>
+<path d="M1370.0,162.0 L1370.0,230.0" fill="none" stroke="#FF5F46" stroke-width="3"/>
+<path d="M1363.0,219.0 L1370.0,230.0 L1377.0,219.0" fill="none" stroke="#FF5F46" stroke-width="3"/>
+<path d="M420.0,270.0 L520.0,270.0" fill="none" stroke="#FF5F46" stroke-width="2"/>
+<path d="M509.0,277.0 L520.0,270.0 L509.0,263.0" fill="none" stroke="#FF5F46" stroke-width="2"/>
+<path d="M760.0,270.0 L860.0,270.0" fill="none" stroke="#FF5F46" stroke-width="2"/>
+<path d="M849.0,277.0 L860.0,270.0 L849.0,263.0" fill="none" stroke="#FF5F46" stroke-width="2"/>
+<path d="M1100.0,270.0 L1250.0,270.0" fill="none" stroke="#FF5F46" stroke-width="3"/>
+<path d="M1239.0,277.0 L1250.0,270.0 L1239.0,263.0" fill="none" stroke="#FF5F46" stroke-width="3"/>
+<path d="M640.0,310.0 L640.0,430.0" fill="none" stroke="#FF5F46" stroke-width="3"/>
+<path d="M633.0,419.0 L640.0,430.0 L647.0,419.0" fill="none" stroke="#FF5F46" stroke-width="3"/>
+<path d="M420.0,470.0 L520.0,470.0" fill="none" stroke="#FF5F46" stroke-width="2"/>
+<path d="M509.0,477.0 L520.0,470.0 L509.0,463.0" fill="none" stroke="#FF5F46" stroke-width="2"/>
+<path d="M760.0,310.0 L860.0,430.0" fill="none" stroke="#FF5F46" stroke-width="2"/>
+<path d="M847.6,426.0 L860.0,430.0 L858.3,417.1" fill="none" stroke="#FF5F46" stroke-width="2"/>
+<path d="M1100.0,470.0 L1250.0,470.0" fill="none" stroke="#FF5F46" stroke-width="2"/>
+<path d="M1239.0,477.0 L1250.0,470.0 L1239.0,463.0" fill="none" stroke="#FF5F46" stroke-width="2"/>
+<path d="M1370.0,310.0 L1370.0,430.0" fill="none" stroke="#8A9AA6" stroke-width="2" stroke-dasharray="6,4"/>
+<path d="M1363.0,419.0 L1370.0,430.0 L1377.0,419.0" fill="none" stroke="#8A9AA6" stroke-width="2"/>
+<path d="M860.0,310.0 L760.0,640.0" fill="none" stroke="#FF5F46" stroke-width="2"/>
+<path d="M756.5,627.4 L760.0,640.0 L769.9,631.5" fill="none" stroke="#FF5F46" stroke-width="2"/>
+<path d="M640.0,640.0 L640.0,510.0" fill="none" stroke="#FF5F46" stroke-width="2"/>
+<path d="M647.0,521.0 L640.0,510.0 L633.0,521.0" fill="none" stroke="#FF5F46" stroke-width="2"/>
+<path d="M300.0,640.0 L300.0,510.0" fill="none" stroke="#FF5F46" stroke-width="2"/>
+<path d="M307.0,521.0 L300.0,510.0 L293.0,521.0" fill="none" stroke="#FF5F46" stroke-width="2"/>
+<rect x="1373.0" y="187.0" width="63.2" height="18" fill="#FFFFFF" opacity="0.92"/>
+<text x="1378.0" y="200.0" font-size="13" font-weight="700" fill="#E8432E" text-anchor="start">approves</text>
+<rect x="424.1" y="251.0" width="91.8" height="17" fill="#FFFFFF" opacity="0.92"/>
+<text x="470.0" y="263.0" font-size="12" font-weight="500" fill="#1B1B1F" text-anchor="middle">contains 1..n</text>
+<rect x="783.9" y="251.0" width="52.2" height="17" fill="#FFFFFF" opacity="0.92"/>
+<text x="810.0" y="263.0" font-size="12" font-weight="500" fill="#1B1B1F" text-anchor="middle">4 parts</text>
+<rect x="1096.9" y="250.0" width="156.2" height="18" fill="#FFFFFF" opacity="0.92"/>
+<text x="1175.0" y="263.0" font-size="13" font-weight="700" fill="#E8432E" text-anchor="middle">created when approved</text>
+<rect x="643.0" y="361.0" width="77.5" height="18" fill="#FFFFFF" opacity="0.92"/>
+<text x="648.0" y="374.0" font-size="13" font-weight="700" fill="#E8432E" text-anchor="start">valid then</text>
+<rect x="424.1" y="451.0" width="91.8" height="17" fill="#FFFFFF" opacity="0.92"/>
+<text x="470.0" y="463.0" font-size="12" font-weight="500" fill="#1B1B1F" text-anchor="middle">versions 1..n</text>
+<rect x="783.9" y="362.0" width="52.2" height="17" fill="#FFFFFF" opacity="0.92"/>
+<text x="810.0" y="374.0" font-size="12" font-weight="500" fill="#1B1B1F" text-anchor="middle">related</text>
+<rect x="1145.6" y="451.0" width="58.8" height="17" fill="#FFFFFF" opacity="0.92"/>
+<text x="1175.0" y="463.0" font-size="12" font-weight="500" fill="#1B1B1F" text-anchor="middle">leads to</text>
+<rect x="1373.0" y="362.0" width="85.2" height="17" fill="#FFFFFF" opacity="0.92"/>
+<text x="1378.0" y="374.0" font-size="12" font-weight="500" fill="#8A9AA6" text-anchor="start">done as CAPA</text>
+<rect x="780.6" y="467.0" width="58.8" height="17" fill="#FFFFFF" opacity="0.92"/>
+<text x="810.0" y="479.0" font-size="12" font-weight="500" fill="#1B1B1F" text-anchor="middle">based on</text>
+<rect x="643.0" y="567.0" width="91.8" height="17" fill="#FFFFFF" opacity="0.92"/>
+<text x="648.0" y="579.0" font-size="12" font-weight="500" fill="#1B1B1F" text-anchor="start">cites version</text>
+<rect x="303.0" y="567.0" width="32.4" height="17" fill="#FFFFFF" opacity="0.92"/>
+<text x="308.0" y="579.0" font-size="12" font-weight="500" fill="#1B1B1F" text-anchor="start">owns</text>
+<text x="60.0" y="772.0" font-size="12" font-weight="400" fill="#8A9AA6" text-anchor="start">Bi-temporal: the SOP version's validity (Effective / Superseded Date in Confluence page properties) is the source of truth. Confluence version history only tells when it was saved.</text>
+<text x="60.0" y="790.0" font-size="12" font-weight="400" fill="#8A9AA6" text-anchor="start">Lookup rule: the version where effective ≤ finding date &lt; superseded. If no version matches, it is shown as a gap, never guessed.</text>
+<text x="60.0" y="808.0" font-size="12" font-weight="400" fill="#8A9AA6" text-anchor="start">Response parts follow FDA draft guidance (6 Mar 2026): correction, root cause, scope and retrospective, CAPA and effectiveness. A person also owns the commitments.</text>
+</svg>

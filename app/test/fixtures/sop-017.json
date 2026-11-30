@@ -1,0 +1,32 @@
+[
+  {
+    "pageId": "1017",
+    "title": "SOP-017 Line clearance",
+    "revisions": [
+      {
+        "confluenceVersion": 1,
+        "recordedAt": "2024-05-02T09:00:00Z",
+        "props": {
+          "sopId": "SOP-017",
+          "version": "1.0",
+          "effectiveDate": "2024-05-15",
+          "status": "Effective",
+          "retiredDate": null,
+          "owner": "712020:demo-owner"
+        }
+      },
+      {
+        "confluenceVersion": 2,
+        "recordedAt": "2026-04-01T09:00:00Z",
+        "props": {
+          "sopId": "SOP-017",
+          "version": "1.0",
+          "effectiveDate": "2024-05-15",
+          "status": "Retired",
+          "retiredDate": "2026-04-01",
+          "owner": "712020:demo-owner"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "pageId": "1070",
+    "title": "SOP-070 Equipment calibration",
+    "revisions": [
+      {
+        "confluenceVersion": 1,
+        "recordedAt": "2025-08-01T09:00:00Z",
+        "props": {
+          "sopId": "SOP-070",
+          "version": "1.0",
+          "effectiveDate": "2025-08-15",
+          "status": "Effective",
+          "retiredDate": null,
+          "owner": "712020:demo-owner"
+        }
+      }
+    ]
+  },
+  {
+    "pageId": "1071",
+    "title": "SOP-070 Equipment calibration (old copy)",
+    "revisions": [
+      {
+        "confluenceVersion": 1,
+        "recordedAt": "2025-08-02T09:00:00Z",
+        "props": {
+          "sopId": "SOP-070",
+          "version": "1.0",
+          "effectiveDate": "2025-08-15",
+          "status": "Effective",
+          "retiredDate": null,
+          "owner": "712020:demo-owner"
+        }
+      }
+    ]
+  }
+]

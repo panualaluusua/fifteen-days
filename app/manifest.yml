@@ -1,0 +1,52 @@
+modules:
+  rovo:agent:
+    - key: fifteen-days-agent
+      name: Fifteen Days
+      description: Helps a pharma quality team answer an FDA Form 483. Slice 1 finds which SOP version was in force on a date.
+      prompt: resource:prompts;agent.md
+      conversationStarters:
+        - Which version of SOP-042 was in force on 12 March 2026?
+        - Was SOP-017 still in force on 1 May 2026?
+      actions:
+        - sop-version-at
+  action:
+    - key: sop-version-at
+      name: SOP version at date
+      function: sopVersionAt
+      actionVerb: GET
+      description: >
+        Returns the SOP version that was in force on a given date, with its validity period, the
+        Confluence page version it comes from and a link to it. Returns a gap with a reason instead
+        of guessing when no version can be determined.
+      inputs:
+        sopId:
+          title: SOP id
+          type: string
+          required: true
+          description: The SOP identifier, for example SOP-042.
+        date:
+          title: Date
+          type: string
+          required: true
+          description: The date to check, as an ISO date YYYY-MM-DD. Convert any other date format before calling.
+  rovo:mcp:
+    - key: fifteen-days-mcp
+      name: Fifteen Days
+      tools:
+        - sop-version-at
+  function:
+    - key: sopVersionAt
+      handler: index.sopVersionAt
+resources:
+  - key: prompts
+    path: prompts
+app:
+  runtime:
+    name: nodejs22.x
+    memoryMB: 256
+    architecture: arm64
+permissions:
+  scopes:
+    - read:page:confluence
+    - search:confluence
+    - storage:app
