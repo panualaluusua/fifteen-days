@@ -23,6 +23,9 @@ export interface ResponseCase {
   id: string; // = letter page id
   rulePack: string;
   letterSource: Citation;
+  /** Page title of the letter and site base URL (for Jira browse links). */
+  title?: string;
+  siteUrl?: string;
   letter: ParsedLetter;
   createdAt: string;
   evidence: Record<number, EvidenceMap>;

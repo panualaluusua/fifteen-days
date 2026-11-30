@@ -5,3 +5,4 @@ node_modules/
 .claude/settings.local.json
 app/dist/
 app/coverage/
+app/static/workbench/build/

@@ -1,0 +1,420 @@
+{
+  "responseDue": "2026-11-24",
+  "documentSections": [
+    {
+      "key": "cover",
+      "title": "Cover letter and table of contents",
+      "guidance": "One comprehensive response. Identify the establishment (FEI) and reference number; list contents.",
+      "text": "Response to warning letter (reference 320-27-18, dated 2026-11-02), establishment 3017140477. [Inspection May 2026: FDA warning letter 320-27-18 (public example) (v2)]\nContents:\n- Executive summary\n- Observation 1: Investigations (deviations, OOS, complaints)\n- Observation 2: Production and process control",
+      "citations": [
+        {
+          "id": "page:655382",
+          "label": "Inspection May 2026: FDA warning letter 320-27-18 (public example) (v2)",
+          "url": "https://panu-codegeist.atlassian.net/wiki/pages/viewpage.action?pageId=655382&pageVersion=2",
+          "confluenceVersion": 2
+        }
+      ]
+    },
+    {
+      "key": "summary",
+      "title": "Executive summary",
+      "guidance": "Summarise each observation, the overall approach, and commitments with dates. Signed by senior management.",
+      "text": "This response addresses 2 observation(s) and makes 8 commitment(s), the last due 2027-01-23.\n[GAP: Summary of the overall approach, signed by senior management.]",
+      "citations": []
+    }
+  ],
+  "observations": [
+    {
+      "number": 1,
+      "title": "Your firm failed to thoroughly investigate any unexplained discrepancy or failure of a batch or any of its components to meet any of its specifications, whether or not the batch has already been distributed (21 CFR 211.192).",
+      "citations": [
+        "21 CFR 211.192"
+      ],
+      "findingTypeLabel": "Investigations (deviations, OOS, complaints)",
+      "sections": [
+        {
+          "key": "investigation",
+          "title": "Investigation and scope",
+          "guidance": "What was investigated, how far it was extended (other batches, products, sites, time period).",
+          "text": "SOP-045 version 1.0 was in force on the finding date (effective 2025-01-15). [SOP-045 v1.0]\nSOP-050 version 2.0 was in force on the finding date (effective 2025-12-01). [SOP-050 v2.0]\nSOP-031 version 1.0 was in force on the finding date (effective 2024-09-01, superseded 2026-07-01). [SOP-031 v1.0]\nSOP-042 version 3.0 was in force on the finding date (effective 2026-02-01, superseded 2026-06-15). [SOP-042 v3.0]\nQE-1 (2026-01-14, closed): OOS assay at 6-month stability, Tablet A 10 mg batch AT-2511. [QE-1]\nQE-2 (2026-04-09, open): OOS assay at 9-month stability, Tablet A 10 mg batch AT-2511. [QE-2]\nQE-16 (2026-03-02, closed): Invalidated OOS without documented laboratory root cause, impurity test batch AT-2603. [QE-16]\nQE-4 (2026-03-02, closed): Invalidated OOS without documented laboratory root cause, impurity test batch AT-2603. [QE-4]\nQE-17 (2026-02-18, closed): Deviation: granulation time exceeded validated range, batch AT-2602. [QE-17]\nQE-5 (2026-02-18, closed): Deviation: granulation time exceeded validated range, batch AT-2602. [QE-5]\nQE-15 (2025-10-22, closed): OOS dissolution on PPQ batch PV-03, Tablet A 10 mg. [QE-15]\nQE-3 (2025-10-22, closed): OOS dissolution on PPQ batch PV-03, Tablet A 10 mg. [QE-3]\nQE-18 (2026-03-20, closed): Complaint: broken tablets in blister, Tablet A 10 mg lot AT-2509. [QE-18]\nQE-6 (2026-03-20, closed): Complaint: broken tablets in blister, Tablet A 10 mg lot AT-2509. [QE-6]\nQE-10 (2025-11-05, closed): PPQ report Tablet A 10 mg approved with one OOS PPQ batch. [QE-10]",
+          "citations": [
+            {
+              "id": "SOP-045",
+              "label": "SOP-045 v1.0",
+              "url": "https://panu-codegeist.atlassian.net/wiki/pages/viewpage.action?pageId=98323&pageVersion=1",
+              "version": "1.0",
+              "confluenceVersion": 1
+            },
+            {
+              "id": "SOP-050",
+              "label": "SOP-050 v2.0",
+              "url": "https://panu-codegeist.atlassian.net/wiki/pages/viewpage.action?pageId=720897&pageVersion=2",
+              "version": "2.0",
+              "confluenceVersion": 2
+            },
+            {
+              "id": "SOP-031",
+              "label": "SOP-031 v1.0",
+              "url": "https://panu-codegeist.atlassian.net/wiki/pages/viewpage.action?pageId=688130&pageVersion=1",
+              "version": "1.0",
+              "confluenceVersion": 1
+            },
+            {
+              "id": "SOP-042",
+              "label": "SOP-042 v3.0",
+              "url": "https://panu-codegeist.atlassian.net/wiki/pages/viewpage.action?pageId=327709&pageVersion=4",
+              "version": "3.0",
+              "confluenceVersion": 4
+            },
+            {
+              "id": "QE-1",
+              "label": "QE-1",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-1"
+            },
+            {
+              "id": "QE-2",
+              "label": "QE-2",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-2"
+            },
+            {
+              "id": "QE-16",
+              "label": "QE-16",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-16"
+            },
+            {
+              "id": "QE-4",
+              "label": "QE-4",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-4"
+            },
+            {
+              "id": "QE-17",
+              "label": "QE-17",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-17"
+            },
+            {
+              "id": "QE-5",
+              "label": "QE-5",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-5"
+            },
+            {
+              "id": "QE-15",
+              "label": "QE-15",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-15"
+            },
+            {
+              "id": "QE-3",
+              "label": "QE-3",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-3"
+            },
+            {
+              "id": "QE-18",
+              "label": "QE-18",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-18"
+            },
+            {
+              "id": "QE-6",
+              "label": "QE-6",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-6"
+            },
+            {
+              "id": "QE-10",
+              "label": "QE-10",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-10"
+            }
+          ]
+        },
+        {
+          "key": "root-cause",
+          "title": "Root cause",
+          "guidance": "Root cause supported by data. If not yet known, say so and give the date it will be.",
+          "text": "[GAP: State the root cause and the data that supports it, or the date by which it will be known.]",
+          "citations": []
+        },
+        {
+          "key": "risk-assessment",
+          "title": "Risk assessment",
+          "guidance": "Impact on product quality and patients for distributed and in-date product; market actions if any.",
+          "text": "[GAP: Assess the impact on distributed, in-date product and say whether a market action is needed.]",
+          "citations": []
+        },
+        {
+          "key": "corrections",
+          "title": "Corrections completed",
+          "guidance": "Immediate actions already taken, with evidence (procedure versions, records).",
+          "text": "SOP-031 was revised to version 2.0, effective 2026-07-01. [SOP-031 v2.0]\nSOP-042 was revised to version 4.0, effective 2026-06-15. [SOP-042 v4.0]\nQE-20 (2026-05-20, closed): CAPA-15: revise SOP-031 to extend OOS investigations to manufacturing. [QE-20]\nQE-8 (2026-05-20, closed): CAPA-15: revise SOP-031 to extend OOS investigations to manufacturing. [QE-8]\nQE-9 (2026-05-25, closed): CAPA-16: escalate critical deviations to QA head within 24 hours. [QE-9]",
+          "citations": [
+            {
+              "id": "SOP-031",
+              "label": "SOP-031 v2.0",
+              "url": "https://panu-codegeist.atlassian.net/wiki/pages/viewpage.action?pageId=688130&pageVersion=2",
+              "version": "2.0",
+              "confluenceVersion": 2
+            },
+            {
+              "id": "SOP-042",
+              "label": "SOP-042 v4.0",
+              "url": "https://panu-codegeist.atlassian.net/wiki/pages/viewpage.action?pageId=327709&pageVersion=5",
+              "version": "4.0",
+              "confluenceVersion": 5
+            },
+            {
+              "id": "QE-20",
+              "label": "QE-20",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-20"
+            },
+            {
+              "id": "QE-8",
+              "label": "QE-8",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-8"
+            },
+            {
+              "id": "QE-9",
+              "label": "QE-9",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-9"
+            }
+          ]
+        },
+        {
+          "key": "capa-plan",
+          "title": "CAPA plan",
+          "guidance": "Corrective and preventive actions with owner and completion date for each.",
+          "text": "QE-20 (2026-05-20, closed): CAPA-15: revise SOP-031 to extend OOS investigations to manufacturing. [QE-20]\nQE-8 (2026-05-20, closed): CAPA-15: revise SOP-031 to extend OOS investigations to manufacturing. [QE-8]\nQE-19 (2026-01-30, closed): CAPA-12: retrain QC analysts on OOS phase I investigation. [QE-19]\nQE-7 (2026-01-30, closed): CAPA-12: retrain QC analysts on OOS phase I investigation. [QE-7]\nQE-9 (2026-05-25, closed): CAPA-16: escalate critical deviations to QA head within 24 hours. [QE-9]\nCommitment 1.1 (due 2027-01-23): A comprehensive independent assessment of your laboratory practices, procedures, methods, equipment, documentation, and analyst competencies.\nCommitment 1.2 (due 2027-01-23): A retrospective, independent review of all invalidated OOS (including in-process and release/stability testing) results for drug products currently in the U.S.\nCommitment 1.3 (due 2027-01-23): A comprehensive review and remediation plan for your OOS result investigation systems.\nCommitment 1.4 (due 2026-12-24): Close QE-2: OOS assay at 9-month stability, Tablet A 10 mg batch AT-2511",
+          "citations": [
+            {
+              "id": "QE-20",
+              "label": "QE-20",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-20"
+            },
+            {
+              "id": "QE-8",
+              "label": "QE-8",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-8"
+            },
+            {
+              "id": "QE-19",
+              "label": "QE-19",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-19"
+            },
+            {
+              "id": "QE-7",
+              "label": "QE-7",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-7"
+            },
+            {
+              "id": "QE-9",
+              "label": "QE-9",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-9"
+            }
+          ]
+        },
+        {
+          "key": "effectiveness",
+          "title": "Effectiveness check",
+          "guidance": "How and when the effectiveness of the CAPA will be verified, with measurable criteria.",
+          "text": "[GAP: Define how and when effectiveness will be verified, with measurable criteria.]",
+          "citations": []
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Your firm failed to establish adequate written procedures for production and process control designed to assure that the drug products you manufacture have the identity, strength, quality, and purity they purport or are represented to possess (21 CFR 211.100(a)).",
+      "citations": [
+        "21 CFR 211.100(a)"
+      ],
+      "findingTypeLabel": "Production and process control",
+      "sections": [
+        {
+          "key": "investigation",
+          "title": "Investigation and scope",
+          "guidance": "What was investigated, how far it was extended (other batches, products, sites, time period).",
+          "text": "SOP-050 version 2.0 was in force on the finding date (effective 2025-12-01). [SOP-050 v2.0]\nQE-10 (2025-11-05, closed): PPQ report Tablet A 10 mg approved with one OOS PPQ batch. [QE-10]\nQE-2 (2026-04-09, open): OOS assay at 9-month stability, Tablet A 10 mg batch AT-2511. [QE-2]\nQE-15 (2025-10-22, closed): OOS dissolution on PPQ batch PV-03, Tablet A 10 mg. [QE-15]\nQE-3 (2025-10-22, closed): OOS dissolution on PPQ batch PV-03, Tablet A 10 mg. [QE-3]\nQE-1 (2026-01-14, closed): OOS assay at 6-month stability, Tablet A 10 mg batch AT-2511. [QE-1]\nQE-11 (2026-02-27, open): Annual process capability review Tablet A 10 mg 2025. [QE-11]\nQE-17 (2026-02-18, closed): Deviation: granulation time exceeded validated range, batch AT-2602. [QE-17]\nQE-5 (2026-02-18, closed): Deviation: granulation time exceeded validated range, batch AT-2602. [QE-5]\nQE-16 (2026-03-02, closed): Invalidated OOS without documented laboratory root cause, impurity test batch AT-2603. [QE-16]\nQE-4 (2026-03-02, closed): Invalidated OOS without documented laboratory root cause, impurity test batch AT-2603. [QE-4]\n[GAP: Missing evidence – SOP-017 Line clearance: Version in force on 2026-05-11 cannot be determined: AFTER_RETIRED.]",
+          "citations": [
+            {
+              "id": "SOP-050",
+              "label": "SOP-050 v2.0",
+              "url": "https://panu-codegeist.atlassian.net/wiki/pages/viewpage.action?pageId=720897&pageVersion=2",
+              "version": "2.0",
+              "confluenceVersion": 2
+            },
+            {
+              "id": "QE-10",
+              "label": "QE-10",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-10"
+            },
+            {
+              "id": "QE-2",
+              "label": "QE-2",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-2"
+            },
+            {
+              "id": "QE-15",
+              "label": "QE-15",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-15"
+            },
+            {
+              "id": "QE-3",
+              "label": "QE-3",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-3"
+            },
+            {
+              "id": "QE-1",
+              "label": "QE-1",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-1"
+            },
+            {
+              "id": "QE-11",
+              "label": "QE-11",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-11"
+            },
+            {
+              "id": "QE-17",
+              "label": "QE-17",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-17"
+            },
+            {
+              "id": "QE-5",
+              "label": "QE-5",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-5"
+            },
+            {
+              "id": "QE-16",
+              "label": "QE-16",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-16"
+            },
+            {
+              "id": "QE-4",
+              "label": "QE-4",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-4"
+            }
+          ]
+        },
+        {
+          "key": "root-cause",
+          "title": "Root cause",
+          "guidance": "Root cause supported by data. If not yet known, say so and give the date it will be.",
+          "text": "[GAP: State the root cause and the data that supports it, or the date by which it will be known.]",
+          "citations": []
+        },
+        {
+          "key": "risk-assessment",
+          "title": "Risk assessment",
+          "guidance": "Impact on product quality and patients for distributed and in-date product; market actions if any.",
+          "text": "[GAP: Assess the impact on distributed, in-date product and say whether a market action is needed.]",
+          "citations": []
+        },
+        {
+          "key": "corrections",
+          "title": "Corrections completed",
+          "guidance": "Immediate actions already taken, with evidence (procedure versions, records).",
+          "text": "QE-20 (2026-05-20, closed): CAPA-15: revise SOP-031 to extend OOS investigations to manufacturing. [QE-20]\nQE-8 (2026-05-20, closed): CAPA-15: revise SOP-031 to extend OOS investigations to manufacturing. [QE-8]",
+          "citations": [
+            {
+              "id": "QE-20",
+              "label": "QE-20",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-20"
+            },
+            {
+              "id": "QE-8",
+              "label": "QE-8",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-8"
+            }
+          ]
+        },
+        {
+          "key": "capa-plan",
+          "title": "CAPA plan",
+          "guidance": "Corrective and preventive actions with owner and completion date for each.",
+          "text": "QE-20 (2026-05-20, closed): CAPA-15: revise SOP-031 to extend OOS investigations to manufacturing. [QE-20]\nQE-8 (2026-05-20, closed): CAPA-15: revise SOP-031 to extend OOS investigations to manufacturing. [QE-8]\nCommitment 2.1 (due 2027-01-23): A remediation plan that better assures ongoing management oversight throughout the manufacturing lifecycle of all drug products.\nCommitment 2.2 (due 2027-01-23): A detailed summary of your validation program approved at the time of manufacturing of this drug product to support the current batches that remain in expiration in the U.S.\nCommitment 2.3 (due 2027-01-23): A timeline for performing appropriate process performance qualification for each of your marketed drug products.\nCommitment 2.4 (due 2026-12-24): Close QE-11: Annual process capability review Tablet A 10 mg 2025",
+          "citations": [
+            {
+              "id": "QE-20",
+              "label": "QE-20",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-20"
+            },
+            {
+              "id": "QE-8",
+              "label": "QE-8",
+              "url": "https://panu-codegeist.atlassian.net/browse/QE-8"
+            }
+          ]
+        },
+        {
+          "key": "effectiveness",
+          "title": "Effectiveness check",
+          "guidance": "How and when the effectiveness of the CAPA will be verified, with measurable criteria.",
+          "text": "[GAP: Define how and when effectiveness will be verified, with measurable criteria.]",
+          "citations": []
+        }
+      ]
+    }
+  ],
+  "commitments": [
+    {
+      "id": "1.1",
+      "observationNumber": 1,
+      "text": "A comprehensive independent assessment of your laboratory practices, procedures, methods, equipment, documentation, and analyst competencies.",
+      "source": "requested-action",
+      "dueDate": "2027-01-23",
+      "status": "proposed"
+    },
+    {
+      "id": "1.2",
+      "observationNumber": 1,
+      "text": "A retrospective, independent review of all invalidated OOS (including in-process and release/stability testing) results for drug products currently in the U.S.",
+      "source": "requested-action",
+      "dueDate": "2027-01-23",
+      "status": "proposed"
+    },
+    {
+      "id": "1.3",
+      "observationNumber": 1,
+      "text": "A comprehensive review and remediation plan for your OOS result investigation systems.",
+      "source": "requested-action",
+      "dueDate": "2027-01-23",
+      "status": "proposed"
+    },
+    {
+      "id": "1.4",
+      "observationNumber": 1,
+      "text": "Close QE-2: OOS assay at 9-month stability, Tablet A 10 mg batch AT-2511",
+      "source": "open-record",
+      "relatedIssue": "QE-2",
+      "dueDate": "2026-12-24",
+      "status": "proposed"
+    },
+    {
+      "id": "2.1",
+      "observationNumber": 2,
+      "text": "A remediation plan that better assures ongoing management oversight throughout the manufacturing lifecycle of all drug products.",
+      "source": "requested-action",
+      "dueDate": "2027-01-23",
+      "status": "proposed"
+    },
+    {
+      "id": "2.2",
+      "observationNumber": 2,
+      "text": "A detailed summary of your validation program approved at the time of manufacturing of this drug product to support the current batches that remain in expiration in the U.S.",
+      "source": "requested-action",
+      "dueDate": "2027-01-23",
+      "status": "proposed"
+    },
+    {
+      "id": "2.3",
+      "observationNumber": 2,
+      "text": "A timeline for performing appropriate process performance qualification for each of your marketed drug products.",
+      "source": "requested-action",
+      "dueDate": "2027-01-23",
+      "status": "proposed"
+    },
+    {
+      "id": "2.4",
+      "observationNumber": 2,
+      "text": "Close QE-11: Annual process capability review Tablet A 10 mg 2025",
+      "source": "open-record",
+      "relatedIssue": "QE-11",
+      "dueDate": "2026-12-24",
+      "status": "proposed"
+    }
+  ]
+}

@@ -73,11 +73,31 @@ const adf = (text: string) => ({
 async function seedJira() {
   const types = await api('/rest/api/3/issuetype/project?projectId=' + (await api(`/rest/api/3/project/${PROJECT}`)).id);
   const task = types.find((t: any) => t.untranslatedName === 'Task' || t.name === 'Task');
+  // Compare summaries in code: JQL `summary ~` does not match reliably on punctuation (caused duplicates once).
+  const all = await api('/rest/api/3/search/jql', {
+    method: 'POST',
+    body: JSON.stringify({ jql: `project = ${PROJECT} ORDER BY key ASC`, maxResults: 100, fields: ['summary', 'status'] }),
+  });
+  const bySummary = new Map<string, any[]>();
+  for (const i of all.issues ?? []) bySummary.set(i.fields.summary, [...(bySummary.get(i.fields.summary) ?? []), i]);
+
+  const ensureStatus = async (key: string, currentCat: string, r: Rec) => {
+    const want = r.done ? 'done' : r.inProgress ? 'indeterminate' : null;
+    if (!want || currentCat === want) return '';
+    const { transitions } = await api(`/rest/api/3/issue/${key}/transitions`);
+    const tr = transitions.find((t: any) => t.to?.statusCategory?.key === want);
+    if (!tr) return ` [no transition to ${want}]`;
+    await api(`/rest/api/3/issue/${key}/transitions`, { method: 'POST', body: JSON.stringify({ transition: { id: tr.id } }) });
+    return ` [-> ${want}]`;
+  };
+
   for (const r of RECORDS) {
-    const jql = `project = ${PROJECT} AND summary ~ "\\"${r.summary.slice(0, 40).replace(/["\\]/g, '')}\\""`;
-    const found = await api('/rest/api/3/search/jql', { method: 'POST', body: JSON.stringify({ jql, maxResults: 1, fields: ['summary'] }) });
-    if (found.issues?.length) {
-      console.log(`skip  ${found.issues[0].key} ${r.summary}`);
+    const existing = bySummary.get(r.summary) ?? [];
+    if (existing.length) {
+      for (const i of existing) {
+        const moved = await ensureStatus(i.key, i.fields.status?.statusCategory?.key ?? '', r);
+        console.log(`skip  ${i.key} ${r.summary}${moved}`);
+      }
       continue;
     }
     const created = await api('/rest/api/3/issue', {
@@ -92,13 +112,8 @@ async function seedJira() {
         },
       }),
     });
-    const target = r.done ? 'Done' : r.inProgress ? 'In Progress' : null;
-    if (target) {
-      const { transitions } = await api(`/rest/api/3/issue/${created.key}/transitions`);
-      const tr = transitions.find((t: any) => t.to?.untranslatedName === target || t.to?.name === target || t.name === target);
-      if (tr) await api(`/rest/api/3/issue/${created.key}/transitions`, { method: 'POST', body: JSON.stringify({ transition: { id: tr.id } }) });
-    }
-    console.log(`create ${created.key} ${r.summary}${target ? ` [${target}]` : ''}`);
+    const moved = await ensureStatus(created.key, 'new', r);
+    console.log(`create ${created.key} ${r.summary}${moved}`);
   }
 }
 
@@ -108,13 +123,15 @@ async function seedLetter() {
   const title = 'Inspection May 2026: FDA warning letter 320-27-18 (public example)';
   const spaces = await api(`/wiki/api/v2/spaces?keys=${SPACE_KEY}`);
   const space = spaces.results[0];
-  const existing = await api(`/wiki/api/v2/spaces/${space.id}/pages?title=${encodeURIComponent(title)}`);
-  if (existing.results?.length) {
-    console.log(`skip  page ${existing.results[0].id} ${title}`);
+  const existing = await api(`/wiki/api/v2/spaces/${space.id}/pages?title=${encodeURIComponent(title)}&body-format=storage`);
+  const current = existing.results?.[0];
+  if (current && (current.body?.storage?.value ?? '').includes('Your firm failed')) {
+    console.log(`skip  page ${current.id} ${title}`);
     return;
   }
-  const raw = readFileSync('evals/letters/lgm-pharma-solutions-llc-736085-11022026.txt', 'utf8');
+  const raw = readFileSync('evals/letters/lgm-pharma-solutions-llc-736085-11022026.txt', 'utf8').replace(/\r\n/g, '\n');
   const start = raw.indexOf('November 2, 2026\nWARNING LETTER');
+  if (start < 0) throw new Error('Letter start not found in evals text');
   const end = raw.indexOf('\nSincerely,');
   const letter = raw.slice(start, end > start ? end : undefined).trim();
   const body =
@@ -122,6 +139,15 @@ async function seedLetter() {
     `(US government work) to demonstrate Fifteen Days. Everything else on this site is synthetic demo data.</p>` +
     `</ac:rich-text-body></ac:structured-macro>` +
     letter.split('\n').filter((l) => l.trim()).map((l) => `<p>${esc(l.trim())}</p>`).join('');
+  if (current) {
+    const v = (await api(`/wiki/api/v2/pages/${current.id}`)).version.number;
+    await api(`/wiki/api/v2/pages/${current.id}`, {
+      method: 'PUT',
+      body: JSON.stringify({ id: current.id, status: 'current', title, body: { representation: 'storage', value: body }, version: { number: v + 1, message: 'Letter text added' } }),
+    });
+    console.log(`update page ${current.id} ${title} -> v${v + 1}`);
+    return;
+  }
   const page = await api('/wiki/api/v2/pages', {
     method: 'POST',
     body: JSON.stringify({ spaceId: space.id, status: 'current', title, parentId: space.homepageId, body: { representation: 'storage', value: body } }),

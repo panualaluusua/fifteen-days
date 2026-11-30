@@ -125,7 +125,9 @@ export function proposeCommitments(
     dueDate: addCalendarDays(responseDue, 60),
     status: 'proposed' as const,
   }));
-  const open = (ev?.items ?? []).filter((i) => i.kind === 'issue' && i.notes.some((n) => n.startsWith('Still open')));
+  const open = (ev?.items ?? []).filter(
+    (i) => i.kind === 'issue' && i.strength === 'strong' && i.notes.some((n) => n.startsWith('Still open')),
+  );
   open.forEach((i, k) =>
     out.push({
       id: `${obs.number}.${obs.requestedActions.length + k + 1}`,

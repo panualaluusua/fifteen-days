@@ -39,6 +39,8 @@ export interface EvidenceItem {
   date: string | null;
   timing: Timing;
   score: number;
+  /** strong = matches a profile keyword and a wanted label. */
+  strength?: 'strong' | 'weak';
   matched: string[];
   notes: string[];
 }
@@ -90,27 +92,32 @@ export function eventDateFrom(text: string, created: string | null): string | nu
 function issueScore(obsTokens: Set<string>, keywords: string[], labelsWanted: Set<string>, rec: IssueRecord) {
   const hay = `${rec.summary}\n${rec.text}`.toLowerCase();
   const matched: string[] = [];
-  let score = 0;
+  let keywordHits = 0;
+  let tokenHits = 0;
+  let labelHits = 0;
   for (const k of keywords) {
     if (hay.includes(k.toLowerCase())) {
       matched.push(k);
-      score += 3;
+      keywordHits += 1;
     }
   }
   const recTokens = tokens(`${rec.summary} ${rec.text}`);
   for (const t of obsTokens) {
     if (recTokens.has(t)) {
       matched.push(t);
-      score += 1;
+      tokenHits += 1;
     }
   }
   for (const l of rec.labels) {
     if (labelsWanted.has(l.toLowerCase())) {
       matched.push(`label:${l}`);
-      score += 2;
+      labelHits += 1;
     }
   }
-  return { score, matched: [...new Set(matched)] };
+  const relevant = keywordHits > 0 || tokenHits >= 3;
+  const score = relevant ? keywordHits * 3 + tokenHits + labelHits * 2 : 0;
+  const strength: 'strong' | 'weak' = keywordHits > 0 && labelHits > 0 ? 'strong' : 'weak';
+  return { score, strength, matched: [...new Set(matched)] };
 }
 
 export interface BuildInput {
@@ -129,7 +136,8 @@ export function buildEvidenceMap(input: BuildInput): EvidenceMap {
   for (const s of input.sops) {
     const a = s.atFinding;
     if (a.status !== 'found') {
-      if (a.status === 'gap' && a.reason === 'SOP_NOT_FOUND') continue;
+      // Not in force on the finding date is a fact, not missing evidence.
+      if (a.status === 'gap' && ['SOP_NOT_FOUND', 'AFTER_RETIRED', 'BEFORE_FIRST_EFFECTIVE'].includes(a.reason)) continue;
       gaps.push({
         key: `sop:${s.sopId}`,
         label: s.title,
@@ -160,17 +168,17 @@ export function buildEvidenceMap(input: BuildInput): EvidenceMap {
   const wantedLabels = new Set(profile.required.flatMap((r) => r.issueLabels ?? []).map((l) => l.toLowerCase()));
   const scored = input.issues
     .map((rec) => ({ rec, ...issueScore(obsTokens, profile.issueKeywords, wantedLabels, rec) }))
-    .filter((x) => x.score >= 3)
+    .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score || (b.rec.eventDate ?? '').localeCompare(a.rec.eventDate ?? ''));
 
-  for (const { rec, score, matched } of scored) {
+  for (const { rec, score, matched, strength } of scored) {
     const timing: Timing = !rec.eventDate ? 'unknown' : rec.eventDate < findingDate ? 'before-finding' : 'after-finding';
     const notes: string[] = [];
     if (rec.statusCategory !== 'done') notes.push(`Still open (${rec.statusName}).`);
     if (timing === 'after-finding') notes.push('Created after the finding date (counts as a correction, not as prior evidence).');
     items.push({
       kind: 'issue', id: rec.key, title: rec.summary, url: rec.url, labels: rec.labels, date: rec.eventDate, timing,
-      score, matched, notes,
+      score, strength, matched, notes,
     });
   }
 
