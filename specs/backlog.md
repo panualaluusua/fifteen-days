@@ -25,13 +25,14 @@ Scope is locked on 7 Dec. Anything new goes below, not into a slice.
   The demo site has none. Delete only with Panu's OK (permanent delete).
 - ~~Marketplace bonus vs. app compatibility~~ **Decided 1 Dec 2026 (Panu):** no Marketplace listing for the
   hackathon. Keep the app Confluence + Jira. Revisit listing (paid, or Confluence-only split) in January 2027 if needed.
-- **Countdown for the demo:** the public letter is dated 2 Nov 2026, so on demo day it shows "late". Options: a
-  "received on" date field in the Workbench, or demo with a synthetic Form 483 dated close to the recording.
+- ~~Countdown for the demo~~ **Decided 1 Dec 2026:** "received on" date (FDA: 15 business days of receipt);
+  Form 483 keeps the inspection-end rule.
+- **Judges test on an empty site:** see `docs/submission-checklist.md` (sample data button recommended).
 - ~~Rovo agents on the dev site~~ **Resolved 1 Dec 2026:** panu-codegeist has no Rovo agents on its plan, so the
   demo runs on a Forge demo site (`forge site provision`: one-atlas-qtdv, Rovo enterprise, expires 1 Mar 2027).
   Seeded (space key PROJEKTINH) and Rovo chat eval 1–8 passed on 1 Dec.
 - **Teamwork Graph** (bonus): not started; see slice 1 plan for the timebox.
-- **`app.rovo` metadata** required for `rovo:mcp` apps from 5 Jan 2027; add before submission.
+- ~~`app.rovo` metadata~~ added 1 Dec 2026.
 - **Evidence precision:** observation 1 lists six SOPs (CAPA, process validation as well as OOS). Fine for a demo;
   later rank SOPs by keyword hits and show the top three.
 - **Effectiveness checks / root cause** are always human gaps; a later version could read them from linked CAPA fields.

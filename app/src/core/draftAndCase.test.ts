@@ -184,3 +184,31 @@ describe('received-on date', () => {
     expect(c.draft!.responseDue).toBe('2026-11-24');
   });
 });
+
+import { rereadLetter } from './case';
+
+describe('re-reading the letter', () => {
+  it('keeps the audit trail, receipt date and record projects, and resets evidence and draft', () => {
+    const c = caseWithDraft();
+    setReceivedOn(c, fda, '2026-12-14', 'acc-1', '2026-12-14T08:00:00Z');
+    c.recordProjects = ['QE'];
+    const auditBefore = c.audit.length;
+    const fresh = newCase('655382', 'fda', { ...letterSource, confluenceVersion: 2 }, letter, 'acc-2', '2026-12-15T08:00:00Z');
+    const next = rereadLetter(c, fresh, 'acc-2', '2026-12-15T08:00:00Z');
+    expect(next.audit.slice(0, auditBefore)).toEqual(c.audit.slice(0, auditBefore));
+    expect(next.audit.at(-1)).toMatchObject({ event: 'letter-re-read', who: 'acc-2', detail: { letterVersion: 2 } });
+    expect(next.receivedOn).toBe('2026-12-14');
+    expect(next.recordProjects).toEqual(['QE']);
+    expect(next.evidence).toEqual({});
+    expect(next.draft).toBeNull();
+  });
+
+  it('is refused once Jira tasks were created, so they cannot be created twice', () => {
+    const c = caseWithDraft();
+    const k = c.draft!.commitments[0];
+    approveCommitments(c, [k.id], 'acc-1', '2026-12-01T10:00:00Z');
+    recordCreated(c, k.id, 'QE-99', 'acc-1', '2026-12-01T10:01:00Z');
+    const fresh = newCase('655382', 'fda', letterSource, letter, 'acc-1', '2026-12-15T08:00:00Z');
+    expect(() => rereadLetter(c, fresh, 'acc-1', '2026-12-15T08:00:00Z')).toThrow(CaseRuleError);
+  });
+});

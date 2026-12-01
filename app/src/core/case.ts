@@ -63,6 +63,27 @@ export function newCase(
   return c;
 }
 
+/**
+ * Replaces a case's letter with a freshly parsed one (the page may have changed). Evidence, draft and approvals
+ * start over, but the audit trail, receipt date and record projects carry on. Refused once Jira tasks were
+ * created from the case, because a new draft could create them again.
+ */
+export function rereadLetter(old: ResponseCase, fresh: ResponseCase, who: string | null, at: string): ResponseCase {
+  const created = old.draft?.commitments.filter((k) => k.jiraKey).map((k) => k.jiraKey) ?? [];
+  if (created.length) {
+    throw new CaseRuleError(`Jira tasks were already created from this case (${created.join(', ')}); it cannot be re-read.`);
+  }
+  const next: ResponseCase = { ...fresh, audit: [...old.audit] };
+  if (old.receivedOn) next.receivedOn = old.receivedOn;
+  if (old.recordProjects) next.recordProjects = old.recordProjects;
+  log(next, who, at, 'letter-re-read', {
+    letterPage: fresh.letterSource.id,
+    letterVersion: fresh.letterSource.confluenceVersion,
+    observations: fresh.letter.observations.length,
+  });
+  return next;
+}
+
 const DAY_MS = 86_400_000;
 
 /**

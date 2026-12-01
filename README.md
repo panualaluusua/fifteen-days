@@ -23,14 +23,14 @@ runs on Atlassian (no external servers or LLM APIs). See the constitution in [`C
 
 | Slice | What | State |
 |---|---|---|
-| 1 | `sop-version-at` action + `rovo:mcp` | built, tested, deployed; Rovo chat eval passes; external MCP not yet tried |
+| 1 | `sop-version-at` action + `rovo:mcp` | built, tested, deployed; Rovo chat eval passes; MCP enabled on the demo site, client test pending OAuth |
 | 2 | `split-observations` + eval set of 3 public FDA warning letters | built, eval green |
 | 3 | `gather-evidence` (SOP versions, records, gaps) | built, verified on the live site |
 | 4 | 483 Response Workbench (Custom UI, approvals, audit trail) | built, verified in Forge |
 | 5 | `create-commitments` (Jira, after approval) | built, tested |
 | 6 | Demo data, video, submission | in progress |
 
-80 unit tests pass. The app is deployed to the Forge `development` environment and installed on two sites:
+88 unit tests pass. The app is deployed to the Forge `development` environment and installed on two sites:
 
 | Site | Use |
 |---|---|
@@ -49,6 +49,8 @@ Open decisions and known issues: [`specs/backlog.md`](specs/backlog.md).
 | [`scripts/`](scripts/) | Seed scripts for the synthetic demo data (SOP pages, Jira records, the public letter) |
 | [`arkkitehtuuri/`](arkkitehtuuri/) | Architecture diagrams (start with `kuvat/atlassian-overview.svg`) |
 | [`discovery/`](discovery/) | Idea selection and the background card for this idea (Finnish) |
+| [`docs/`](docs/) | Demo video script and the Codegeist submission checklist |
+| [`skills/fifteen-days/`](skills/fifteen-days/SKILL.md) | Open-source skill for third-party agents that use the Fifteen Days MCP tools |
 | [`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md) | Rules for coding agents working in this repo |
 
 ## Quick start

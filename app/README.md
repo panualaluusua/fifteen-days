@@ -36,7 +36,7 @@ Compatibility: Confluence required, Jira optional.
 
 ```powershell
 . ..\load-env.ps1                            # FORGE_EMAIL / FORGE_API_TOKEN from ../.env
-npm test                                     # vitest (80 tests)
+npm test                                     # vitest (88 tests)
 npm run typecheck                            # tsc --noEmit
 npm --prefix static/workbench run build      # UI bundle -> static/workbench/build/
 npm --prefix static/workbench run preview:mock   # UI preview on http://localhost:5199 (needs dev/case.json)

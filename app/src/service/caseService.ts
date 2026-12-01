@@ -3,7 +3,7 @@
 
 import {
   approveCommitments, approvePart, CaseRuleError, commitmentIssueFields, commitmentsToCreate, editCommitment,
-  editSection, newCase, recordCreated, setDraft, setEvidence, setReceivedOn, type ResponseCase,
+  editSection, newCase, recordCreated, rereadLetter, setDraft, setEvidence, setReceivedOn, type ResponseCase,
 } from '../core/case';
 import { buildDraft, type Citation } from '../core/draft';
 import { buildEvidenceMap, eventDateFrom, type IssueRecord, type SopEvidenceInput } from '../core/evidence';
@@ -122,11 +122,15 @@ export async function openCase(
     url: `${base}/pages/viewpage.action?pageId=${pageId}&pageVersion=${page.body.version.number}`,
     confluenceVersion: page.body.version.number,
   };
-  const c = newCase(pageId, pack.id, source, letter, who, p.now().toISOString());
-  c.siteUrl = siteFromBase(base);
-  c.title = page.body.title;
-  await p.store.put(c);
-  return ok(c);
+  const at = p.now().toISOString();
+  const fresh = newCase(pageId, pack.id, source, letter, who, at);
+  fresh.siteUrl = siteFromBase(base);
+  fresh.title = page.body.title;
+  return guarded(async () => {
+    const c = existing ? rereadLetter(existing, fresh, who, at) : fresh;
+    await p.store.put(c);
+    return c;
+  });
 }
 
 async function findSops(p: Platform, keywords: string[], findingDate: string, today: string): Promise<SopEvidenceInput[]> {
