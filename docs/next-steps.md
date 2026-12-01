@@ -28,9 +28,14 @@ Updated 1 Dec 2026. Read this first when you continue the project in a new sessi
    SOPs re-seeded (old pages in the Confluence trash). Only SOP-055 warns. Rovo chat eval re-run 1 Dec on 3.5.0:
    rows 1–8 pass; `recordedAtSource` now reaches the agent only together with a back-dating warning. The demo-site
    case draft was rebuilt by eval row 6 (new SOP page ids). Developer-site test data (SAMPLE, SQ) confirmed deleted.
-4. **Real Jira write test (slice 5):** approve commitments in the Workbench on the demo site, create tasks, check QE.
-5. **Production deploy + sharing** (Panu's OK required; target ~15 Dec): `npx forge deploy -e production`,
-   Developer console > Distribution > Sharing, Confluence + Jira, test the installation link.
+4. ~~Real Jira write test (slice 5)~~ done 1 Dec 2026 on the demo site: commitments 1.1–1.4 approved in the Workbench,
+   created as QE-15..QE-18 (Tehtävä, labels `commitment`, `fifteen-days`, due dates, link to the letter). Commitments
+   2.1–2.4 are left PROPOSED on purpose, so the video can show approve + create live.
+5. **Production deploy + sharing** (Panu's OK given 1 Dec): production 2.0.0 deployed 1 Dec. Repository public at
+   github.com/panualaluusua/fifteen-days (commit emails rewritten to the GitHub noreply address before the first push).
+   Sharing: "Sharing with anyone", support = GitHub issues, privacy policy = `docs/privacy-policy.md`, personal data
+   declaration "No" (Panu's decision). **Still open:** test the installation link on a site without the app (later),
+   and redeploy production after every change that should reach judges.
 6. **Video** (`docs/demo-script.md`) and **Devpost submission** (`docs/submission-checklist.md`) by
    **22 Dec 22:00 Helsinki**. Choose one bonus: Best Agents or Best app with Atlassian MCP.
 

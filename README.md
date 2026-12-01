@@ -23,19 +23,22 @@ runs on Atlassian (no external servers or LLM APIs). See the constitution in [`C
 
 | Slice | What | State |
 |---|---|---|
-| 1 | `sop-version-at` action + `rovo:mcp` | built, tested, deployed; Rovo chat eval passes; MCP enabled on the demo site, client test pending OAuth |
+| 1 | `sop-version-at` action + `rovo:mcp` | built, deployed; Rovo chat eval passes; MCP tools tested from an external client |
 | 2 | `split-observations` + eval set of 3 public FDA warning letters | built, eval green |
 | 3 | `gather-evidence` (SOP versions, records, gaps) | built, verified on the live site |
 | 4 | 483 Response Workbench (Custom UI, approvals, audit trail) | built, verified in Forge |
-| 5 | `create-commitments` (Jira, after approval) | built, tested |
-| 6 | Demo data, video, submission | in progress |
+| 5 | `create-commitments` (Jira, after approval) | built, tested live on the demo site |
+| 6 | "Set up sample data" for judges on an empty site | built, tested live |
 
-88 unit tests pass. The app is deployed to the Forge `development` environment and installed on two sites:
+119 unit tests pass. The app is deployed to the Forge `development` and `production` environments. Development is
+installed on two sites:
 
 | Site | Use |
 |---|---|
 | `one-atlas-qtdv.atlassian.net` | **Demo site** (Forge demo site with Rovo; expires 1 Mar 2027). Seeded: Jira project QE, Confluence space key `PROJEKTINH` (named "QMS - Quality Management System (demo)"). Rovo chat eval 1–8 pass. |
 | `panu-codegeist.atlassian.net` | Original developer site, fully seeded, but **no Rovo agents** on its plan. Workbench works there. |
+
+Privacy: [`docs/privacy-policy.md`](docs/privacy-policy.md). Support and questions: GitHub issues of this repository.
 
 Open decisions and known issues: [`specs/backlog.md`](specs/backlog.md).
 
