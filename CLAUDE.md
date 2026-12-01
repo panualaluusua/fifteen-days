@@ -5,7 +5,7 @@ quality team answer an FDA Form 483 or warning letter within 15 business days: i
 finds the SOP version that was in force on the finding date, gathers evidence from Confluence and Jira,
 drafts the response with citations, and creates Jira tasks for commitments after a person approves.
 
-Background: `discovery/ideakortti-fda-483.md`. Architecture: `arkkitehtuuri/` (start from
+**Continuing work? Start with `docs/next-steps.md`.** Background: `discovery/ideakortti-fda-483.md`. Architecture: `arkkitehtuuri/` (start from
 `kuvat/atlassian-overview.svg` and `kuvat/data-model.svg`). Slice specs: `specs/`.
 
 ## Constitution (never break these)
