@@ -19,7 +19,8 @@ Note: the demo site `one-atlas-qtdv` expires 1 Mar 2027, after judging. The `app
 - [ ] **Category:** Apps for Specialized Industries.
 - [ ] **Video** under 5:00, **public on YouTube**, showing the app working, no third-party trademarks or copyrighted
       music without permission. Script: [`demo-script.md`](demo-script.md).
-- [ ] **Installation link** for judges, made by "Start sharing your app":
+- [x] **Installation link** for judges (sharing on 1 Dec 2026, production 2.0.0; copy the link from Developer console >
+      Distribution; it covers Confluence and Jira). Made by "Start sharing your app":
   1. Panu's OK for the production deploy (CLAUDE.md: no production before 18 Dec without asking).
   2. `npx forge deploy -e production`.
   3. Developer console > Fifteen Days > Distribution > Edit > **Sharing** (judges are outside our organization), fill
@@ -58,9 +59,10 @@ data for developers.
 
 ## Before submitting
 
-- [ ] Production deploy, sharing on, installation link tested on a site that is not ours (the demo site counts only
+- [ ] Production deploy ✅ and sharing on ✅ (1 Dec 2026); installation link **not yet tested** on a site that is not ours (the demo site counts only
       if installed via the link, not the CLI).
 - [ ] Evaluation set green on the production install (`evals/rovo-chat.md`).
-- [ ] Repository link (optional in the rules) – if public, check `.env` is not committed and the README is current.
+- [x] Repository public: https://github.com/panualaluusua/fifteen-days (checked 1 Dec: no `.env`, no tokens in history,
+      commit emails are the GitHub noreply address).
 - [ ] Screenshots for the Devpost gallery: Rovo split, SOP version answer, Workbench evidence, draft with gaps,
       Jira tasks, MCP call.
