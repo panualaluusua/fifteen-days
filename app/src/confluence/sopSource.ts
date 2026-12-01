@@ -2,7 +2,7 @@
 // Transport-agnostic: the Forge app passes an asUser reader (confluence/forgeReader.ts); scripts can pass a
 // Basic-auth reader to test against the dev site. No Forge imports here.
 
-import { parsePageProperties, type SopProps } from '../core/pageProperties';
+import { declaredDemoRecordDate, parsePageProperties, type SopProps } from '../core/pageProperties';
 import type { Revision, SopPage } from '../core/sopVersion';
 
 export interface HttpResult<T> {
@@ -62,8 +62,12 @@ function cursorFrom(next?: string): string | undefined {
 }
 
 function toRevision(page: PageAtVersion): Revision {
-  const props: SopProps = parsePageProperties(page.body?.storage?.value ?? '');
-  return { confluenceVersion: page.version.number, recordedAt: page.version.createdAt, props };
+  const storage = page.body?.storage?.value ?? '';
+  const props: SopProps = parsePageProperties(storage);
+  const declared = declaredDemoRecordDate(storage);
+  return declared
+    ? { confluenceVersion: page.version.number, recordedAt: `${declared}T00:00:00Z`, recordedAtSource: 'demo-declared', props }
+    : { confluenceVersion: page.version.number, recordedAt: page.version.createdAt, props };
 }
 
 export async function loadSopPages(

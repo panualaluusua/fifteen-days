@@ -63,7 +63,7 @@ Gotchas found on the first deploy:
 
 | Site | Notes |
 |---|---|
-| `one-atlas-qtdv.atlassian.net` | Forge demo site (`npx forge site provision`), Rovo enterprise, expires 1 Mar 2027. Seeded: Jira QE-1..QE-14, Confluence space key `PROJEKTINH` ("QMS - Quality Management System (demo)"; the API cannot create spaces here, it was made in the UI). Letter page 3538946. |
+| `one-atlas-qtdv.atlassian.net` | Forge demo site (`npx forge site provision`), Rovo enterprise, expires 1 Mar 2027. Seeded: Jira QE-1..QE-14, Confluence space key `PROJEKTINH` ("QMS - Quality Management System (demo)"; the API cannot create spaces here, it was made in the UI). Letter page 3538946. SOP pages re-seeded 1 Dec 2026 with declared demo record dates (SOP-042 is page 3637303). |
 | `panu-codegeist.atlassian.net` | Original developer site. QMS space + QE project seeded. No Rovo agents on its plan. QE-15..QE-21 are accidental duplicates. |
 
 Judges and new sites: Workbench > "Set up sample data" loads the same set as the scripts, as the user, after a

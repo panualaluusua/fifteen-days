@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { parsePageProperties } from './pageProperties';
+import { declaredDemoRecordDate, parsePageProperties } from './pageProperties';
 
 const sample = (name: string) =>
   readFileSync(new URL(`../../test/fixtures/storage-${name}.xhtml`, import.meta.url), 'utf8');
@@ -64,5 +64,19 @@ describe('parsePageProperties (real storage format from the dev site)', () => {
       '<ac:structured-macro ac:name="details"><ac:rich-text-body><table><tbody>' +
       '<tr><th>SOP ID</th><td>SOP-1</td></tr></tbody></table></ac:rich-text-body></ac:structured-macro>';
     expect(parsePageProperties(xhtml).sopId).toBe('SOP-1');
+  });
+});
+
+describe('declaredDemoRecordDate (synthetic demo pages only)', () => {
+  const note = 'Synthetic demo content for Fifteen Days (Codegeist 2026). Not a real procedure.';
+  it('reads the declared date from a synthetic demo page', () => {
+    expect(declaredDemoRecordDate(`<p><em>${note} Demo record date: 2025-03-10.</em></p>`)).toBe('2025-03-10');
+  });
+  it('ignores the declaration on a page without the synthetic marker (real SOPs keep the Confluence save time)', () => {
+    expect(declaredDemoRecordDate('<p>Demo record date: 2025-03-10</p>')).toBeNull();
+  });
+  it('ignores invalid dates and pages without a declaration', () => {
+    expect(declaredDemoRecordDate(`<p>${note} Demo record date: 2025-02-30</p>`)).toBeNull();
+    expect(declaredDemoRecordDate(`<p>${note}</p>`)).toBeNull();
   });
 });

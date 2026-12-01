@@ -88,3 +88,11 @@ permissions:
   does not trigger it.
 - Runtime `nodejs22.x` as CLAUDE.md says; current docs examples use `nodejs24.x`. Switch if lint warns.
 - Code lives in `app/` (setup-windows.md), not repo root.
+
+## Decision 1 Dec 2026: declared record date on synthetic demo pages
+Demo pages are saved when they are seeded or loaded, so their Confluence save time made every demo SOP look
+back-dated. Synthetic demo pages now carry "Demo record date: YYYY-MM-DD" next to the synthetic-content marker in
+the body. `declaredDemoRecordDate` (core/pageProperties.ts) honours it **only** when the marker is present; every
+other page is judged on its real save time, so back-dating detection for real SOPs is unchanged. Answers say where the
+date came from (`recordedAtSource`: `confluence` | `demo-declared`). Result on the demo site: only SOP-055 (the
+intentional case) shows `EFFECTIVE_BEFORE_RECORDED`.

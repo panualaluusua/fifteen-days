@@ -20,3 +20,4 @@ Record date, app version and pass/fail per row below.
 | Date | App version | Pass | Notes |
 |---|---|---|---|
 | 2026-12-01 | development, after 81d4948 (demo site one-atlas-qtdv) | 1–8 pass; 9 not run | 2, 3, 8: back-dating note is expected with seeded data (backlog). 5: says records searched in QE. 7: Rovo asked to confirm, then "nothing approved yet". 8: agent printed its own reasoning before the answer → prompt rule added. 9 needs a second user. |
+| 2026-12-01 | development 3.3.0, demo SOPs re-seeded with declared record dates | not re-run yet | MCP check: SOP-042 → 3.0 no warning; SOP-055 → warning; gather-evidence obs 1 → no notes, no gaps. Rows 2, 3, 8 should drop the back-dating note. |

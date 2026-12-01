@@ -2,12 +2,12 @@
 // into a site. Data from specs/01-sop-version-at/test-cases.md.
 // Run: node --experimental-strip-types scripts/seed-sops.ts
 // Reads FORGE_EMAIL and FORGE_API_TOKEN from the environment or from .env.
-// Idempotent: a SOP page whose title already exists in the space is skipped.
+// Idempotent: an existing SOP page only gets the revisions it is missing.
 // Note: Confluence save times are "now", not the record dates in test-cases.md. The intended record date is
 // written into each version message ("recorded YYYY-MM-DD") so the demo can explain it.
 
 import { readFileSync, existsSync } from 'node:fs';
-import { revisionMessage, sopPageBody } from '../app/src/core/sampleData.ts';
+import { remainingRevisions, revisionMessage, sopPageBody } from '../app/src/core/sampleData.ts';
 import { fdaSampleData } from '../app/src/rulepacks/fda/sampleData.ts';
 
 const SITE = process.env.ATLASSIAN_SITE ?? 'https://panu-codegeist.atlassian.net';
@@ -52,32 +52,39 @@ async function main() {
 
   for (const sop of SOPS) {
     const existing = await api(`/wiki/api/v2/spaces/${space.id}/pages?title=${encodeURIComponent(sop.title)}`);
-    if (existing.results?.length) {
-      console.log(`skip  ${sop.title} (page ${existing.results[0].id} exists)`);
-      continue;
-    }
-    const [first, ...rest] = sop.revisions;
-    const page = await api('/wiki/api/v2/pages', {
-      method: 'POST',
-      body: JSON.stringify({
-        spaceId: space.id, status: 'current', title: sop.title, parentId: space.homepageId,
-        body: { representation: 'storage', value: sopPageBody(sop, first, me.accountId) },
-      }),
-    });
-    // v2 create does not take a version message; record intended dates in the log line.
-    console.log(`create ${sop.title} -> page ${page.id} v1 (SOP ${first.version}, recorded ${first.recorded})`);
-    let n = 1;
-    for (const rev of rest) {
-      n += 1;
-      await api(`/wiki/api/v2/pages/${page.id}`, {
-        method: 'PUT',
+    let page = existing.results?.find((p: any) => p.title === sop.title);
+    if (!page) {
+      page = await api('/wiki/api/v2/pages', {
+        method: 'POST',
         body: JSON.stringify({
-          id: page.id, status: 'current', title: sop.title,
-          body: { representation: 'storage', value: sopPageBody(sop, rev, me.accountId) },
-          version: { number: n, message: revisionMessage(rev) },
+          spaceId: space.id, status: 'current', title: sop.title, parentId: space.homepageId,
+          body: { representation: 'storage', value: sopPageBody(sop, sop.revisions[0], me.accountId) },
         }),
       });
-      console.log(`update ${sop.title} -> v${n} (SOP ${rev.version}, recorded ${rev.recorded})`);
+      console.log(`create ${sop.title} -> page ${page.id} v1 (SOP ${sop.revisions[0].version}, recorded ${sop.revisions[0].recorded})`);
+    }
+    // Resume: add only the revisions the page does not have yet. Confluence sometimes answers 409 right after an
+    // update (seen 1 Dec 2026); wait, re-read the version and go on.
+    for (let tries = 0; ; ) {
+      const version = (await api(`/wiki/api/v2/pages/${page.id}`)).version.number;
+      const todo = remainingRevisions(sop, version);
+      if (!todo.length) break;
+      const { pageVersion, revision } = todo[0];
+      try {
+        await api(`/wiki/api/v2/pages/${page.id}`, {
+          method: 'PUT',
+          body: JSON.stringify({
+            id: page.id, status: 'current', title: sop.title,
+            body: { representation: 'storage', value: sopPageBody(sop, revision, me.accountId) },
+            version: { number: pageVersion, message: revisionMessage(revision) },
+          }),
+        });
+        console.log(`update ${sop.title} -> v${pageVersion} (SOP ${revision.version}, recorded ${revision.recorded})`);
+        tries = 0;
+      } catch (e) {
+        if (!String(e).includes('-> 409') || ++tries > 3) throw e;
+        await new Promise((r) => setTimeout(r, 1000 * tries));
+      }
     }
   }
 }

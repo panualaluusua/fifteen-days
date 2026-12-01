@@ -12,7 +12,7 @@ Updated 1 Dec 2026. Read this first when you continue the project in a new sessi
 - Rovo chat evaluation rows 1–8 pass on the demo site (`evals/rovo-chat.md`). Row 9 (second user) dropped: no second
   user available.
 - External MCP tools enabled on the demo site; OAuth done 1 Dec. Claude Code as MCP client: `sop-version-at`
-  (SOP-042, 2026-03-12) → 3.0 valid 2026-02-01..2026-06-15, page 3637256 v4; `split-observations` (page 3538946) →
+  (SOP-042, 2026-03-12) → 3.0 valid 2026-02-01..2026-06-15, page 3637256 v4 (before re-seed; now 3637303); `split-observations` (page 3538946) →
   2 observations, due 2026-12-22.
 - Slice 6 "Set up sample data" tested live on the developer site (empty space `SAMPLE`, project `SQ`): 25 steps
   created, case opened with records from SQ, second run creates nothing. A transient Confluence 409 between page
@@ -24,8 +24,9 @@ Updated 1 Dec 2026. Read this first when you continue the project in a new sessi
 1. **Sample data on the demo site?** Do not load it into a second space on the demo site: SOP search is site-wide,
    so duplicates make every SOP ambiguous. For the video, film the button on a fresh site or show the review step only.
 2. ~~MCP client test~~ and ~~sample data button~~ done 1 Dec 2026.
-3. **Seeded "recorded after effective date" notes:** every seeded SOP shows the back-dating warning. Decide before
-   filming (`specs/backlog.md`).
+3. ~~Back-dating notes on seeded SOPs~~ decided and done 1 Dec 2026: demo pages declare their record date; demo site
+   SOPs re-seeded (old pages in the Confluence trash). Only SOP-055 warns. **Re-run the Rovo chat eval** (rows 2, 3, 8
+   should no longer mention back-dating; the agent prompt got one sentence about `recordedAtSource`).
 4. **Real Jira write test (slice 5):** approve commitments in the Workbench on the demo site, create tasks, check QE.
 5. **Production deploy + sharing** (Panu's OK required; target ~15 Dec): `npx forge deploy -e production`,
    Developer console > Distribution > Sharing, Confluence + Jira, test the installation link.

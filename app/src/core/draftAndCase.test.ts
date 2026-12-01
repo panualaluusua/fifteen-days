@@ -15,7 +15,7 @@ const letter = fda.parseLetter(letterText);
 const letterSource: Citation = { id: 'letter', label: 'Warning letter page v1', url: 'https://x/wiki/pages/viewpage.action?pageId=655382&pageVersion=1', confluenceVersion: 1 };
 
 const found = (sopId: string, version: string, from: string, to: string | null, cv: number) => ({
-  status: 'found' as const, sopId, date: '2026-05-11', version, validFrom: from, validTo: to, recordedAt: '2024-01-01T00:00:00Z',
+  status: 'found' as const, sopId, date: '2026-05-11', version, validFrom: from, validTo: to, recordedAt: '2024-01-01T00:00:00Z', recordedAtSource: 'confluence' as const,
   confluencePageId: '1', confluenceVersion: cv, sourceUrl: `https://x/wiki/pages/viewpage.action?pageId=1&pageVersion=${cv}`, owner: null, warnings: [],
 });
 const sops: SopEvidenceInput[] = [

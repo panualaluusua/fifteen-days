@@ -1,6 +1,8 @@
 // Pure: parse the Page Properties (`details`) macro from Confluence storage-format XHTML.
 // No Forge imports, no DOM: runs in vitest and in the Forge runtime.
 
+import { SYNTHETIC_PAGE_NOTE } from './sampleData';
+
 export interface SopProps {
   sopId: string | null;
   version: string | null;
@@ -72,4 +74,19 @@ export function parsePageProperties(storage: string): SopProps {
     if (field && props[field] === null) props[field] = cellValue(field, td[1]);
   }
   return props;
+}
+
+const DEMO_RECORD_DATE = /Demo record date:\s*(\d{4}-\d{2}-\d{2})/;
+
+/**
+ * Record date declared on a synthetic demo page (decided 1 Dec 2026). Demo pages are saved when the sample set is
+ * loaded, so their Confluence save time is not the date the story needs. Only pages that carry the synthetic-content
+ * marker may declare it; every other page is judged on its real Confluence save time.
+ */
+export function declaredDemoRecordDate(storage: string): string | null {
+  if (!storage.includes(SYNTHETIC_PAGE_NOTE)) return null;
+  const m = storage.match(DEMO_RECORD_DATE);
+  if (!m) return null;
+  const d = new Date(`${m[1]}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === m[1] ? m[1] : null;
 }

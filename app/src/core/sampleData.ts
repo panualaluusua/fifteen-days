@@ -96,7 +96,9 @@ export function sopPageBody(sop: SampleSop, rev: SampleSopRevision, ownerAccount
   return (
     `<ac:structured-macro ac:name="details" ac:schema-version="1"><ac:rich-text-body>` +
     `<table><tbody>${rows}</tbody></table></ac:rich-text-body></ac:structured-macro>` +
-    `<p><em>${SYNTHETIC_PAGE_NOTE}</em></p>` +
+    // Declared record date: Confluence saves "now", the story needs the date this version was meant to be recorded.
+    // Honoured only on pages with the synthetic marker (core/pageProperties.ts declaredDemoRecordDate).
+    `<p><em>${SYNTHETIC_PAGE_NOTE} Demo record date: ${esc(rev.recorded)} (Confluence page history shows the real save time).</em></p>` +
     `<h2>1. Purpose</h2><p>${esc(sop.purpose)}</p>` +
     `<h2>2. Procedure (version ${esc(rev.version)})</h2><p>${esc(rev.note ?? 'Steps as approved for this version.')}</p>`
   );

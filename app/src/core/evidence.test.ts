@@ -27,12 +27,12 @@ const sop031: SopEvidenceInput = {
   title: 'SOP-031 Out-of-specification (OOS) investigation',
   atFinding: {
     status: 'found', sopId: 'SOP-031', date: '2026-05-11', version: '1.0', validFrom: '2024-09-01', validTo: '2026-07-01',
-    recordedAt: '2024-08-20T00:00:00Z', confluencePageId: '688130', confluenceVersion: 1,
+    recordedAt: '2024-08-20T00:00:00Z', recordedAtSource: 'confluence', confluencePageId: '688130', confluenceVersion: 1,
     sourceUrl: 'https://x/wiki/pages/viewpage.action?pageId=688130&pageVersion=1', owner: 'acc', warnings: [],
   },
   current: {
     status: 'found', sopId: 'SOP-031', date: '2026-12-01', version: '2.0', validFrom: '2026-07-01', validTo: null,
-    recordedAt: '2026-06-24T00:00:00Z', confluencePageId: '688130', confluenceVersion: 2,
+    recordedAt: '2026-06-24T00:00:00Z', recordedAtSource: 'confluence', confluencePageId: '688130', confluenceVersion: 2,
     sourceUrl: 'https://x/wiki/pages/viewpage.action?pageId=688130&pageVersion=2', owner: 'acc', warnings: [],
   },
 };

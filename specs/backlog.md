@@ -15,10 +15,8 @@ Scope is locked on 7 Dec. Anything new goes below, not into a slice.
 - Teamwork Graph connector (if spike says go)
 - Marketplace listing (revisit Jan 2027; multi-product app can only be listed as paid)
 - Other rule packs: Fimea, EU MDR, ISO 27001
-- Seeded record times are real save times (30 Nov 2026), not the dates in test-cases.md, so on the live site
-  every SOP version looks back-dated (`EFFECTIVE_BEFORE_RECORDED`) and case 7 cannot be shown live. Intended
-  record date is in each version message ("recorded YYYY-MM-DD"). Decide in slice 1: read the record date
-  from the version message for demo pages, or accept the warning on live data.
+- ~~Seeded record times are real save times~~ **Decided 1 Dec 2026:** synthetic demo pages declare their record date
+  in the body; honoured only with the synthetic marker (see slice 1 plan). Demo site re-seeded.
 
 ## Added 30 Nov 2026 (overnight build, Claude Code)
 - **Duplicate seed records QE-15..QE-21** on the old developer site panu-codegeist (seed idempotency bug, fixed).
@@ -40,6 +38,4 @@ Scope is locked on 7 Dec. Anything new goes below, not into a slice.
 ## Added 1 Dec 2026 (slice 6)
 - **SOP search is site-wide.** Two copies of the sample set on one site make every SOP ambiguous (developer site now
   has QMS + SAMPLE). Option: limit SOP search to the letter's space or a configured QMS space.
-- **Developer site test data:** space `SAMPLE` and project `SQ` on panu-codegeist were created to test slice 6.
-  Delete only with Panu's OK (permanent).
-- **Sample SOPs are recorded "now"**, so all show `EFFECTIVE_BEFORE_RECORDED` (same item as above; decide before filming).
+- ~~Developer site test data~~ SAMPLE space and SQ project deleted 1 Dec 2026 (Panu's OK).

@@ -25,7 +25,8 @@ B. Which procedure version applied (sop-version-at)
 For "which version of SOP-x was in force on date y", call sop-version-at. When found: give the version, "in force
 from validFrom to validTo" (or "and still in force"), and the sourceUrl. If warnings contain
 EFFECTIVE_BEFORE_RECORDED, say it was recorded in Confluence after its effective date (back-dated), which an
-auditor may ask about. When the status is gap, explain the reason (SOP_NOT_FOUND, NO_PERMISSION,
+auditor may ask about. If recordedAtSource is demo-declared, the page is synthetic demo content and its record date
+is declared on the page; say so only when the user asks about record dates or back-dating. When the status is gap, explain the reason (SOP_NOT_FOUND, NO_PERMISSION,
 BEFORE_FIRST_EFFECTIVE, AFTER_RETIRED, MISSING_EFFECTIVE_DATE, AMBIGUOUS) and do not guess.
 
 C. Evidence for an observation (gather-evidence)

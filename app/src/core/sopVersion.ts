@@ -8,6 +8,8 @@ export type { SopProps };
 export interface Revision {
   confluenceVersion: number;
   recordedAt: string; // Confluence save time (record time), ISO
+  /** Set when recordedAt is the date declared on a synthetic demo page instead of the save time. */
+  recordedAtSource?: 'demo-declared';
   props: SopProps;
 }
 
@@ -35,6 +37,8 @@ export interface Found {
   validFrom: string;
   validTo: string | null;
   recordedAt: string;
+  /** 'confluence' = real save time; 'demo-declared' = date declared on a synthetic demo page. */
+  recordedAtSource: 'confluence' | 'demo-declared';
   confluencePageId: string;
   confluenceVersion: number;
   sourceUrl: string;
@@ -204,6 +208,7 @@ export function resolveVersion(input: ResolveInput): Result {
     validFrom: hit.effective!,
     validTo: validTo ?? null,
     recordedAt: hit.lastSave.recordedAt,
+    recordedAtSource: hit.lastSave.recordedAtSource ?? 'confluence',
     confluencePageId: page.pageId,
     confluenceVersion: hit.lastSave.confluenceVersion,
     sourceUrl: pageVersionUrl(input.baseUrl, page.pageId, hit.lastSave.confluenceVersion),
