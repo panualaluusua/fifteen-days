@@ -8,7 +8,7 @@ import { readFileSync, existsSync } from 'node:fs';
 
 const SITE = process.env.ATLASSIAN_SITE ?? 'https://panu-codegeist.atlassian.net';
 const PROJECT = 'QE';
-const SPACE_KEY = 'QMS';
+const SPACE_KEY = process.env.SOP_SPACE_KEY ?? 'QMS';
 
 function cred(name: string): string {
   if (process.env[name]) return process.env[name]!;
