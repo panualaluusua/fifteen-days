@@ -21,9 +21,7 @@ modules:
       function: sopVersionAt
       actionVerb: GET
       description: >
-        Returns the SOP version that was in force on a given date, with its validity period, the
-        Confluence page version it comes from and a link to it. Returns a gap with a reason instead
-        of guessing when no version can be determined.
+        Returns the SOP version that was in force on a given date, with its validity period, the Confluence page version it comes from and a link to it. Returns a gap with a reason instead of guessing when no version can be determined.
       inputs:
         sopId:
           title: SOP id
@@ -39,10 +37,8 @@ modules:
       name: Split observations
       function: splitObservations
       actionVerb: GET
-      description: >
-        Reads an FDA warning letter or Form 483 from a Confluence page and splits it into numbered
-        observations with regulation citations, finding type, requested actions, inspection dates and
-        the response due date (15 business days). Use it first for any letter.
+      description: >-
+        Reads an FDA warning letter or Form 483 from a Confluence page and splits it into numbered observations with regulation citations, finding type, requested actions, inspection dates and the 15-business-day due date. Use it first.
       inputs:
         letterPageId:
           title: Letter page
@@ -58,10 +54,8 @@ modules:
       name: Gather evidence
       function: gatherEvidenceAction
       actionVerb: GET
-      description: >
-        For each observation of a letter, finds the procedures (SOP versions in force on the inspection
-        date, and later revisions) and quality records (deviations, OOS, CAPA, validation, training) the
-        user can see, each with a link, and lists the evidence that is missing as gaps.
+      description: >-
+        For each observation, finds the SOP versions in force on the inspection date, later revisions and quality records (deviations, OOS, CAPA, validation, training) the user can see, each with a link, and lists missing evidence as gaps.
       inputs:
         letterPageId:
           title: Letter page
@@ -77,10 +71,8 @@ modules:
       name: Draft response
       function: draftResponseAction
       actionVerb: GET
-      description: >
-        Builds the response draft in the regulator's structure from the gathered evidence. Every
-        statement cites its source; text only a person can write is marked [GAP: ...]. Also proposes
-        commitments with due dates. Saves the draft in the 483 Response Workbench for review.
+      description: >-
+        Builds the response draft in the regulator structure from gathered evidence. Every statement cites its source; text only a person can write is marked [GAP: ...]. Proposes dated commitments and saves the draft in the Workbench.
       inputs:
         letterPageId:
           title: Letter page
@@ -97,9 +89,7 @@ modules:
       function: createCommitmentsAction
       actionVerb: CREATE
       description: >
-        Creates Jira tasks for commitments that a person has already approved in the 483 Response
-        Workbench. Creates nothing for unapproved commitments. Each task has the commitment text,
-        due date and a link to the letter.
+        Creates Jira tasks for commitments that a person has already approved in the 483 Response Workbench. Creates nothing for unapproved commitments. Each task has the commitment text, due date and a link to the letter.
       inputs:
         letterPageId:
           title: Letter page
@@ -153,6 +143,7 @@ app:
       required: true
     jira:
       required: false
+  id: ari:cloud:ecosystem::app/dec5a243-012a-499f-8927-5daf5d68cae8
 permissions:
   scopes:
     - read:page:confluence
