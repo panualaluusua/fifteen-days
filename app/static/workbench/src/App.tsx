@@ -4,6 +4,7 @@ import type { ResponseCase } from '../../../src/core/case';
 import type { Commitment, DraftSection } from '../../../src/core/draft';
 import type { EvidenceMap } from '../../../src/core/evidence';
 import { businessDaysBetween } from '../../../src/core/businessDays';
+import { responseDueDate } from '../../../src/core/draft';
 import { getRulePack } from '../../../src/rulepacks';
 
 type Res = { ok: true; case: ResponseCase; report?: CreateReport } | { ok: false; error: string };
@@ -127,9 +128,7 @@ export function App() {
 
 function Countdown({ c }: { c: ResponseCase }) {
   const pack = getRulePack(c.rulePack);
-  const due = c.draft?.responseDue ?? null;
-  const start = pack.deadlineStart(c.letter);
-  const dueDate = due ?? (start ? null : null);
+  const dueDate = c.draft?.responseDue ?? responseDueDate(pack, c.letter, c.receivedOn);
   if (!dueDate) return null;
   const today = new Date().toISOString().slice(0, 10);
   const left = businessDaysBetween(today, dueDate, pack.holidays);
@@ -168,6 +167,7 @@ function CaseView({ c, busy, run, onClose, onRefresh }: {
 }) {
   const l = c.letter;
   const [projectKey, setProjectKey] = useState('QE');
+  const [received, setReceived] = useState(c.receivedOn ?? '');
   const [recordProjects, setRecordProjects] = useState((c.recordProjects ?? ['QE']).join(', '));
   const [confirming, setConfirming] = useState(false);
   const approvedCount = c.draft?.commitments.filter((k) => k.status === 'approved' && !k.jiraKey).length ?? 0;
@@ -184,6 +184,19 @@ function CaseView({ c, busy, run, onClose, onRefresh }: {
               {l.establishmentId && <>FEI {l.establishmentId} · </>}
               Source: <Link href={c.letterSource.url}>{c.letterSource.label}</Link>
             </p>
+            {l.kind !== 'inspection-observations' && (
+              <div className="row">
+                <label>Received on{' '}
+                  <input type="date" value={received} min={l.letterDate ?? undefined} onChange={(e) => setReceived(e.target.value)}
+                    aria-label="Day the letter was received" />
+                </label>
+                <button disabled={busy || received === (c.receivedOn ?? '')}
+                  onClick={() => run('Saving the receipt date', 'setReceived', { caseId: c.id, receivedOn: received })}>
+                  Save
+                </button>
+                <span className="muted small">The 15 business days run from receipt{c.receivedOn ? '' : ' (until set: from the letter date)'}.</span>
+              </div>
+            )}
           </div>
           <div className="row">
             <button onClick={onRefresh} disabled={busy}>Re-read letter</button>

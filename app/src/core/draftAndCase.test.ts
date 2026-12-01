@@ -5,8 +5,9 @@ import { buildEvidenceMap, type IssueRecord, type SopEvidenceInput } from './evi
 import { buildDraft, GAP_MARK, type Citation } from './draft';
 import {
   approveCommitments, approvePart, CaseRuleError, commitmentIssueFields, commitmentsToCreate, editCommitment,
-  editSection, newCase, recordCreated, setDraft, setEvidence,
+  editSection, newCase, recordCreated, setDraft, setEvidence, setReceivedOn,
 } from './case';
+import { responseDueDate } from './draft';
 
 const letterText = readFileSync(
   new URL('../../../evals/letters/lgm-pharma-solutions-llc-736085-11022026.txt', import.meta.url), 'utf8');
@@ -140,5 +141,46 @@ describe('case rules', () => {
     const c = caseWithDraft();
     expect(c.audit.map((e) => e.event)).toEqual(['case-opened', 'evidence-gathered', 'draft-generated']);
     expect(c.audit[1].detail.items).toContain('SOP-031@1.0#1');
+  });
+});
+
+describe('received-on date', () => {
+  it('moves the response due date and the proposed commitment dates, and is audited', () => {
+    const c = caseWithDraft();
+    expect(c.draft!.responseDue).toBe('2026-11-24');
+    const before = c.draft!.commitments.map((k) => k.dueDate);
+    setReceivedOn(c, fda, '2026-12-14', 'acc-2', '2026-12-14T08:00:00Z');
+    expect(c.receivedOn).toBe('2026-12-14');
+    expect(c.draft!.responseDue).toBe(responseDueDate(fda, letter, '2026-12-14'));
+    expect(c.draft!.responseDue).toBe('2027-01-06');
+    // 2026-11-24 -> 2027-01-06 is 43 calendar days; proposed commitments shift by the same amount.
+    c.draft!.commitments.forEach((k, i) => {
+      const shift = (Date.parse(k.dueDate) - Date.parse(before[i])) / 86_400_000;
+      expect(shift).toBe(43);
+    });
+    expect(c.audit.at(-1)).toMatchObject({ event: 'received-date-set', who: 'acc-2', detail: { receivedOn: '2026-12-14', responseDue: '2027-01-06' } });
+  });
+
+  it('does not move commitments a person already approved or created', () => {
+    const c = caseWithDraft();
+    const k = c.draft!.commitments[0];
+    approveCommitments(c, [k.id], 'acc-1', '2026-12-01T10:00:00Z');
+    const kept = k.dueDate;
+    setReceivedOn(c, fda, '2026-12-14', 'acc-1', '2026-12-14T08:00:00Z');
+    expect(c.draft!.commitments[0].dueDate).toBe(kept);
+  });
+
+  it('rejects a receipt date that is not an ISO date or is before the letter date', () => {
+    const c = caseWithDraft();
+    expect(() => setReceivedOn(c, fda, '14.12.2026', 'acc-1', '2026-12-14T08:00:00Z')).toThrow(CaseRuleError);
+    expect(() => setReceivedOn(c, fda, '2026-10-01', 'acc-1', '2026-12-14T08:00:00Z')).toThrow(CaseRuleError);
+  });
+
+  it('can be cleared, which returns the clock to the letter date', () => {
+    const c = caseWithDraft();
+    setReceivedOn(c, fda, '2026-12-14', 'acc-1', '2026-12-14T08:00:00Z');
+    setReceivedOn(c, fda, null, 'acc-1', '2026-12-14T08:01:00Z');
+    expect(c.receivedOn).toBeUndefined();
+    expect(c.draft!.responseDue).toBe('2026-11-24');
   });
 });

@@ -13,7 +13,8 @@ export function letterView(c: ResponseCase) {
     letterDate: l.letterDate,
     establishmentId: l.establishmentId,
     inspection: { start: l.inspectionStart, end: l.inspectionEnd },
-    responseDue: responseDueDate(getRulePack(c.rulePack), l),
+    receivedOn: c.receivedOn ?? null,
+    responseDue: responseDueDate(getRulePack(c.rulePack), l, c.receivedOn),
     observations: l.observations.map((o) => ({
       number: o.number,
       title: o.title,

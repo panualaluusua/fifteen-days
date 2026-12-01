@@ -45,6 +45,11 @@ modules:
           type: string
           required: false
           description: Confluence page id or URL holding the letter text. Leave empty when the user is on that page.
+        receivedOn:
+          title: Received on
+          type: string
+          required: false
+          description: Day the team received the letter, as an ISO date YYYY-MM-DD. The warning letter response clock starts on that day.
         refresh:
           title: Re-read
           type: boolean
@@ -139,6 +144,14 @@ resources:
   - key: workbench
     path: static/workbench/build
 app:
+  rovo:
+    tag: fifteen
+    description: Answer FDA 483s and warning letters with cited SOP versions and evidence from Confluence and Jira
+    keywords:
+      - fda-483
+      - warning-letter
+      - sop-version
+      - gmp-evidence
   runtime:
     name: nodejs22.x
     memoryMB: 256

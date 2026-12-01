@@ -5,7 +5,7 @@ import { appendAudit, kvsRevisionCache } from './audit/log';
 import { forgeReader } from './confluence/forgeReader';
 import { forgePlatform } from './platform/forgePlatform';
 import {
-  approve, approveCommitmentIds, createCommitmentTasks, draftResponse, gatherEvidence, openCase, updateCommitment,
+  approve, approveCommitmentIds, createCommitmentTasks, draftResponse, gatherEvidence, openCase, setReceived, updateCommitment,
   updateSection, type Outcome,
 } from './service/caseService';
 import { draftView, evidenceView, letterView } from './service/views';
@@ -56,7 +56,11 @@ export async function sopVersionAt(payload: { sopId?: unknown; date?: unknown },
 export async function splitObservations(payload: ActionPayload, context: ActionContext) {
   const pageId = letterPageId(payload);
   if (!pageId) return needPage;
-  const r = await openCase(forgePlatform(), pageId, who(context), { refresh: payload.refresh === true });
+  const p = forgePlatform();
+  let r = await openCase(p, pageId, who(context), { refresh: payload.refresh === true });
+  if (r.ok && typeof payload.receivedOn === 'string' && payload.receivedOn.trim()) {
+    r = await setReceived(p, pageId, payload.receivedOn, who(context));
+  }
   logDecision('split-observations', { pageId, ok: r.ok, observations: r.ok ? r.value.letter.observations.length : 0 });
   return r.ok ? { status: 'ok', ...letterView(r.value) } : { status: 'error', detail: r.error };
 }
@@ -136,6 +140,9 @@ resolver.define('gather', async (req: Req) =>
   out(await gatherEvidence(forgePlatform(), String(req.payload.caseId), actor(req), undefined, req.payload.recordProjects)),
 );
 resolver.define('draft', async (req: Req) => out(await draftResponse(forgePlatform(), String(req.payload.caseId), actor(req))));
+resolver.define('setReceived', async (req: Req) =>
+  out(await setReceived(forgePlatform(), String(req.payload.caseId), req.payload.receivedOn, actor(req))),
+);
 resolver.define('editSection', async (req: Req) => {
   const { caseId, part, key, text } = req.payload;
   return out(await updateSection(forgePlatform(), String(caseId), String(part), String(key), String(text), actor(req)));

@@ -98,6 +98,16 @@ describe('15 business days', () => {
     expect(fda.deadlineStart(l)).toBe('2026-11-02');
     expect(fda.findingDate(l)).toBe('2026-05-11');
   });
+
+  it('warning letter clock starts at the day of receipt when the team records it', () => {
+    const l = fda.parseLetter(readFileSync(new URL('letters/lgm-pharma-solutions-llc-736085-11022026.txt', evalsDir), 'utf8'));
+    expect(fda.deadlineStart(l, '2026-12-14')).toBe('2026-12-14');
+  });
+
+  it('Form 483 clock starts at the end of the inspection, whatever the receipt date', () => {
+    const l = fda.parseLetter(readFileSync(new URL('../../../test/fixtures/form483-synthetic.txt', import.meta.url), 'utf8'));
+    expect(fda.deadlineStart(l, '2026-12-14')).toBe(l.inspectionEnd);
+  });
 });
 
 describe('evidence profiles and response structure', () => {

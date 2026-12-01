@@ -2,9 +2,11 @@
 // when and which source versions were involved (constitution rule 5). Writes to Jira happen only for commitments
 // that a person approved (rule 3).
 
-import { GAP_MARK, type Citation, type Commitment, type ResponseDraft } from './draft';
+import { addCalendarDays } from './businessDays';
+import { GAP_MARK, responseDueDate, type Citation, type Commitment, type ResponseDraft } from './draft';
 import type { EvidenceMap } from './evidence';
-import type { ParsedLetter } from './rulepack';
+import type { ParsedLetter, RulePack } from './rulepack';
+import { isIsoDate } from './sopVersion';
 
 export interface AuditEntry {
   at: string;
@@ -28,6 +30,8 @@ export interface ResponseCase {
   siteUrl?: string;
   /** Jira projects searched for quality records (shown in the Workbench, kept for the audit trail). */
   recordProjects?: string[];
+  /** Day the team received the letter (ISO). Starts the response clock when the rule pack says so. */
+  receivedOn?: string;
   letter: ParsedLetter;
   createdAt: string;
   evidence: Record<number, EvidenceMap>;
@@ -57,6 +61,30 @@ export function newCase(
     warnings: letter.warnings,
   });
   return c;
+}
+
+const DAY_MS = 86_400_000;
+
+/**
+ * Records the day the letter was received (null clears it). Moves the response due date and the due dates of
+ * commitments that are still only proposed; approved or created commitments keep the date a person agreed to.
+ */
+export function setReceivedOn(c: ResponseCase, pack: RulePack, date: string | null, who: string | null, at: string): void {
+  if (date !== null) {
+    if (!isIsoDate(date)) throw new CaseRuleError('The receipt date must be an ISO date (YYYY-MM-DD).');
+    if (c.letter.letterDate && date < c.letter.letterDate) {
+      throw new CaseRuleError(`The receipt date cannot be before the letter date ${c.letter.letterDate}.`);
+    }
+  }
+  if (date === null) delete c.receivedOn;
+  else c.receivedOn = date;
+  const responseDue = responseDueDate(pack, c.letter, c.receivedOn);
+  if (c.draft && c.draft.responseDue && responseDue) {
+    const shift = Math.round((Date.parse(responseDue) - Date.parse(c.draft.responseDue)) / DAY_MS);
+    for (const k of c.draft.commitments) if (k.status === 'proposed') k.dueDate = addCalendarDays(k.dueDate, shift);
+    c.draft.responseDue = responseDue;
+  }
+  log(c, who, at, 'received-date-set', { receivedOn: c.receivedOn ?? null, responseDue });
 }
 
 export function setEvidence(c: ResponseCase, map: EvidenceMap, who: string | null, at: string): void {

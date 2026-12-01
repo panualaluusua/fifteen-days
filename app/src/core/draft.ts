@@ -139,8 +139,8 @@ export function proposeCommitments(
   return out;
 }
 
-export function responseDueDate(pack: RulePack, letter: ParsedLetter): string | null {
-  const start = pack.deadlineStart(letter);
+export function responseDueDate(pack: RulePack, letter: ParsedLetter, receivedOn?: string | null): string | null {
+  const start = pack.deadlineStart(letter, receivedOn);
   return start ? addBusinessDays(start, pack.responseBusinessDays, pack.holidays) : null;
 }
 
@@ -149,8 +149,9 @@ export function buildDraft(
   letter: ParsedLetter,
   evidence: Record<number, EvidenceMap>,
   letterSource: Citation,
+  receivedOn?: string | null,
 ): ResponseDraft {
-  const responseDue = responseDueDate(pack, letter);
+  const responseDue = responseDueDate(pack, letter, receivedOn);
   const commitments = letter.observations.flatMap((o) =>
     proposeCommitments(o, evidence[o.number], responseDue ?? letter.letterDate ?? '1970-01-01'),
   );

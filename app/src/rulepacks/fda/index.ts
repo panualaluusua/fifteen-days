@@ -369,7 +369,10 @@ export const fdaRulePack: RulePack = {
   responseBusinessDays: 15,
   holidays: HOLIDAYS,
   parseLetter,
-  deadlineStart: (l) => (l.kind === 'inspection-observations' ? l.inspectionEnd : l.letterDate),
+  // Form 483: 15 business days from the end of the inspection. Warning letter: "within fifteen (15) business days
+  // of receipt of this letter", so the receipt date when the team recorded it, else the letter date.
+  deadlineStart: (l, receivedOn) =>
+    l.kind === 'inspection-observations' ? l.inspectionEnd : (receivedOn ?? l.letterDate),
   findingDate: (l) => l.inspectionStart ?? l.letterDate,
   evidenceProfile: (t) => PROFILES[t] ?? PROFILES.other,
   observationSections: OBSERVATION_SECTIONS,

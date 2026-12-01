@@ -73,8 +73,11 @@ export interface RulePack {
   /** ISO dates that are not business days. */
   holidays: string[];
   parseLetter(text: string): ParsedLetter;
-  /** Day the response clock starts (the day itself is not counted). */
-  deadlineStart(letter: ParsedLetter): string | null;
+  /**
+   * Day the response clock starts (the day itself is not counted). `receivedOn` is the day the team recorded
+   * receiving the letter; a pack decides whether its clock runs from receipt.
+   */
+  deadlineStart(letter: ParsedLetter, receivedOn?: string | null): string | null;
   /** Date used to decide which procedure versions were in force for an observation. */
   findingDate(letter: ParsedLetter): string | null;
   evidenceProfile(findingType: string): EvidenceProfile;

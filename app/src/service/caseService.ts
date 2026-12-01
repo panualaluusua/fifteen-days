@@ -3,7 +3,7 @@
 
 import {
   approveCommitments, approvePart, CaseRuleError, commitmentIssueFields, commitmentsToCreate, editCommitment,
-  editSection, newCase, recordCreated, setDraft, setEvidence, type ResponseCase,
+  editSection, newCase, recordCreated, setDraft, setEvidence, setReceivedOn, type ResponseCase,
 } from '../core/case';
 import { buildDraft, type Citation } from '../core/draft';
 import { buildEvidenceMap, eventDateFrom, type IssueRecord, type SopEvidenceInput } from '../core/evidence';
@@ -222,7 +222,7 @@ export async function draftResponse(p: Platform, caseId: string, who: string | n
     const pack = getRulePack(c.rulePack);
     const missing = c.letter.observations.filter((o) => !c.evidence[o.number]).map((o) => o.number);
     if (missing.length) throw new CaseRuleError(`Gather evidence first for observation(s) ${missing.join(', ')}.`);
-    setDraft(c, buildDraft(pack, c.letter, c.evidence, c.letterSource), who, p.now().toISOString());
+    setDraft(c, buildDraft(pack, c.letter, c.evidence, c.letterSource, c.receivedOn), who, p.now().toISOString());
     await p.store.put(c);
     return c;
   });
@@ -241,6 +241,17 @@ export async function approve(p: Platform, caseId: string, part: string, who: st
   return guarded(async () => {
     const c = await loadCase(p, caseId);
     approvePart(c, part, who, p.now().toISOString());
+    await p.store.put(c);
+    return c;
+  });
+}
+
+/** Records (or clears, with null/empty) the day the letter was received; moves the response clock. */
+export async function setReceived(p: Platform, caseId: string, date: unknown, who: string | null) {
+  return guarded(async () => {
+    const c = await loadCase(p, caseId);
+    const d = typeof date === 'string' && date.trim() ? date.trim() : null;
+    setReceivedOn(c, getRulePack(c.rulePack), d, who, p.now().toISOString());
     await p.store.put(c);
     return c;
   });

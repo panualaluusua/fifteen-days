@@ -1,8 +1,9 @@
 // Local preview only (vite --mode mock): stands in for @forge/bridge using the same pure case rules as the
 // resolver, on a case captured from the dev site by scripts/live-workflow.ts. Never bundled in the Forge build.
 import data from './case.json';
+import { fdaRulePack } from '../../../src/rulepacks/fda';
 import {
-  approveCommitments, approvePart, CaseRuleError, commitmentsToCreate, editCommitment, editSection, recordCreated,
+  approveCommitments, approvePart, CaseRuleError, commitmentsToCreate, editCommitment, editSection, recordCreated, setReceivedOn,
   type ResponseCase,
 } from '../../../src/core/case';
 
@@ -33,6 +34,8 @@ export async function invoke(name: string, p: Record<string, any> = {}): Promise
     case 'draft':
       c = c ?? structuredClone(data as ResponseCase);
       return { ok: true, case: structuredClone(c) };
+    case 'setReceived':
+      return wrap(() => setReceivedOn(c!, fdaRulePack, p.receivedOn || null, me, now()));
     case 'editSection':
       return wrap(() => editSection(c!, p.part, p.key, p.text, me, now()));
     case 'approve':
