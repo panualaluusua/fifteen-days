@@ -12,7 +12,7 @@ const SPACE_KEY = process.env.SOP_SPACE_KEY ?? 'QMS';
 
 function cred(name: string): string {
   if (process.env[name]) return process.env[name]!;
-  for (const f of ['.env', '.env.txt']) {
+  for (const f of ['.env']) {
     if (!existsSync(f)) continue;
     const m = readFileSync(f, 'utf8').match(new RegExp(`^${name}=(.*)$`, 'm'));
     if (m) return m[1].trim();

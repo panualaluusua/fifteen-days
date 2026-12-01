@@ -1,6 +1,6 @@
 // Seeds the synthetic demo SOPs from specs/01-sop-version-at/test-cases.md into the dev site.
 // Run: node --experimental-strip-types scripts/seed-sops.ts
-// Reads FORGE_EMAIL and FORGE_API_TOKEN from the environment or from .env / .env.txt (named lines only).
+// Reads FORGE_EMAIL and FORGE_API_TOKEN from the environment or from .env.
 // Idempotent: a SOP page whose title already exists in the space is skipped.
 // Note: Confluence save times are "now", not the record dates in test-cases.md. The intended record date is
 // written into each version message ("recorded YYYY-MM-DD") so the demo can explain it.
@@ -13,7 +13,7 @@ const SPACE_KEY = process.env.SOP_SPACE_KEY ?? 'QMS';
 function loadCreds(): { email: string; token: string } {
   let email = process.env.FORGE_EMAIL ?? '';
   let token = process.env.FORGE_API_TOKEN ?? '';
-  for (const f of ['.env', '.env.txt']) {
+  for (const f of ['.env']) {
     if ((email && token) || !existsSync(f)) continue;
     for (const line of readFileSync(f, 'utf8').split(/\r?\n/)) {
       const m = line.match(/^(FORGE_EMAIL|FORGE_API_TOKEN)=(.*)$/);

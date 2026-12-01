@@ -1,36 +1,89 @@
 # Fifteen Days – Forge app
 
-Rovo agent + 483 Response Workbench. See `../CLAUDE.md` for the rules and `../specs/` for slices.
+Rovo agent + 483 Response Workbench. Rules: [`../CLAUDE.md`](../CLAUDE.md). Slices: [`../specs/`](../specs/).
+
+App id `dec5a243-012a-499f-8927-5daf5d68cae8` (Developer Space created 1 Dec 2026). Environment in use:
+`development`.
 
 ## Layout
+
 | Path | What |
 |---|---|
+| `manifest.yml` | Rovo agent, 5 actions, `rovo:mcp` (3 tools), Confluence global page, scopes |
+| `prompts/agent.md` | Rovo agent prompt (sections A–E, one per action) |
 | `src/core/` | Pure logic, no Forge imports (vitest): SOP version at date, page properties, rule-pack contract, evidence map, draft, case rules, text, business days |
-| `src/rulepacks/fda/` | Everything FDA: parser, 21 CFR classification, holidays, evidence profiles, response structure |
-| `src/confluence/`, `src/platform/` | asUser Confluence/Jira clients, KVS store |
+| `src/rulepacks/fda/` | Everything FDA: letter parser, 21 CFR classification, US holidays, evidence profiles, response structure |
+| `src/confluence/`, `src/platform/` | `asUser()` Confluence and Jira clients, KVS case store |
 | `src/service/` | Workflow (open, gather, draft, approve, create) with injected transports |
+| `src/audit/` | Audit log and revision cache in Forge KVS |
 | `src/index.ts` | Rovo action handlers + Workbench resolver |
-| `static/workbench/` | Custom UI (React + Vite) |
-| `scripts/` | `live-check.ts` (slice 1 cases vs. dev site), `live-workflow.ts` (slices 2–4 vs. dev site) |
+| `static/workbench/` | Custom UI (React + Vite); `dev/mockBridge.ts` for a local preview without Forge |
+| `scripts/` | `live-check.ts` (slice 1 cases against a site), `live-workflow.ts` (split + evidence + draft, no writes) |
+| `test/fixtures/` | Synthetic SOP histories and a synthetic Form 483 for unit tests |
 
-## Commands
+### Modules
+
+| Module | Key | What |
+|---|---|---|
+| `rovo:agent` | `fifteen-days-agent` | The agent, with actions `sop-version-at`, `split-observations`, `gather-evidence`, `draft-response` (GET) and `create-commitments` (CREATE, Rovo asks to confirm) |
+| `rovo:mcp` | | Exposes `sop-version-at`, `split-observations`, `gather-evidence` to external MCP clients |
+| `confluence:globalPage` | `workbench` | 483 Response Workbench |
+
+Scopes: `read:page:confluence`, `search:confluence`, `read:jira-work`, `write:jira-work`, `storage:app`.
+Compatibility: Confluence required, Jira optional.
+
+## Everyday commands (PowerShell, in `app/`)
+
 ```powershell
-npm test                      # vitest (76 tests)
-npx tsc --noEmit              # types
-cd static/workbench; npm run build          # UI bundle -> build/
-cd static/workbench; npm run preview:mock   # UI preview on http://localhost:5199 (needs dev/case.json from live-workflow)
-npx tsx scripts/live-check.ts # slice-1 cases against the dev site (API token from ../.env)
-npx tsx scripts/live-workflow.ts            # split + evidence + draft against the dev site (no writes)
+. ..\load-env.ps1                            # FORGE_EMAIL / FORGE_API_TOKEN from ../.env
+npm test                                     # vitest (76 tests)
+npm run typecheck                            # tsc --noEmit
+npm --prefix static/workbench run build      # UI bundle -> static/workbench/build/
+npm --prefix static/workbench run preview:mock   # UI preview on http://localhost:5199 (needs dev/case.json)
 ```
 
-## First deploy (once the app is registered)
+## Deploy and install
+
 ```powershell
-npx forge register            # in this folder; creates the Developer Space if needed (interactive, billing consent)
-cd static/workbench; npm run build; cd ../..
+npm test; npm run typecheck; npm --prefix static/workbench run build
 npx forge lint
 npx forge deploy -e development
-npx forge install -e development --site panu-codegeist.atlassian.net --product confluence
-npx forge install -e development --site panu-codegeist.atlassian.net --product jira   # optional product, same installation
+npx forge install -e development --upgrade --demo-site -p confluence    # after scope changes
+npx forge install -e development --upgrade -s panu-codegeist.atlassian.net -p confluence
 ```
-Then: Confluence > Apps > 483 Response Workbench; Rovo Chat > Fifteen Days. External MCP: admin.atlassian.com >
-Apps > Sites > site > Connected apps > Fifteen Days > enable tools; endpoint `https://mcp.atlassian.com/forge/<app uuid>`.
+
+The first install on a site is the same without `--upgrade`, once per product (`-p confluence`, `-p jira`).
+
+Gotchas found on the first deploy:
+- `forge lint` rejects action descriptions over 255 characters.
+- `tsconfig.json` must not set `noEmit`, or the Forge bundler emits nothing. The type check passes `--noEmit` on
+  the command line instead.
+
+## Sites and demo data
+
+| Site | Notes |
+|---|---|
+| `one-atlas-qtdv.atlassian.net` | Forge demo site (`npx forge site provision`), Rovo enterprise, expires 1 Mar 2027. Jira project QE seeded (QE-1..QE-14). Space creation via the API returns 403, so create the QMS space in the UI. |
+| `panu-codegeist.atlassian.net` | Original developer site. QMS space + QE project seeded. No Rovo agents on its plan. QE-15..QE-21 are accidental duplicates. |
+
+Seed a site from the repo root (idempotent):
+
+```powershell
+$env:ATLASSIAN_SITE = "https://one-atlas-qtdv.atlassian.net"
+node --experimental-strip-types scripts/seed-sops.ts             # SOP pages with versions in space QMS
+node --experimental-strip-types scripts/seed-quality-records.ts  # Jira QE records + the public warning letter page
+```
+
+End-to-end check without writes (in `app/`, same `ATLASSIAN_SITE`):
+
+```powershell
+npx tsx scripts/live-check.ts          # slice 1 cases
+npx tsx scripts/live-workflow.ts       # split + evidence + draft; writes ../evals/out-live-draft.json
+```
+
+## Using it
+
+- **Workbench:** Confluence > Apps > 483 Response Workbench.
+- **Rovo chat:** Ask Rovo > agent "Fifteen Days". Prompts and expected answers: [`../evals/rovo-chat.md`](../evals/rovo-chat.md).
+- **External MCP:** admin.atlassian.com > Apps > Sites > site > Connected apps > Fifteen Days > enable tools;
+  endpoint `https://mcp.atlassian.com/forge/<app uuid>`.

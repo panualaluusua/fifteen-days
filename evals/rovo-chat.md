@@ -1,4 +1,4 @@
-# Rovo Chat evaluation (manual, dev site)
+# Rovo Chat evaluation (manual, demo site one-atlas-qtdv)
 
 Run after each prompt or action change. Open the letter page
 "Inspection May 2026: FDA warning letter 320-27-18 (public example)" in QMS, start the Fifteen Days agent.

@@ -40,10 +40,20 @@ Background: `discovery/ideakortti-fda-483.md`. Architecture: `arkkitehtuuri/` (s
 
 ## Stack and commands
 
-- Forge CLI, TypeScript, Node 22 runtime. UI: Custom UI (React) in `static/workbench/`.
-- `forge lint` and `npx vitest run` before every deploy. `forge deploy -e development`, `forge tunnel` for debugging.
-- Dev site: Panu's Atlassian developer site (Confluence + Jira). Never deploy to production environment
-  before 18 Dec without asking.
+- Forge CLI 16 as a local devDependency in `app/` (`npx forge ...`), TypeScript, Node 22 runtime. UI: Custom UI
+  (React + Vite) in `app/static/workbench/`. Runbook with every command: `app/README.md`.
+- Before every deploy, in `app/`: `npm test`, `npm run typecheck`, `npm --prefix static/workbench run build`,
+  `npx forge lint`. Then `npx forge deploy -e development`. `forge tunnel` for debugging.
+- Credentials: `FORGE_EMAIL` and `FORGE_API_TOKEN` in `.env` (gitignored); load with `. .\load-env.ps1`.
+  Never print them.
+- Sites (both have the app installed from the `development` environment):
+  - **Demo site** `one-atlas-qtdv.atlassian.net`: Forge demo site with Rovo, expires 1 Mar 2027. Use this for Rovo
+    chat, the eval and the video.
+  - **Developer site** `panu-codegeist.atlassian.net`: original seeded site, no Rovo agents on its plan.
+- Seed scripts take `ATLASSIAN_SITE` and `SOP_SPACE_KEY` from the environment; run from the repo root with
+  `node --experimental-strip-types scripts/seed-*.ts`. They are idempotent.
+- Never deploy to the production environment before 18 Dec without asking. Marketplace listing is out of scope
+  for the hackathon (decided 1 Dec 2026).
 
 ## Language
 

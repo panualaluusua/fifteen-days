@@ -2,7 +2,7 @@
 
 Kuvat (englanniksi) on piirretty arkkitehtuurikuvapankin generaattorilla (`../../arkkitehtuurikuvat/01-context-layer/tools/build_diagrams.py`), joten ne vertautuvat pankin ABB:hen ja toimittajien SBB:ihin laatikko laatikolta. Pankkia ei muokata: `build.py` kääntää pankin suomenkieliset kehystekstit ja lisää Atlassian-sinisen tyylin.
 
-**Päivitys:** muokkaa `spec.py` ja aja `python build.py`. Kuvat kirjoitetaan kansioon `kuvat/`. Vanhat suomenkieliset versiot ovat kansiossa `kuvat/_fi/`.
+**Päivitys:** muokkaa `spec.py` ja aja `python build.py`. Kuvat kirjoitetaan kansioon `kuvat/`.
 
 | Kuva | Mitä näyttää |
 |---|---|

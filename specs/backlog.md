@@ -21,15 +21,15 @@ Scope is locked on 7 Dec. Anything new goes below, not into a slice.
   from the version message for demo pages, or accept the warning on live data.
 
 ## Added 30 Nov 2026 (overnight build, Claude Code)
-- **Duplicate seed records QE-15..QE-21** in Jira (seed idempotency bug, fixed). Delete them before the demo
-  (needs Panu's OK: permanent delete).
+- **Duplicate seed records QE-15..QE-21** on the old developer site panu-codegeist (seed idempotency bug, fixed).
+  The demo site has none. Delete only with Panu's OK (permanent delete).
 - ~~Marketplace bonus vs. app compatibility~~ **Decided 1 Dec 2026 (Panu):** no Marketplace listing for the
   hackathon. Keep the app Confluence + Jira. Revisit listing (paid, or Confluence-only split) in January 2027 if needed.
 - **Countdown for the demo:** the public letter is dated 2 Nov 2026, so on demo day it shows "late". Options: a
   "received on" date field in the Workbench, or demo with a synthetic Form 483 dated close to the recording.
-- **Rovo agents on the dev site:** Rovo access is on, but the site has no Rovo agents entitlement (Confluence/Jira
-  Standard); the only path found is a Teamwork Collection trial (plan change). Rovo chat eval and rovo:mcp wait for
-  this. Workbench works without Rovo.
+- ~~Rovo agents on the dev site~~ **Resolved 1 Dec 2026:** panu-codegeist has no Rovo agents on its plan, so the
+  demo runs on a Forge demo site (`forge site provision`: one-atlas-qtdv, Rovo enterprise, expires 1 Mar 2027).
+  Open there: create the QMS space in the UI (API returns 403), seed SOPs + letter, run `evals/rovo-chat.md`.
 - **Teamwork Graph** (bonus): not started; see slice 1 plan for the timebox.
 - **`app.rovo` metadata** required for `rovo:mcp` apps from 5 Jan 2027; add before submission.
 - **Evidence precision:** observation 1 lists six SOPs (CAPA, process validation as well as OOS). Fine for a demo;
