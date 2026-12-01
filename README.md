@@ -30,7 +30,7 @@ runs on Atlassian (no external servers or LLM APIs). See the constitution in [`C
 | 5 | `create-commitments` (Jira, after approval) | built, tested |
 | 6 | Demo data, video, submission | in progress |
 
-76 unit tests pass. The app is deployed to the Forge `development` environment and installed on two sites:
+80 unit tests pass. The app is deployed to the Forge `development` environment and installed on two sites:
 
 | Site | Use |
 |---|---|
