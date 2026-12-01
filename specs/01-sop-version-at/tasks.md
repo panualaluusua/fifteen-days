@@ -9,7 +9,7 @@
 - [x] Tests for cases 1–13, 15, 16 in `core/sopVersion.test.ts` (red)
 - [x] `core/pageProperties.ts` + tests with a real storage-format sample
 - [x] `core/sopVersion.ts` until tests are green
-- [ ] Rovo agent + `sop-version-at` action; deployed — ask case 1 in Rovo Chat on the demo site (needs QMS space seeded)
+- [x] Rovo agent + `sop-version-at` action; asked in Rovo Chat on the demo site 1 Dec (evals/rovo-chat.md rows 2–4, 8 pass)
 - [x] `confluence/sopSource.ts` with asUser; swap fixtures for live reads (live data verified with `scripts/live-check.ts`, asUser verified in the deployed Workbench 1 Dec)
 - [x] Script `scripts/seed-sops.ts` that creates the demo SOP pages and their versions on the dev site
 - [x] `audit/log.ts`

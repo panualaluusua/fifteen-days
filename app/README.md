@@ -63,13 +63,13 @@ Gotchas found on the first deploy:
 
 | Site | Notes |
 |---|---|
-| `one-atlas-qtdv.atlassian.net` | Forge demo site (`npx forge site provision`), Rovo enterprise, expires 1 Mar 2027. Jira project QE seeded (QE-1..QE-14). Space creation via the API returns 403, so create the QMS space in the UI. |
+| `one-atlas-qtdv.atlassian.net` | Forge demo site (`npx forge site provision`), Rovo enterprise, expires 1 Mar 2027. Seeded: Jira QE-1..QE-14, Confluence space key `PROJEKTINH` ("QMS - Quality Management System (demo)"; the API cannot create spaces here, it was made in the UI). Letter page 3538946. |
 | `panu-codegeist.atlassian.net` | Original developer site. QMS space + QE project seeded. No Rovo agents on its plan. QE-15..QE-21 are accidental duplicates. |
 
 Seed a site from the repo root (idempotent):
 
 ```powershell
-$env:ATLASSIAN_SITE = "https://one-atlas-qtdv.atlassian.net"
+$env:ATLASSIAN_SITE = "https://one-atlas-qtdv.atlassian.net"; $env:SOP_SPACE_KEY = "PROJEKTINH"
 node --experimental-strip-types scripts/seed-sops.ts             # SOP pages with versions in space QMS
 node --experimental-strip-types scripts/seed-quality-records.ts  # Jira QE records + the public warning letter page
 ```

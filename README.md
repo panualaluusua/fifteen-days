@@ -23,7 +23,7 @@ runs on Atlassian (no external servers or LLM APIs). See the constitution in [`C
 
 | Slice | What | State |
 |---|---|---|
-| 1 | `sop-version-at` action + `rovo:mcp` | built, tested, deployed; Rovo chat check pending |
+| 1 | `sop-version-at` action + `rovo:mcp` | built, tested, deployed; Rovo chat eval passes; external MCP not yet tried |
 | 2 | `split-observations` + eval set of 3 public FDA warning letters | built, eval green |
 | 3 | `gather-evidence` (SOP versions, records, gaps) | built, verified on the live site |
 | 4 | 483 Response Workbench (Custom UI, approvals, audit trail) | built, verified in Forge |
@@ -34,7 +34,7 @@ runs on Atlassian (no external servers or LLM APIs). See the constitution in [`C
 
 | Site | Use |
 |---|---|
-| `one-atlas-qtdv.atlassian.net` | **Demo site** (Forge demo site with Rovo; expires 1 Mar 2027). Jira project QE seeded; Confluence space QMS still to create. |
+| `one-atlas-qtdv.atlassian.net` | **Demo site** (Forge demo site with Rovo; expires 1 Mar 2027). Seeded: Jira project QE, Confluence space key `PROJEKTINH` (named "QMS - Quality Management System (demo)"). Rovo chat eval 1–8 pass. |
 | `panu-codegeist.atlassian.net` | Original developer site, fully seeded, but **no Rovo agents** on its plan. Workbench works there. |
 
 Open decisions and known issues: [`specs/backlog.md`](specs/backlog.md).
