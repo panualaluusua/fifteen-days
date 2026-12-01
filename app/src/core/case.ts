@@ -26,6 +26,8 @@ export interface ResponseCase {
   /** Page title of the letter and site base URL (for Jira browse links). */
   title?: string;
   siteUrl?: string;
+  /** Jira projects searched for quality records (shown in the Workbench, kept for the audit trail). */
+  recordProjects?: string[];
   letter: ParsedLetter;
   createdAt: string;
   evidence: Record<number, EvidenceMap>;

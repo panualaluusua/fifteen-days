@@ -69,10 +69,10 @@ export async function gatherEvidenceAction(payload: ActionPayload, context: Acti
   if (!opened.ok) return { status: 'error', detail: opened.error };
   const n = Number(payload.observation);
   const only = Number.isInteger(n) && n > 0 ? n : undefined;
-  const r = await gatherEvidence(p, pageId, who(context), only);
-  logDecision('gather-evidence', { pageId, observation: only ?? 'all', ok: r.ok });
+  const r = await gatherEvidence(p, pageId, who(context), only, payload.recordProjects);
+  logDecision('gather-evidence', { pageId, observation: only ?? 'all', projects: r.ok ? r.value.recordProjects : [], ok: r.ok });
   if (!r.ok) return { status: 'error', detail: r.error };
-  return { status: 'ok', caseId: pageId, observations: evidenceView(r.value, only) };
+  return { status: 'ok', caseId: pageId, recordsSearchedIn: r.value.recordProjects, observations: evidenceView(r.value, only) };
 }
 
 export async function draftResponseAction(payload: ActionPayload, context: ActionContext) {
@@ -132,7 +132,9 @@ resolver.define('findLetters', async () => {
   return (res.body?.results ?? []).map((h) => ({ id: h.content?.id, title: h.content?.title })).filter((x) => x.id);
 });
 resolver.define('openCase', async (req: Req) => out(await openCase(forgePlatform(), String(req.payload.pageId), actor(req), { refresh: !!req.payload.refresh })));
-resolver.define('gather', async (req: Req) => out(await gatherEvidence(forgePlatform(), String(req.payload.caseId), actor(req))));
+resolver.define('gather', async (req: Req) =>
+  out(await gatherEvidence(forgePlatform(), String(req.payload.caseId), actor(req), undefined, req.payload.recordProjects)),
+);
 resolver.define('draft', async (req: Req) => out(await draftResponse(forgePlatform(), String(req.payload.caseId), actor(req))));
 resolver.define('editSection', async (req: Req) => {
   const { caseId, part, key, text } = req.payload;

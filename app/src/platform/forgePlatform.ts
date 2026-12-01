@@ -61,5 +61,5 @@ export const kvsCaseStore: CaseStore = {
 };
 
 export function forgePlatform(): Platform {
-  return { confluence: forgeReader, jira: forgeJira, store: kvsCaseStore, cache: kvsRevisionCache, now: () => new Date() };
+  return { confluence: forgeReader, jira: forgeJira, store: kvsCaseStore, cache: kvsRevisionCache, now: () => new Date(), recordProjects: ['QE'] };
 }

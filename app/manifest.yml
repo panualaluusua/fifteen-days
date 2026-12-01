@@ -62,6 +62,11 @@ modules:
           type: string
           required: false
           description: Confluence page id or URL holding the letter. Leave empty when the user is on that page.
+        recordProjects:
+          title: Jira projects
+          type: string
+          required: false
+          description: Comma-separated keys of the Jira projects that hold quality records. Leave empty to use the projects set before (default QE).
         observation:
           title: Observation number
           type: integer

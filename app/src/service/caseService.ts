@@ -41,6 +41,8 @@ export interface Platform {
   store: CaseStore;
   cache: RevisionCache;
   now: () => Date;
+  /** Jira projects searched for quality records when neither the request nor the case names any. */
+  recordProjects?: string[];
 }
 
 export type Outcome<T> = { ok: true; value: T } | { ok: false; error: string };
@@ -58,10 +60,24 @@ export function sopSearchCql(keywords: string[]): string {
   return `type=page AND title ~ "SOP" AND (${terms})`;
 }
 
-export function issueSearchJql(keywords: string[], labels: string[]): string {
+export function issueSearchJql(keywords: string[], labels: string[], projects: string[] = []): string {
   const parts = keywords.map((k) => `text ~ "\\"${q(k)}\\""`);
   if (labels.length) parts.push(`labels in (${labels.map((l) => `"${q(l)}"`).join(', ')})`);
-  return `(${parts.join(' OR ')}) ORDER BY updated DESC`;
+  const scope = projects.length ? `project in (${projects.map((k) => `"${k}"`).join(', ')}) AND ` : '';
+  return `${scope}(${parts.join(' OR ')}) ORDER BY updated DESC`;
+}
+
+const PROJECT_KEY = /^[A-Z][A-Z0-9_]{1,9}$/;
+
+/**
+ * Jira projects that hold the quality records: the request (comma-separated or list), else the case's earlier
+ * choice, else the default. Only valid project keys are kept, and an invalid request never widens the scope.
+ */
+export function recordProjects(requested: unknown, fromCase: string[] | undefined, fallback: string[]): string[] {
+  const raw = Array.isArray(requested) ? requested.map(String) : typeof requested === 'string' ? requested.split(',') : [];
+  const keys = [...new Set(raw.map((k) => k.trim().toUpperCase()).filter((k) => PROJECT_KEY.test(k)))];
+  if (keys.length) return keys;
+  return fromCase?.length ? fromCase : fallback;
 }
 
 function siteFromBase(base: string): string {
@@ -139,9 +155,15 @@ async function findSops(p: Platform, keywords: string[], findingDate: string, to
   return out;
 }
 
-async function findIssues(p: Platform, keywords: string[], labels: string[], site: string): Promise<IssueRecord[]> {
+async function findIssues(
+  p: Platform,
+  keywords: string[],
+  labels: string[],
+  projects: string[],
+  site: string,
+): Promise<IssueRecord[]> {
   const res = await p.jira.search(
-    issueSearchJql(keywords, labels),
+    issueSearchJql(keywords, labels, projects),
     ['summary', 'labels', 'status', 'description', 'created'],
     MAX_ISSUES,
   );
@@ -167,9 +189,11 @@ export async function gatherEvidence(
   caseId: string,
   who: string | null,
   observation?: number,
+  projects?: unknown,
 ): Promise<Outcome<ResponseCase>> {
   return guarded(async () => {
     const c = await loadCase(p, caseId);
+    c.recordProjects = recordProjects(projects, c.recordProjects, p.recordProjects ?? []);
     const pack = getRulePack(c.rulePack);
     const findingDate = pack.findingDate(c.letter);
     if (!findingDate) throw new CaseRuleError('The letter has no inspection or letter date, so procedure versions cannot be dated.');
@@ -182,7 +206,7 @@ export async function gatherEvidence(
       const labels = [...new Set(profile.required.flatMap((r) => r.issueLabels ?? []))];
       const [sops, issues] = await Promise.all([
         findSops(p, profile.sopKeywords, findingDate, today),
-        findIssues(p, profile.issueKeywords, labels, site),
+        findIssues(p, profile.issueKeywords, labels, c.recordProjects, site),
       ]);
       setEvidence(c, buildEvidenceMap({ observation: o, profile, findingDate, sops, issues }), who, p.now().toISOString());
     }

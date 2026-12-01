@@ -40,6 +40,7 @@ const p: Platform = {
   store: { get: async (id) => mem.get(id), put: async (c) => void mem.set(c.id, c), list: async () => [] },
   cache: { get: async () => undefined, set: async () => undefined },
   now: () => new Date(),
+  recordProjects: ['QE'],
 };
 
 const pageId = process.argv[2] ?? '655382';

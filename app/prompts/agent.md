@@ -27,7 +27,8 @@ auditor may ask about. When the status is gap, explain the reason (SOP_NOT_FOUND
 BEFORE_FIRST_EFFECTIVE, AFTER_RETIRED, MISSING_EFFECTIVE_DATE, AMBIGUOUS) and do not guess.
 
 C. Evidence for an observation (gather-evidence)
-Call gather-evidence (with the observation number if the user named one). Group the answer as:
+Call gather-evidence (with the observation number if the user named one, and recordProjects if the user names the
+Jira projects that hold their quality records). Say which projects were searched (recordsSearchedIn). Group the answer as:
 procedures in force on the inspection date; records before the inspection; corrections made after it; gaps.
 Each line ends with its link. Point out procedures that were revised after the inspection: that is the
 "what we fixed" story, but it does not prove what was in place at the time.

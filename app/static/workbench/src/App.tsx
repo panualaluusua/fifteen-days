@@ -168,6 +168,7 @@ function CaseView({ c, busy, run, onClose, onRefresh }: {
 }) {
   const l = c.letter;
   const [projectKey, setProjectKey] = useState('QE');
+  const [recordProjects, setRecordProjects] = useState((c.recordProjects ?? ['QE']).join(', '));
   const [confirming, setConfirming] = useState(false);
   const approvedCount = c.draft?.commitments.filter((k) => k.status === 'approved' && !k.jiraKey).length ?? 0;
 
@@ -192,7 +193,11 @@ function CaseView({ c, busy, run, onClose, onRefresh }: {
         <Steps c={c} />
         {l.warnings.length > 0 && <div className="banner warn">{l.warnings.map((w) => <div key={w}>{w}</div>)}</div>}
         <div className="row">
-          <button className="primary" disabled={busy} onClick={() => run('Gathering evidence from Confluence and Jira', 'gather', { caseId: c.id })}>
+          <label>Quality records in Jira project(s){' '}
+            <input className="short" value={recordProjects} onChange={(e) => setRecordProjects(e.target.value.toUpperCase())}
+              aria-label="Jira projects that hold quality records, comma-separated" />
+          </label>
+          <button className="primary" disabled={busy} onClick={() => run('Gathering evidence from Confluence and Jira', 'gather', { caseId: c.id, recordProjects })}>
             {Object.keys(c.evidence).length ? 'Gather evidence again' : 'Gather evidence'}
           </button>
           <button disabled={busy || Object.keys(c.evidence).length < l.observations.length} onClick={() => run('Drafting', 'draft', { caseId: c.id })}>
@@ -225,7 +230,7 @@ function CaseView({ c, busy, run, onClose, onRefresh }: {
               <ol className="small">{o.requestedActions.map((a) => <li key={a.slice(0, 40)} className="pre">{a}</li>)}</ol>
             </details>
 
-            {ev && <EvidenceTable ev={ev} />}
+            {ev && <EvidenceTable ev={ev} projects={c.recordProjects} />}
 
             {od && (
               <>
@@ -280,10 +285,10 @@ function CaseView({ c, busy, run, onClose, onRefresh }: {
   );
 }
 
-function EvidenceTable({ ev }: { ev: EvidenceMap }) {
+function EvidenceTable({ ev, projects }: { ev: EvidenceMap; projects?: string[] }) {
   return (
     <>
-      <h3>Evidence <span className="muted small">procedures dated to {ev.findingDate}</span></h3>
+      <h3>Evidence <span className="muted small">procedures dated to {ev.findingDate}{projects?.length ? <> · records from {projects.join(', ')}</> : null}</span></h3>
       <table>
         <thead><tr><th>Source</th><th>What</th><th>When</th><th>Notes</th></tr></thead>
         <tbody>
