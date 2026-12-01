@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --bg: var(--ds-surface, #ffffff);
   --card: var(--ds-surface-raised, #ffffff);
   --text: var(--ds-text, #172b4d);
@@ -31,7 +31,7 @@ h4 { font-size: 14px; margin: 0; }
 .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
 .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
 .row.spread { justify-content: space-between; }
-input, textarea { font: inherit; color: var(--text); background: var(--ds-background-input, #fff); border: 1px solid var(--border); border-radius: 4px; padding: 6px 8px; }
+input, textarea, select { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 4px; padding: 6px 8px; }
 input { min-width: 280px; }
 input.short { min-width: 80px; width: 90px; }
 input[type='checkbox'] { min-width: 0; }

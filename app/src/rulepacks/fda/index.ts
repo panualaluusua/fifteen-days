@@ -5,6 +5,7 @@
 import { parseLongDate } from '../../core/businessDays';
 import { firstSentence } from '../../core/text';
 import type { EvidenceProfile, Observation, ParsedLetter, ResponseSection, RulePack } from '../../core/rulepack';
+import { fdaSampleData } from './sampleData';
 
 // US federal holidays (observed dates), 2025–2027.
 const HOLIDAYS = [
@@ -378,4 +379,5 @@ export const fdaRulePack: RulePack = {
   observationSections: OBSERVATION_SECTIONS,
   documentSections: DOCUMENT_SECTIONS,
   commitmentIssueType: 'Task',
+  sampleData: fdaSampleData,
 };

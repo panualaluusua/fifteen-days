@@ -18,3 +18,9 @@ export const kvsRevisionCache: RevisionCache = {
     await kvs.set(`rev:${pageId}:${version}`, rev);
   },
 };
+
+/** Audit record for sample-data steps (ids and outcomes only). */
+export async function appendSampleAudit(rec: { at: string }): Promise<void> {
+  const rand = Math.random().toString(36).slice(2, 8);
+  await kvs.set(`audit:${rec.at}:${rand}`, rec);
+}

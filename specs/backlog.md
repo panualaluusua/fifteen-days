@@ -36,3 +36,10 @@ Scope is locked on 7 Dec. Anything new goes below, not into a slice.
 - **Evidence precision:** observation 1 lists six SOPs (CAPA, process validation as well as OOS). Fine for a demo;
   later rank SOPs by keyword hits and show the top three.
 - **Effectiveness checks / root cause** are always human gaps; a later version could read them from linked CAPA fields.
+
+## Added 1 Dec 2026 (slice 6)
+- **SOP search is site-wide.** Two copies of the sample set on one site make every SOP ambiguous (developer site now
+  has QMS + SAMPLE). Option: limit SOP search to the letter's space or a configured QMS space.
+- **Developer site test data:** space `SAMPLE` and project `SQ` on panu-codegeist were created to test slice 6.
+  Delete only with Panu's OK (permanent).
+- **Sample SOPs are recorded "now"**, so all show `EFFECTIVE_BEFORE_RECORDED` (same item as above; decide before filming).

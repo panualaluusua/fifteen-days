@@ -104,10 +104,21 @@ export async function openCase(
   p: Platform,
   pageId: string,
   who: string | null,
-  opts: { refresh?: boolean; rulePack?: string } = {},
+  opts: { refresh?: boolean; rulePack?: string; recordProjects?: unknown } = {},
 ): Promise<Outcome<ResponseCase>> {
   const existing = await p.store.get(pageId);
-  if (existing && !opts.refresh) return ok(existing);
+  // Sample data: the person picked the Jira project the records went to, so the case searches there.
+  const projects = (c: ResponseCase) =>
+    opts.recordProjects === undefined ? c.recordProjects : recordProjects(opts.recordProjects, c.recordProjects, []);
+  if (existing && !opts.refresh) {
+    const wanted = projects(existing);
+    if (!wanted?.length || wanted.join() === existing.recordProjects?.join()) return ok(existing);
+    existing.recordProjects = wanted;
+    return guarded(async () => {
+      await p.store.put(existing);
+      return existing;
+    });
+  }
 
   const page = await p.confluence.getPage(pageId);
   if ([401, 403, 404].includes(page.status) || !page.body) {
@@ -128,6 +139,8 @@ export async function openCase(
   fresh.title = page.body.title;
   return guarded(async () => {
     const c = existing ? rereadLetter(existing, fresh, who, at) : fresh;
+    const wanted = projects(c);
+    if (wanted?.length) c.recordProjects = wanted;
     await p.store.put(c);
     return c;
   });

@@ -4,23 +4,26 @@ Updated 1 Dec 2026. Read this first when you continue the project in a new sessi
 
 ## State
 
-- Slices 1–5 built, 88 unit tests green, deployed to the Forge `development` environment.
+- Slices 1–6 built, 111 unit tests green, deployed to the Forge `development` environment (app version 3.x after the
+  scope change; both sites upgraded with `forge install --upgrade`).
 - Installed on the demo site `one-atlas-qtdv.atlassian.net` (Rovo, expires 1 Mar 2027) and the old developer site
   `panu-codegeist.atlassian.net`. Demo data seeded on both (demo site: space key `PROJEKTINH`, Jira project `QE`,
   letter page 3538946).
 - Rovo chat evaluation rows 1–8 pass on the demo site (`evals/rovo-chat.md`). Row 9 (second user) dropped: no second
   user available.
-- External MCP tools enabled on the demo site (Connected apps > Fifteen Days > Tools). Server `fifteen-days` is in
-  `.mcp.json`; OAuth not done yet.
+- External MCP tools enabled on the demo site; OAuth done 1 Dec. Claude Code as MCP client: `sop-version-at`
+  (SOP-042, 2026-03-12) → 3.0 valid 2026-02-01..2026-06-15, page 3637256 v4; `split-observations` (page 3538946) →
+  2 observations, due 2026-12-22.
+- Slice 6 "Set up sample data" tested live on the developer site (empty space `SAMPLE`, project `SQ`): 25 steps
+  created, case opened with records from SQ, second run creates nothing. A transient Confluence 409 between page
+  updates is now retried in the service.
 - Decisions: no Marketplace listing; countdown uses a "received on" date; `app.rovo` metadata added.
 
 ## Next, in order
 
-1. **MCP client test.** Panu runs `/mcp` in Claude Code, picks `fifteen-days`, approves OAuth for the demo site.
-   Then call `sop-version-at` (SOP-042, 2026-03-12 → 3.0) and `split-observations` (page 3538946).
-2. **Sample data for judges** (waiting for Panu's go): "Load sample data" in the Workbench, after confirmation,
-   creates the demo SOPs, QE records and letter in a space/project the judge picks. Needs write scopes. See
-   `docs/submission-checklist.md` → "Open risk".
+1. **Sample data on the demo site?** Do not load it into a second space on the demo site: SOP search is site-wide,
+   so duplicates make every SOP ambiguous. For the video, film the button on a fresh site or show the review step only.
+2. ~~MCP client test~~ and ~~sample data button~~ done 1 Dec 2026.
 3. **Seeded "recorded after effective date" notes:** every seeded SOP shows the back-dating warning. Decide before
    filming (`specs/backlog.md`).
 4. **Real Jira write test (slice 5):** approve commitments in the Workbench on the demo site, create tasks, check QE.

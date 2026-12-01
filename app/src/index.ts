@@ -9,6 +9,8 @@ import {
   updateSection, type Outcome,
 } from './service/caseService';
 import { draftView, evidenceView, letterView } from './service/views';
+import { runSampleStep, samplePlan, sampleTargets } from './service/sampleService';
+import { forgeSamplePlatform } from './platform/forgeSample';
 
 interface ActionContext {
   principal?: { accountId: string };
@@ -135,7 +137,27 @@ resolver.define('findLetters', async () => {
   const res = await forgeReader.searchPages(cql);
   return (res.body?.results ?? []).map((h) => ({ id: h.content?.id, title: h.content?.title })).filter((x) => x.id);
 });
-resolver.define('openCase', async (req: Req) => out(await openCase(forgePlatform(), String(req.payload.pageId), actor(req), { refresh: !!req.payload.refresh })));
+resolver.define('openCase', async (req: Req) =>
+  out(await openCase(forgePlatform(), String(req.payload.pageId), actor(req), { refresh: !!req.payload.refresh, recordProjects: req.payload.recordProjects })),
+);
+
+// Slice 6: sample data. The UI shows the plan and asks the person to confirm before the first sampleStep call.
+const noSample = { ok: false, error: 'This rule pack has no sample data.' };
+resolver.define('sampleTargets', async () => {
+  const p = forgeSamplePlatform();
+  return p ? sampleTargets(p) : noSample;
+});
+resolver.define('samplePlan', async (req: Req) => {
+  const p = forgeSamplePlatform();
+  return p ? samplePlan(p, { spaceId: req.payload.spaceId, projectKey: req.payload.projectKey }) : noSample;
+});
+resolver.define('sampleStep', async (req: Req) => {
+  const p = forgeSamplePlatform();
+  if (!p) return noSample;
+  const r = await runSampleStep(p, { spaceId: req.payload.spaceId, projectKey: req.payload.projectKey }, String(req.payload.stepId), actor(req));
+  logDecision('sample-step', { step: req.payload.stepId, ok: r.ok, outcome: r.ok ? r.value.outcome : undefined });
+  return r;
+});
 resolver.define('gather', async (req: Req) =>
   out(await gatherEvidence(forgePlatform(), String(req.payload.caseId), actor(req), undefined, req.payload.recordProjects)),
 );

@@ -165,6 +165,8 @@ app:
 permissions:
   scopes:
     - read:page:confluence
+    - write:page:confluence
+    - read:space:confluence
     - search:confluence
     - read:jira-work
     - write:jira-work

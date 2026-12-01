@@ -43,18 +43,18 @@ Note: the demo site `one-atlas-qtdv` expires 1 Mar 2027, after judging. The `app
 Technological implementation · Design · Potential impact · Innovation/idea · Presentation. Stage 1 is pass/fail:
 fits the theme and uses the required APIs. How the video covers each criterion: see `demo-script.md`.
 
-## Open risk: judges test on an empty site
+## Judges test on an empty site (resolved 1 Dec 2026)
 
-The rules say the app must install via the link and "function as depicted in the video". On a judge's site there is
-no SOP history, no quality records and no letter, so every action would only return gaps. Options:
+The rules say the app must install via the link and "function as depicted in the video". On an empty site every
+action would only return gaps, so the Workbench start screen has **"Set up sample data"** (slice 6,
+`specs/06-sample-data/`): the judge picks a Confluence space and a Jira project, reviews what will be created,
+confirms, and the app writes the demo SOPs (with version history), 14 quality records and the public letter as the
+judge, then opens the letter with records searched in the chosen project. Seed scripts in `scripts/` use the same
+data for developers.
 
-1. **Sample data button in the Workbench** (recommended): "Load sample data" creates the demo SOP pages with their
-   versions, the QE records and the public letter page in a space and Jira project the judge picks, after the judge
-   confirms. Needs write scopes for Confluence pages and Jira project/issue creation; reuses the seed logic in
-   `scripts/`. Effort: about 1 day.
-2. **Instructions only:** ask judges to run the seed scripts with their own API token. Simple for us, but a high bar
-   for judges and easy to skip.
-3. **Both:** button for judges, scripts for developers.
+- [ ] Mention it in the Devpost testing instructions: "Confluence > Apps > 483 Response Workbench > Set up sample data".
+- Known limit: SOP search is site-wide. Loading the set into two spaces on one site makes every SOP ambiguous
+  (reported as a gap, never guessed). Instructions: load once per site.
 
 ## Before submitting
 

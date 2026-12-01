@@ -76,6 +76,14 @@ export function App() {
     run('Reading the letter', 'openCase', { pageId, refresh });
   };
 
+  async function loadSample(pageId: string, projectKey: string) {
+    await run('Opening the sample letter', 'openCase', { pageId, recordProjects: projectKey });
+    setNotice(
+      `Sample data loaded. Quality records are searched in ${projectKey}. Confluence search can take a minute to index ` +
+        'the new pages: if Gather evidence finds no procedures, wait a moment and gather again.',
+    );
+  }
+
   return (
     <div className="wb">
       <header className="wb-head">
@@ -116,6 +124,8 @@ export function App() {
           )}
         </section>
       )}
+
+      {!c && <SampleData disabled={!!busy} onLoaded={loadSample} />}
 
       {busy && <div className="banner info" role="status">{busy}…</div>}
       {error && <div className="banner error" role="alert">{error}</div>}
@@ -415,5 +425,149 @@ function CommitmentRow({ c, k, checked, onToggle, busy, run }: { c: ResponseCase
         {dirty && <button disabled={busy} onClick={() => run('Saving', 'editCommitment', { caseId: c.id, id: k.id, text, dueDate: due })}>Save</button>}
       </td>
     </tr>
+  );
+}
+
+// ---- Slice 6: load sample data ---------------------------------------------------------------------------------
+
+type Targets = { setName: string; spaces: { id: string; key: string; name: string }[]; projects: { key: string; name: string }[] };
+type Step = { id: string; kind: 'sop' | 'record' | 'letter'; label: string; exists: boolean };
+type Plan = { target: { spaceId: string; projectKey: string; spaceKey: string }; steps: Step[] };
+type StepResult = { step: string; outcome: 'created' | 'completed' | 'skipped'; letterPageId?: string };
+type Out<T> = { ok: true; value: T } | { ok: false; error: string };
+
+function SampleData({ disabled, onLoaded }: { disabled: boolean; onLoaded: (letterPageId: string, projectKey: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const [targets, setTargets] = useState<Targets | null>(null);
+  const [spaceId, setSpaceId] = useState('');
+  const [projectKey, setProjectKey] = useState('');
+  const [plan, setPlan] = useState<Plan | null>(null);
+  const [done, setDone] = useState<Record<string, StepResult['outcome']>>({});
+  const [running, setRunning] = useState<string | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+
+  async function start() {
+    setOpen(true);
+    setErr(null);
+    const r = await call<Out<Targets>>('sampleTargets').catch((e) => ({ ok: false as const, error: String(e) }));
+    if (!r.ok) return setErr(r.error);
+    setTargets(r.value);
+    if (r.value.spaces.length === 1) setSpaceId(r.value.spaces[0].id);
+    if (r.value.projects.length === 1) setProjectKey(r.value.projects[0].key);
+  }
+
+  async function review() {
+    setErr(null);
+    setPlan(null);
+    setDone({});
+    setRunning('Checking what is already there');
+    const r = await call<Out<Plan>>('samplePlan', { spaceId, projectKey }).catch((e) => ({ ok: false as const, error: String(e) }));
+    setRunning(null);
+    if (!r.ok) return setErr(r.error);
+    setPlan(r.value);
+  }
+
+  async function load() {
+    if (!plan) return;
+    setErr(null);
+    let letterPageId: string | undefined;
+    const results = { ...done };
+    for (const [i, s] of plan.steps.entries()) {
+      if (results[s.id]) continue; // finished in an earlier attempt
+      setRunning(`Step ${i + 1} of ${plan.steps.length}: ${s.label}`);
+      const r = await call<Out<StepResult>>('sampleStep', { spaceId: plan.target.spaceId, projectKey: plan.target.projectKey, stepId: s.id }).catch(
+        (e) => ({ ok: false as const, error: String(e) }),
+      );
+      if (!r.ok) {
+        setRunning(null);
+        return setErr(`${s.label}: ${r.error} Nothing after this step was written. Fix the cause and press Continue.`);
+      }
+      results[s.id] = r.value.outcome;
+      if (r.value.letterPageId) letterPageId = r.value.letterPageId;
+      setDone({ ...results });
+    }
+    setRunning(null);
+    if (letterPageId) onLoaded(letterPageId, plan.target.projectKey);
+  }
+
+  if (!open) {
+    return (
+      <section className="card">
+        <h2>No letter on this site yet?</h2>
+        <p className="muted">
+          Load the sample set: synthetic SOP pages with version history, synthetic quality records in Jira and a public FDA
+          warning letter. You choose the space and project and confirm before anything is written.
+        </p>
+        <button onClick={start} disabled={disabled}>Set up sample data</button>
+      </section>
+    );
+  }
+
+  const count = (k: Step['kind'], exists: boolean) => plan?.steps.filter((s) => s.kind === k && s.exists === exists).length ?? 0;
+  const space = targets?.spaces.find((s) => s.id === spaceId);
+  const finished = plan ? plan.steps.filter((s) => done[s.id]).length : 0;
+
+  return (
+    <section className="card">
+      <h2>Load sample data</h2>
+      {targets && <p className="muted">{targets.setName}. Everything is written as you, with your permissions.</p>}
+      {!targets && !err && <p className="muted">Loading your spaces and projects…</p>}
+      {targets && (
+        <div className="row">
+          <label>Confluence space{' '}
+            <select value={spaceId} onChange={(e) => (setSpaceId(e.target.value), setPlan(null))} disabled={!!running}>
+              <option value="">Choose…</option>
+              {targets.spaces.map((s) => <option key={s.id} value={s.id}>{s.name} ({s.key})</option>)}
+            </select>
+          </label>
+          <label>Jira project{' '}
+            <select value={projectKey} onChange={(e) => (setProjectKey(e.target.value), setPlan(null))} disabled={!!running}>
+              <option value="">Choose…</option>
+              {targets.projects.map((x) => <option key={x.key} value={x.key}>{x.name} ({x.key})</option>)}
+            </select>
+          </label>
+          <button onClick={review} disabled={!spaceId || !projectKey || !!running}>Review</button>
+          <button className="link" onClick={() => (setOpen(false), setPlan(null))} disabled={!!running}>Cancel</button>
+        </div>
+      )}
+      {targets && targets.projects.length === 0 && <p className="warn small">You cannot create issues in any Jira project. Ask an admin for a project first.</p>}
+
+      {plan && (
+        <div className="confirm" role="dialog" aria-label="Confirm sample data">
+          {plan.steps.every((s) => s.exists) ? (
+            <p><strong>The sample set is already in {space?.name ?? plan.target.spaceKey} and {plan.target.projectKey}.</strong> Loading again only completes missing versions or statuses, then opens the letter.</p>
+          ) : (<>
+          <p><strong>This writes to {space?.name ?? plan.target.spaceKey} and Jira project {plan.target.projectKey} as you:</strong></p>
+          <ul>
+            <li>{count('sop', false)} SOP pages with {plan.steps.filter((s) => s.kind === 'sop' && !s.exists).reduce((n, s) => n + Number(s.label.match(/\((\d+) version/)?.[1] ?? 1), 0)} versions in total</li>
+            <li>{count('record', false)} quality records (Jira issues)</li>
+            <li>{count('letter', false)} letter page</li>
+          </ul>
+          </>)}
+          {plan.steps.some((s) => s.exists) && !plan.steps.every((s) => s.exists) && (
+            <p className="muted small">
+              Already there and not created again: {count('sop', true)} SOP pages, {count('record', true)} records, {count('letter', true)} letter
+              (only missing versions or statuses are completed).
+            </p>
+          )}
+          <p className="muted small">All content is marked as synthetic demo data. The letter is a public FDA warning letter.</p>
+          <div className="row">
+            <button className="primary" onClick={load} disabled={!!running}>{finished > 0 ? 'Continue' : plan.steps.every((s) => s.exists) ? 'Open the sample letter' : 'Load sample data'}</button>
+            <button onClick={() => setPlan(null)} disabled={!!running}>Cancel</button>
+            {finished > 0 && <span className="muted small">{finished} of {plan.steps.length} steps done</span>}
+          </div>
+          <details>
+            <summary>All {plan.steps.length} steps</summary>
+            <ul className="plain small">
+              {plan.steps.map((s) => (
+                <li key={s.id}>{done[s.id] ? <span className="ok">✓ {done[s.id]}</span> : s.exists ? <span className="muted">exists</span> : <span className="muted">to create</span>} {s.label}</li>
+              ))}
+            </ul>
+          </details>
+        </div>
+      )}
+      {running && <div className="banner info" role="status">{running}…</div>}
+      {err && <div className="banner error" role="alert">{err}</div>}
+    </section>
   );
 }

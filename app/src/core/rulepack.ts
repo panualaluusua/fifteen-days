@@ -1,6 +1,8 @@
 // Rule pack contract. Core code depends only on this file; regulator-specific content (FDA etc.) lives in
 // src/rulepacks/<id>/ and is selected through src/rulepacks/index.ts (constitution rule 7).
 
+import type { SampleSet } from './sampleData';
+
 export interface Observation {
   number: number;
   /** First sentence of the observation, e.g. "Your firm failed to ...". */
@@ -87,4 +89,6 @@ export interface RulePack {
   documentSections: ResponseSection[];
   /** Project key and issue type used for commitment tasks. */
   commitmentIssueType: string;
+  /** Demo set the Workbench can load on an empty site (slice 6). */
+  sampleData?: SampleSet;
 }
