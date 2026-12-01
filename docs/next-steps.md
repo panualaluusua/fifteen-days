@@ -4,7 +4,7 @@ Updated 1 Dec 2026. Read this first when you continue the project in a new sessi
 
 ## State
 
-- Slices 1–6 built, 111 unit tests green, deployed to the Forge `development` environment (app version 3.x after the
+- Slices 1–6 built, 119 unit tests green, deployed to the Forge `development` environment (app version 3.x after the
   scope change; both sites upgraded with `forge install --upgrade`).
 - Installed on the demo site `one-atlas-qtdv.atlassian.net` (Rovo, expires 1 Mar 2027) and the old developer site
   `panu-codegeist.atlassian.net`. Demo data seeded on both (demo site: space key `PROJEKTINH`, Jira project `QE`,
@@ -25,8 +25,9 @@ Updated 1 Dec 2026. Read this first when you continue the project in a new sessi
    so duplicates make every SOP ambiguous. For the video, film the button on a fresh site or show the review step only.
 2. ~~MCP client test~~ and ~~sample data button~~ done 1 Dec 2026.
 3. ~~Back-dating notes on seeded SOPs~~ decided and done 1 Dec 2026: demo pages declare their record date; demo site
-   SOPs re-seeded (old pages in the Confluence trash). Only SOP-055 warns. **Re-run the Rovo chat eval** (rows 2, 3, 8
-   should no longer mention back-dating; the agent prompt got one sentence about `recordedAtSource`).
+   SOPs re-seeded (old pages in the Confluence trash). Only SOP-055 warns. Rovo chat eval re-run 1 Dec on 3.5.0:
+   rows 1–8 pass; `recordedAtSource` now reaches the agent only together with a back-dating warning. The demo-site
+   case draft was rebuilt by eval row 6 (new SOP page ids). Developer-site test data (SAMPLE, SQ) confirmed deleted.
 4. **Real Jira write test (slice 5):** approve commitments in the Workbench on the demo site, create tasks, check QE.
 5. **Production deploy + sharing** (Panu's OK required; target ~15 Dec): `npx forge deploy -e production`,
    Developer console > Distribution > Sharing, Confluence + Jira, test the installation link.

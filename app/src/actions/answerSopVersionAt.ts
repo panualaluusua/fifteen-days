@@ -23,11 +23,20 @@ export interface Deps {
   now: () => Date;
 }
 
+/** What the agent sees: recordedAtSource only travels with a back-dating warning, where it matters. */
+export type ActionResult = Result | Omit<Extract<Result, { status: 'found' }>, 'recordedAtSource'>;
+
+function forAgent(result: Result): ActionResult {
+  if (result.status !== 'found' || result.warnings.includes('EFFECTIVE_BEFORE_RECORDED')) return result;
+  const { recordedAtSource: _omit, ...rest } = result;
+  return rest;
+}
+
 export async function answerSopVersionAt(
   input: { sopId?: unknown; date?: unknown },
   who: string | null,
   deps: Deps,
-): Promise<Result> {
+): Promise<ActionResult> {
   const sopId = normalizeSopId(typeof input.sopId === 'string' ? input.sopId : '');
   const date = typeof input.date === 'string' ? input.date.trim() : '';
 
@@ -65,5 +74,5 @@ export async function answerSopVersionAt(
       ? { version: result.version, confluencePageId: result.confluencePageId, confluenceVersion: result.confluenceVersion }
       : {}),
   });
-  return result;
+  return forAgent(result);
 }

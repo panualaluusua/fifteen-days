@@ -128,4 +128,26 @@ describe('loadSopPages: declared demo record date', () => {
     const r = await loadSopPages(reader, 'SOP-9');
     expect(r.kind === 'ok' && r.pages[0].revisions[0]).toMatchObject({ recordedAt: '2024-12-20T00:00:00Z', recordedAtSource: 'demo-declared' });
   });
+
+  // Eval 1 Dec 2026: the agent mentioned "demo content" on every answer while the field was there.
+  const demoReader = (declared: string) =>
+    fakeReader({
+      searchPages: async () => ({ status: 200, body: { results: [{ content: { id: '9', title: 'SOP-9', type: 'page' } }] } }),
+      listVersions: async () => ({ status: 200, body: { results: [{ number: 1, createdAt: '' }] } }),
+      getPage: async () => ({
+        status: 200,
+        body: pageAt('9', 1, details('SOP-9', '1.0', '2025-01-15') + `<p>Synthetic demo content for Fifteen Days (Codegeist 2026). Not a real procedure. Demo record date: ${declared}.</p>`),
+      }),
+    });
+
+  it('the action leaves recordedAtSource out when there is no back-dating warning', async () => {
+    const r = await answerSopVersionAt({ sopId: 'SOP-9', date: '2025-02-10' }, null, deps(demoReader('2024-12-20')));
+    expect(r.status).toBe('found');
+    expect(r).not.toHaveProperty('recordedAtSource');
+  });
+
+  it('the action keeps recordedAtSource next to an EFFECTIVE_BEFORE_RECORDED warning', async () => {
+    const r = await answerSopVersionAt({ sopId: 'SOP-9', date: '2025-02-10' }, null, deps(demoReader('2025-01-20')));
+    expect(r).toMatchObject({ warnings: ['EFFECTIVE_BEFORE_RECORDED'], recordedAtSource: 'demo-declared' });
+  });
 });
