@@ -1,4 +1,4 @@
-# Where we are and what is next
+﻿# Where we are and what is next
 
 Updated 2 Dec 2026. Read this first when you continue the project in a new session.
 Deadline: **Tue 22 Dec 2026 22:00 Helsinki** (Devpost). Judging 5 Jan – 3 Feb 2027.
@@ -24,8 +24,8 @@ Deadline: **Tue 22 Dec 2026 22:00 Helsinki** (Devpost). Judging 5 Jan – 3 Feb 
 
 ## To do, in order
 
-1. **Panu: watch the rough cut** and list fixes (Act 3 and the new captions have not been reviewed by Panu yet).
-2. **Commit and push** `video/` sources (mp4s, `out/` and `.profile/` are gitignored) and the docs. Needs Panu's OK
+1. ~~**Panu: watch the rough cut**~~ done 2 Dec: Panu OK, no fixes. (was: list fixes (Act 3 and the new captions have not been reviewed by Panu yet).
+2. ~~**Commit and push**~~ done 2 Dec (5633060). (was: `video/` sources (mp4s, `out/` and `.profile/` are gitignored) and the docs. Needs Panu's OK
    (public repo). `docs/demo-story.md` is superseded by `demo-script.md`: delete or keep out of git.
 3. **Re-take Act 2 only if the app or its UI changes** before 19 Dec (scope locked since 7 Dec, so probably not).
    Each scene is a script (`video/act2/s2x.mjs`); 2.5 needs PROPOSED commitments (2.3, 2.4 left), 2.4 starts with
