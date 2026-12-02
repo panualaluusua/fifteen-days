@@ -1,4 +1,4 @@
-// Loads every Confluence version of the page(s) that claim a given SOP id, as SopPage objects for core/sopVersion.
+﻿// Loads every Confluence version of the page(s) that claim a given SOP id, as SopPage objects for core/sopVersion.
 // Transport-agnostic: the Forge app passes an asUser reader (confluence/forgeReader.ts); scripts can pass a
 // Basic-auth reader to test against the dev site. No Forge imports here.
 
@@ -21,6 +21,8 @@ export interface PageAtVersion {
   id: string;
   title: string;
   version: { number: number; createdAt: string };
+  /** Confluence v2 pages carry the id of their space. */
+  spaceId?: string;
   body?: { storage?: { value: string } };
   _links?: { base?: string };
 }
@@ -32,6 +34,8 @@ export interface ConfluenceReader {
   listVersions(pageId: string, cursor?: string): Promise<HttpResult<{ results: VersionItem[]; _links?: { next?: string } }>>;
   /** Page body in storage format. version undefined = current. */
   getPage(pageId: string, version?: number): Promise<HttpResult<PageAtVersion>>;
+  /** Space key for a space id (used to keep SOP search inside the letter's space). Optional for script readers. */
+  spaceKey?(spaceId: string): Promise<string | null>;
 }
 
 /** Parsed properties of one immutable historical version. Never holds the page body. */
@@ -50,9 +54,10 @@ const DENIED = new Set([401, 403, 404]);
 const MAX_CANDIDATES = 10;
 const MAX_VERSIONS = 200;
 
-export function cqlForSop(sopId: string): string {
+export function cqlForSop(sopId: string, spaceKey?: string | null): string {
   const safe = sopId.replace(/["\\]/g, '');
-  return `type=page AND title ~ "\\"${safe}\\""`;
+  const space = spaceKey ? ` AND space = "${spaceKey.replace(/["\\]/g, '')}"` : '';
+  return `type=page AND title ~ "\\"${safe}\\""${space}`;
 }
 
 function cursorFrom(next?: string): string | undefined {
@@ -74,8 +79,9 @@ export async function loadSopPages(
   reader: ConfluenceReader,
   sopId: string,
   cache: RevisionCache = noCache,
+  spaceKey?: string | null,
 ): Promise<LoadResult> {
-  const search = await reader.searchPages(cqlForSop(sopId));
+  const search = await reader.searchPages(cqlForSop(sopId, spaceKey));
   if (DENIED.has(search.status)) return { kind: 'denied', status: search.status };
   if (search.status >= 400 || !search.body) throw new Error(`Confluence search failed: ${search.status}`);
 

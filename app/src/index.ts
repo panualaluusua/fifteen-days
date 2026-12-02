@@ -5,8 +5,8 @@ import { appendAudit, kvsRevisionCache } from './audit/log';
 import { forgeReader } from './confluence/forgeReader';
 import { forgePlatform } from './platform/forgePlatform';
 import {
-  approve, approveCommitmentIds, createCommitmentTasks, draftResponse, gatherEvidence, openCase, setReceived, updateCommitment,
-  updateSection, type Outcome,
+  approve, approveCommitmentIds, createCommitmentTasks, draftResponse, gatherEvidence, openCase, publishResponse, setReceived,
+  updateCommitment, updateSection, type Outcome,
 } from './service/caseService';
 import { draftView, evidenceView, letterView } from './service/views';
 import { runSampleStep, samplePlan, sampleTargets } from './service/sampleService';
@@ -19,8 +19,6 @@ interface ActionPayload {
   [k: string]: unknown;
   context?: { confluence?: { contentId?: string } };
 }
-
-const DEFAULT_PROJECT = 'QE';
 
 const who = (ctx: ActionContext) => ctx?.principal?.accountId ?? null;
 
@@ -109,8 +107,10 @@ export async function draftResponseAction(payload: ActionPayload, context: Actio
 export async function createCommitmentsAction(payload: ActionPayload, context: ActionContext) {
   const pageId = letterPageId(payload);
   if (!pageId) return needPage;
-  const projectKey = typeof payload.projectKey === 'string' && payload.projectKey.trim() ? payload.projectKey.trim().toUpperCase() : DEFAULT_PROJECT;
-  const r = await createCommitmentTasks(forgePlatform(), pageId, projectKey, who(context));
+  // No project given: the case's own record project (the one chosen when the sample set or records were loaded).
+  const requested = typeof payload.projectKey === 'string' && payload.projectKey.trim() ? payload.projectKey : null;
+  const r = await createCommitmentTasks(forgePlatform(), pageId, requested, who(context));
+  const projectKey = r.ok ? r.value.report.projectKey : requested;
   logDecision('create-commitments', { pageId, projectKey, ok: r.ok, created: r.ok ? r.value.report.created.length : 0 });
   if (!r.ok) return { status: 'error', detail: r.error };
   const { report } = r.value;
@@ -121,7 +121,7 @@ export async function createCommitmentsAction(payload: ActionPayload, context: A
       notApproved: report.skipped,
     };
   }
-  return { status: 'ok', projectKey, ...report };
+  return { status: 'ok', ...report };
 }
 
 // ---- Workbench resolver ---------------------------------------------------------------------------------------
@@ -178,9 +178,14 @@ resolver.define('approveCommitments', async (req: Req) =>
   out(await approveCommitmentIds(forgePlatform(), String(req.payload.caseId), (req.payload.ids ?? []).map(String), actor(req))),
 );
 resolver.define('createCommitments', async (req: Req) => {
-  const projectKey = String(req.payload.projectKey || DEFAULT_PROJECT).toUpperCase();
-  const r = await createCommitmentTasks(forgePlatform(), String(req.payload.caseId), projectKey, actor(req));
+  const requested = req.payload.projectKey ? String(req.payload.projectKey) : null;
+  const r = await createCommitmentTasks(forgePlatform(), String(req.payload.caseId), requested, actor(req));
   return r.ok ? { ok: true, case: r.value.case, report: r.value.report } : { ok: false, error: r.error };
+});
+resolver.define('publishResponse', async (req: Req) => {
+  const r = await publishResponse(forgePlatform(), String(req.payload.caseId), actor(req));
+  logDecision('publish-response', { caseId: req.payload.caseId, ok: r.ok, version: r.ok ? r.value.published?.version : undefined });
+  return out(r);
 });
 
 export const workbenchResolver = resolver.getDefinitions();

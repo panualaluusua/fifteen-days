@@ -32,6 +32,10 @@ export interface ResponseCase {
   recordProjects?: string[];
   /** Day the team received the letter (ISO). Starts the response clock when the rule pack says so. */
   receivedOn?: string;
+  /** Confluence space of the letter page: procedures are searched there first. */
+  spaceId?: string;
+  /** The approved response published to Confluence (one page, updated on republish). */
+  published?: { pageId: string; url: string; version: number; at: string; who: string | null };
   letter: ParsedLetter;
   createdAt: string;
   evidence: Record<number, EvidenceMap>;
@@ -76,6 +80,7 @@ export function rereadLetter(old: ResponseCase, fresh: ResponseCase, who: string
   const next: ResponseCase = { ...fresh, audit: [...old.audit] };
   if (old.receivedOn) next.receivedOn = old.receivedOn;
   if (old.recordProjects) next.recordProjects = old.recordProjects;
+  if (old.published) next.published = old.published;
   log(next, who, at, 'letter-re-read', {
     letterPage: fresh.letterSource.id,
     letterVersion: fresh.letterSource.confluenceVersion,

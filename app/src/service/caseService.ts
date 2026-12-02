@@ -1,4 +1,4 @@
-// Workflow for slices 2–5 on top of pure core + transport interfaces. No Forge imports: the Forge layer injects
+﻿// Workflow for slices 2–5 on top of pure core + transport interfaces. No Forge imports: the Forge layer injects
 // asUser clients, KVS store and clock; scripts can inject Basic-auth clients for live checks.
 
 import {
@@ -6,6 +6,7 @@ import {
   editSection, newCase, recordCreated, rereadLetter, setDraft, setEvidence, setReceivedOn, type ResponseCase,
 } from '../core/case';
 import { buildDraft, type Citation } from '../core/draft';
+import { publishBlockers, responseStorage, responseTitle } from '../core/publish';
 import { buildEvidenceMap, eventDateFrom, type IssueRecord, type SopEvidenceInput } from '../core/evidence';
 import { resolveVersion } from '../core/sopVersion';
 import { adfToText, storageToText } from '../core/text';
@@ -35,8 +36,15 @@ export interface CaseStore {
   list(): Promise<Array<{ id: string; title: string; createdAt: string; reference: string | null }>>;
 }
 
+/** Writes the approved response page as the user. Optional: scripts and tests may leave it out. */
+export interface ResponsePublisher {
+  createPage(spaceId: string, parentId: string | null, title: string, storage: string): Promise<HttpResult<{ id: string }>>;
+  updatePage(pageId: string, title: string, storage: string, version: number, message: string): Promise<HttpResult<{ id: string }>>;
+}
+
 export interface Platform {
   confluence: ConfluenceReader;
+  publisher?: ResponsePublisher;
   jira: JiraClient;
   store: CaseStore;
   cache: RevisionCache;
@@ -55,9 +63,10 @@ const MAX_ISSUES = 40;
 
 const q = (s: string) => s.replace(/["\\]/g, '');
 
-export function sopSearchCql(keywords: string[]): string {
+export function sopSearchCql(keywords: string[], spaceKey?: string | null): string {
   const terms = keywords.map((k) => `text ~ "\\"${q(k)}\\""`).join(' OR ');
-  return `type=page AND title ~ "SOP" AND (${terms})`;
+  const space = spaceKey ? ` AND space = "${q(spaceKey)}"` : '';
+  return `type=page AND title ~ "SOP"${space} AND (${terms})`;
 }
 
 export function issueSearchJql(keywords: string[], labels: string[], projects: string[] = []): string {
@@ -136,6 +145,7 @@ export async function openCase(
   const at = p.now().toISOString();
   const fresh = newCase(pageId, pack.id, source, letter, who, at);
   fresh.siteUrl = siteFromBase(base);
+  if (page.body.spaceId) fresh.spaceId = page.body.spaceId;
   fresh.title = page.body.title;
   return guarded(async () => {
     const c = existing ? rereadLetter(existing, fresh, who, at) : fresh;
@@ -146,20 +156,40 @@ export async function openCase(
   });
 }
 
-async function findSops(p: Platform, keywords: string[], findingDate: string, today: string): Promise<SopEvidenceInput[]> {
-  const res = await p.confluence.searchPages(sopSearchCql(keywords));
+/** The letter's space key, so procedures are searched next to the letter first (a second copy elsewhere is ignored). */
+async function letterSpaceKey(p: Platform, c: ResponseCase): Promise<string | null> {
+  if (!p.confluence.spaceKey) return null;
+  if (!c.spaceId) {
+    const page = await p.confluence.getPage(c.id);
+    if (page.body?.spaceId) c.spaceId = page.body.spaceId;
+  }
+  return c.spaceId ? p.confluence.spaceKey(c.spaceId) : null;
+}
+
+async function sopIds(p: Platform, keywords: string[], spaceKey: string | null): Promise<string[]> {
+  const res = await p.confluence.searchPages(sopSearchCql(keywords, spaceKey));
   if (res.status >= 400 || !res.body) return [];
-  const ids = [
+  return [
     ...new Set(
       res.body.results
         .map((h) => h.content?.title?.match(/\bSOP-\d+\b/i)?.[0]?.toUpperCase())
         .filter((x): x is string => !!x),
     ),
   ].slice(0, MAX_SOPS);
+}
+
+async function findSops(p: Platform, keywords: string[], findingDate: string, today: string, spaceKey: string | null): Promise<SopEvidenceInput[]> {
+  // Procedures in the letter's own space win; only when that space has none is the whole site searched.
+  let scope = spaceKey;
+  let ids = scope ? await sopIds(p, keywords, scope) : [];
+  if (!ids.length) {
+    scope = null;
+    ids = await sopIds(p, keywords, null);
+  }
 
   const out: SopEvidenceInput[] = [];
   for (const sopId of ids) {
-    const loaded = await loadSopPages(p.confluence, sopId, p.cache);
+    const loaded = await loadSopPages(p.confluence, sopId, p.cache, scope);
     if (loaded.kind !== 'ok') continue;
     const title = loaded.pages[0]?.title ?? sopId;
     out.push({
@@ -216,16 +246,21 @@ export async function gatherEvidence(
     if (!findingDate) throw new CaseRuleError('The letter has no inspection or letter date, so procedure versions cannot be dated.');
     const today = p.now().toISOString().slice(0, 10);
     const site = c.siteUrl ?? '';
+    const spaceKey = await letterSpaceKey(p, c);
+    // Tasks this case created are its own commitments, not evidence from before or after the finding.
+    const own = new Set((c.draft?.commitments ?? []).map((k) => k.jiraKey).filter((k): k is string => !!k));
+    const isOwnTask = (i: IssueRecord) => own.has(i.key) || (i.labels.includes('fifteen-days') && i.labels.includes('commitment'));
     const targets = c.letter.observations.filter((o) => observation === undefined || o.number === observation);
     if (targets.length === 0) throw new CaseRuleError(`Observation ${observation} is not in this letter.`);
     for (const o of targets) {
       const profile = pack.evidenceProfile(o.findingType);
       const labels = [...new Set(profile.required.flatMap((r) => r.issueLabels ?? []))];
       const [sops, issues] = await Promise.all([
-        findSops(p, profile.sopKeywords, findingDate, today),
+        findSops(p, profile.sopKeywords, findingDate, today, spaceKey),
         findIssues(p, profile.issueKeywords, labels, c.recordProjects, site),
       ]);
-      setEvidence(c, buildEvidenceMap({ observation: o, profile, findingDate, sops, issues }), who, p.now().toISOString());
+      const records = issues.filter((i) => !isOwnTask(i));
+      setEvidence(c, buildEvidenceMap({ observation: o, profile, findingDate, sops, issues: records }), who, p.now().toISOString());
     }
     await p.store.put(c);
     return c;
@@ -293,6 +328,7 @@ export async function approveCommitmentIds(p: Platform, caseId: string, ids: str
 }
 
 export interface CreateReport {
+  projectKey: string;
   created: Array<{ id: string; key: string }>;
   failed: Array<{ id: string; error: string }>;
   skipped: string[];
@@ -302,14 +338,18 @@ export interface CreateReport {
 export async function createCommitmentTasks(
   p: Platform,
   caseId: string,
-  projectKey: string,
+  requestedProject: string | null,
   who: string | null,
 ): Promise<Outcome<{ report: CreateReport; case: ResponseCase }>> {
   return guarded(async () => {
     const c = await loadCase(p, caseId);
+    // Default: the first project the case searches for records (on a judge's site, the project they chose).
+    const projectKey = requestedProject?.trim().toUpperCase() || c.recordProjects?.[0] || p.recordProjects?.[0] || 'QE';
+    if (!PROJECT_KEY.test(projectKey)) throw new CaseRuleError(`"${projectKey}" is not a Jira project key.`);
     const pack = getRulePack(c.rulePack);
     const todo = commitmentsToCreate(c);
     const report: CreateReport = {
+      projectKey,
       created: [],
       failed: [],
       skipped: (c.draft?.commitments ?? []).filter((k) => k.status === 'proposed').map((k) => k.id),
@@ -334,5 +374,50 @@ export async function createCommitmentTasks(
       await p.store.put(c); // save after each write so a retry never duplicates
     }
     return { report, case: c };
+  });
+}
+
+
+/**
+ * Publishes the fully approved response as one Confluence page under the letter (as the user). Republishing updates
+ * the same page with a new version. Refused while any part is unapproved or still has gap markers.
+ */
+export async function publishResponse(p: Platform, caseId: string, who: string | null): Promise<Outcome<ResponseCase>> {
+  return guarded(async () => {
+    if (!p.publisher) throw new CaseRuleError('Publishing is not available here.');
+    const c = await loadCase(p, caseId);
+    const blockers = publishBlockers(c);
+    if (blockers.length) throw new CaseRuleError(blockers.join(' '));
+    const at = p.now().toISOString();
+    const title = responseTitle(c);
+    const storage = responseStorage(c, at);
+    let pageId: string | null = null;
+    let version = 1;
+    if (c.published) {
+      version = c.published.version + 1;
+      const upd = await p.publisher.updatePage(c.published.pageId, title, storage, version, 'Republished from the 483 Response Workbench');
+      if (upd.status < 300) pageId = c.published.pageId;
+      else if (upd.status !== 404) throw new CaseRuleError(`Confluence refused the update (status ${upd.status}).`);
+      else version = 1;
+    }
+    if (!pageId) {
+      if (!c.spaceId) {
+        const page = await p.confluence.getPage(c.id);
+        if (page.body?.spaceId) c.spaceId = page.body.spaceId;
+      }
+      if (!c.spaceId) throw new CaseRuleError('Cannot find the space of the letter page.');
+      const res = await p.publisher.createPage(c.spaceId, c.id, title, storage);
+      if (res.status >= 300 || !res.body?.id) {
+        throw new CaseRuleError(
+          res.status === 403 ? 'You cannot create pages in the letter\'s space.' : `Confluence refused the page (status ${res.status}). A page with the same title may already exist.`,
+        );
+      }
+      pageId = res.body.id;
+    }
+    const url = `${c.siteUrl ?? ''}/wiki/pages/viewpage.action?pageId=${pageId}`;
+    c.published = { pageId, url, version, at, who };
+    c.audit.push({ at, who, event: 'response-published', detail: { pageId, version, parts: Object.keys(c.approvals) } });
+    await p.store.put(c);
+    return c;
   });
 }

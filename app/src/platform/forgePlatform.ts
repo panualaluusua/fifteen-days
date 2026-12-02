@@ -5,7 +5,7 @@ import { kvs } from '@forge/kvs';
 import type { ResponseCase } from '../core/case';
 import { forgeReader } from '../confluence/forgeReader';
 import { kvsRevisionCache } from '../audit/log';
-import type { CaseStore, JiraClient, Platform } from '../service/caseService';
+import type { CaseStore, JiraClient, Platform, ResponsePublisher } from '../service/caseService';
 
 async function result<T>(res: { status: number; json: () => Promise<unknown> }) {
   if (res.status >= 400) return { status: res.status, body: null };
@@ -60,6 +60,31 @@ export const kvsCaseStore: CaseStore = {
   },
 };
 
+const JSON_HEADERS = { Accept: 'application/json', 'Content-Type': 'application/json' };
+
+/** Writes the approved response page as the user, only when a person clicks Publish (rule 3). */
+export const forgePublisher: ResponsePublisher = {
+  async createPage(spaceId, parentId, title, storage) {
+    const res = await api.asUser().requestConfluence(route`/wiki/api/v2/pages`, {
+      method: 'POST',
+      headers: JSON_HEADERS,
+      body: JSON.stringify({ spaceId, status: 'current', title, ...(parentId ? { parentId } : {}), body: { representation: 'storage', value: storage } }),
+    });
+    return result<{ id: string }>(res);
+  },
+  async updatePage(pageId, title, storage, version, message) {
+    const res = await api.asUser().requestConfluence(route`/wiki/api/v2/pages/${pageId}`, {
+      method: 'PUT',
+      headers: JSON_HEADERS,
+      body: JSON.stringify({ id: pageId, status: 'current', title, body: { representation: 'storage', value: storage }, version: { number: version, message } }),
+    });
+    return result<{ id: string }>(res);
+  },
+};
+
 export function forgePlatform(): Platform {
-  return { confluence: forgeReader, jira: forgeJira, store: kvsCaseStore, cache: kvsRevisionCache, now: () => new Date(), recordProjects: ['QE'] };
+  return {
+    confluence: forgeReader, jira: forgeJira, publisher: forgePublisher, store: kvsCaseStore, cache: kvsRevisionCache,
+    now: () => new Date(), recordProjects: ['QE'],
+  };
 }

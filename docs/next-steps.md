@@ -62,3 +62,23 @@ Deadline: **Tue 22 Dec 2026 22:00 Helsinki** (Devpost). Judging 5 Jan – 3 Feb 
 - Rovo eval on the production install not possible: the Free site has no Rovo. Rows 1–8 passed on development
   3.5.0 (same code as production 2.0.0) on the demo site.
 - Jira status names appear in the site language (e.g. "Tekemättä" on a Finnish site); fine for judges.
+
+## Code review fixes, 2 Dec 2026 evening (development 3.7.0; production NOT yet deployed)
+
+Done and tested (128 unit tests, typecheck, lint; checked live on the demo site, development):
+1. Commitment tasks default to the case's record project (the judge's sample-data project), in the Workbench and in
+   the Rovo action; the Workbench fields follow the case (no hard-coded QE). Invalid keys are refused.
+2. Production 2.1.0 (2 Dec) already contains the received-on fix. The countdown now uses the viewer's local date.
+3. New **"Publish approved response to Confluence"**: enabled only when the document and every observation are
+   approved; writes one page under the letter as the user (response, commitments with Jira links, approvals, sources);
+   republish = new version of the same page; audit event `response-published`. Live test: page 4947969 on the demo site.
+4. Gather evidence ignores the case's own commitment tasks (QE-15..20 no longer listed); SOP search stays inside the
+   letter's space and falls back to the whole site only when that space has no matches.
+
+Demo-site state changed by the live test: the document and observation 2 of case 320-27-18 are approved with test
+texts, and the child page "Response to warning letter 320-27-18 (approved)" exists. "Rebuild draft" resets approvals
+before re-filming; the page can be deleted with Panu's OK.
+
+**Waiting for Panu:** production deploy (`npx forge deploy -e production` in `app/`) was blocked by the session's
+automatic permission check although Panu approved it in the thread; then re-test on panualaluusua.atlassian.net.
+Commit is local; push after the production deploy.

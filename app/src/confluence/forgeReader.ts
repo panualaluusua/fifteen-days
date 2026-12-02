@@ -39,4 +39,9 @@ export const forgeReader: ConfluenceReader = {
             });
     return toResult(res);
   },
+  async spaceKey(spaceId) {
+    const res = await api.asUser().requestConfluence(route`/wiki/api/v2/spaces/${spaceId}`, { headers: { Accept: 'application/json' } });
+    const r = await toResult<{ key?: string }>(res);
+    return r.body?.key ?? null;
+  },
 };

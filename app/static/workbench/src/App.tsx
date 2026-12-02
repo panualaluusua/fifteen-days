@@ -5,6 +5,7 @@ import type { Commitment, DraftSection } from '../../../src/core/draft';
 import type { EvidenceMap } from '../../../src/core/evidence';
 import { businessDaysBetween } from '../../../src/core/businessDays';
 import { responseDueDate } from '../../../src/core/draft';
+import { publishBlockers } from '../../../src/core/publish';
 import { getRulePack } from '../../../src/rulepacks';
 
 type Res = { ok: true; case: ResponseCase; report?: CreateReport } | { ok: false; error: string };
@@ -85,9 +86,7 @@ export function App() {
     try {
       let r = await call<Res>('openCase', { pageId, recordProjects: projectKey });
       if (r.ok && !r.case.receivedOn) {
-        const d = new Date();
-        const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-        const s = await call<Res>('setReceived', { caseId: r.case.id, receivedOn: today });
+        const s = await call<Res>('setReceived', { caseId: r.case.id, receivedOn: localToday() });
         if (s.ok) r = s;
       }
       if (r.ok) setCase(r.case);
@@ -155,12 +154,17 @@ export function App() {
   );
 }
 
+/** Today in the viewer's own time zone (not UTC), so the clock does not jump a day in the evening. */
+function localToday(): string {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
 function Countdown({ c }: { c: ResponseCase }) {
   const pack = getRulePack(c.rulePack);
   const dueDate = c.draft?.responseDue ?? responseDueDate(pack, c.letter, c.receivedOn);
   if (!dueDate) return null;
-  const today = new Date().toISOString().slice(0, 10);
-  const left = businessDaysBetween(today, dueDate, pack.holidays);
+  const left = businessDaysBetween(localToday(), dueDate, pack.holidays);
   return (
     <div className={`countdown ${left < 0 ? 'late' : left <= 3 ? 'soon' : ''}`}>
       <strong>{left < 0 ? `${-left}` : left}</strong>
@@ -195,10 +199,17 @@ function CaseView({ c, busy, run, onClose, onRefresh }: {
   c: ResponseCase; busy: boolean; run: (l: string, f: string, p: Record<string, unknown>) => void; onClose: () => void; onRefresh: () => void;
 }) {
   const l = c.letter;
-  const [projectKey, setProjectKey] = useState('QE');
+  // Defaults follow the case: on a judge's site that is the Jira project they chose when loading the sample set.
+  const caseProjects = (c.recordProjects ?? []).join(', ');
+  const [projectKey, setProjectKey] = useState(c.recordProjects?.[0] ?? '');
   const [received, setReceived] = useState(c.receivedOn ?? '');
-  const [recordProjects, setRecordProjects] = useState((c.recordProjects ?? ['QE']).join(', '));
+  const [recordProjects, setRecordProjects] = useState(caseProjects);
   const [confirming, setConfirming] = useState(false);
+  const [publishing, setPublishing] = useState(false);
+  useEffect(() => setProjectKey(c.recordProjects?.[0] ?? ''), [c.id, caseProjects]);
+  useEffect(() => setRecordProjects(caseProjects), [c.id, caseProjects]);
+  useEffect(() => setReceived(c.receivedOn ?? ''), [c.id, c.receivedOn]);
+  const blockers = publishBlockers(c);
   const approvedCount = c.draft?.commitments.filter((k) => k.status === 'approved' && !k.jiraKey).length ?? 0;
 
   return (
@@ -294,7 +305,7 @@ function CaseView({ c, busy, run, onClose, onRefresh }: {
           <CommitmentTable c={c} busy={busy} run={run} />
           <div className="row">
             <label>Jira project <input className="short" value={projectKey} onChange={(e) => setProjectKey(e.target.value.toUpperCase())} /></label>
-            <button className="primary" disabled={busy || approvedCount === 0} onClick={() => setConfirming(true)}>
+            <button className="primary" disabled={busy || approvedCount === 0 || !projectKey} onClick={() => setConfirming(true)}>
               Create {approvedCount} Jira task{approvedCount === 1 ? '' : 's'}
             </button>
           </div>
@@ -304,6 +315,39 @@ function CaseView({ c, busy, run, onClose, onRefresh }: {
               <div className="row">
                 <button className="primary" onClick={() => { setConfirming(false); run('Creating Jira tasks', 'createCommitments', { caseId: c.id, projectKey }); }}>Create tasks</button>
                 <button onClick={() => setConfirming(false)}>Cancel</button>
+              </div>
+            </div>
+          )}
+        </section>
+      )}
+
+      {c.draft && (
+        <section className="card">
+          <h2>Final response</h2>
+          {c.published && (
+            <div className="banner ok" role="status">
+              Published to Confluence (version {c.published.version}, {c.published.at.slice(0, 10)}): <Link href={c.published.url}>open the approved response</Link>
+            </div>
+          )}
+          {blockers.length > 0 ? (
+            <>
+              <p className="muted">The response can be published once every part is approved:</p>
+              <ul className="small">{blockers.map((b) => <li key={b}>{b}</li>)}</ul>
+            </>
+          ) : (
+            <p className="muted">Every part is approved. Publishing writes one Confluence page under the letter, as you, with the response, the commitments, who approved what and every source.</p>
+          )}
+          <div className="row">
+            <button className="primary" disabled={busy || blockers.length > 0} onClick={() => setPublishing(true)}>
+              {c.published ? 'Publish again (new version)' : 'Publish approved response to Confluence'}
+            </button>
+          </div>
+          {publishing && (
+            <div className="confirm" role="dialog" aria-label="Confirm publishing">
+              <p>Write the approved response to Confluence as you{c.published ? ' (a new version of the same page)' : ', as a child page of the letter'}?</p>
+              <div className="row">
+                <button className="primary" onClick={() => { setPublishing(false); run('Publishing the approved response', 'publishResponse', { caseId: c.id }); }}>Publish</button>
+                <button onClick={() => setPublishing(false)}>Cancel</button>
               </div>
             </div>
           )}

@@ -1,4 +1,4 @@
-# Slices and backlog
+﻿# Slices and backlog
 
 | # | Slice | Rovo / Forge pieces | Planned |
 |---|---|---|---|
@@ -36,12 +36,12 @@ Scope is locked on 7 Dec. Anything new goes below, not into a slice.
 - **Effectiveness checks / root cause** are always human gaps; a later version could read them from linked CAPA fields.
 
 ## Added 1 Dec 2026 (slice 6)
-- **SOP search is site-wide.** Two copies of the sample set on one site make every SOP ambiguous (developer site now
+- ~~**SOP search is site-wide.**~~ fixed 2 Dec 2026: letter space first, site-wide fallback. Two copies of the sample set on one site make every SOP ambiguous (developer site now
   has QMS + SAMPLE). Option: limit SOP search to the letter's space or a configured QMS space.
 - ~~Developer site test data~~ SAMPLE space and SQ project deleted 1 Dec 2026 (Panu's OK).
 
 ## Added 2 Dec 2026 (demo video)
-- **Evidence lists the case's own commitment tasks.** After tasks are created, gather-evidence shows QE-16..18 as
+- ~~**Evidence lists the case's own commitment tasks.**~~ fixed 2 Dec 2026 (review fixes). After tasks are created, gather-evidence shows QE-16..18 as
   "corrections after the finding". Correctly labelled, but noisy: exclude issues labelled `commitment` for the same
   letter from evidence.
 - **Personal names on screen:** "By Panu Alaluusua", Rovo's greeting and Jira Reporter show the developer's name in
