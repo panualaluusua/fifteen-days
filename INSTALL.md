@@ -11,3 +11,5 @@
    The sample case starts its fifteen-day clock on the day you load it.
 5. Rovo Chat (sites with Rovo): pick the *Fifteen Days* agent and ask "Which version of SOP-042 was in force on
    12 March 2026?" (answer: 3.0, not today's 4.0).
+6. MCP (optional): an admin enables the app's tools under admin.atlassian.com > Apps > Sites > your site > Connected
+   apps > Fifteen Days; then connect an MCP client to `https://mcp.atlassian.com/forge/dec5a243-012a-499f-8927-5daf5d68cae8`.
