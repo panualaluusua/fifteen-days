@@ -79,6 +79,6 @@ Demo-site state changed by the live test: the document and observation 2 of case
 texts, and the child page "Response to warning letter 320-27-18 (approved)" exists. "Rebuild draft" resets approvals
 before re-filming; the page can be deleted with Panu's OK.
 
-**Waiting for Panu:** production deploy (`npx forge deploy -e production` in `app/`) was blocked by the session's
-automatic permission check although Panu approved it in the thread; then re-test on panualaluusua.atlassian.net.
-Commit is local; push after the production deploy.
+**Production 2.2.0** deployed by Panu 2 Dec 20:57 and tested on panualaluusua.atlassian.net: Jira project field
+defaults to KAN, all parts approved, tasks KAN-15/16 created in KAN and not listed as evidence on re-gather, response
+published as page 1114122 under the letter.

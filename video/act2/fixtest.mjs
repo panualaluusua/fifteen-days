@@ -17,6 +17,9 @@ const text = async () => (frame() ? (await frame().evaluate(() => document.body.
 if (step === "open") { await page.goto(WB); await sleep(9000); }
 if (step === "clickenabled") { const bs = frame().getByRole("button", { name: a1, exact: true }); const n = await bs.count();
   for (let i = 0; i < n; i++) if (await bs.nth(i).isEnabled()) { await bs.nth(i).click(); break; } await idle(300000); await sleep(2500); }
+if (step === "check") { for (const id of a1.split(",")) await frame().getByLabel(`Select ${id}`).check(); await sleep(500);
+  const names = await frame().getByRole("button").evaluateAll((bs) => bs.map((b) => b.textContent.trim()).filter((t) => /approve/i.test(t)));
+  console.log("BUTTONS", JSON.stringify(names)); }
 if (step === "openpage") { await frame().locator("input").first().fill(a1); await frame().getByRole("button", { name: "Open" }).first().click(); await idle(); await sleep(2000); }
 if (step === "case") { await frame().getByText(a1, { exact: false }).first().click(); await idle(); await sleep(1500); }
 if (step === "click") { await frame().getByRole("button", { name: a1 }).first().click(); await idle(300000); await sleep(2500); }
