@@ -13,6 +13,8 @@ Source: official rules at codegeist2026.devpost.com/rules, read 1 Dec 2026.
 Note: the demo site `one-atlas-qtdv` expires 1 Mar 2027, after judging. The `app.rovo` requirement starts
 5 Jan 2027, the first judging day; it is already in the manifest.
 
+Copy-paste texts for every form field: [`devpost-submission.md`](devpost-submission.md).
+
 ## Required (rules §4 "Submission Requirements")
 
 - [ ] **Project** built on Forge, integrating with at least one Atlassian product. ✅ Confluence, Jira, Rovo.
