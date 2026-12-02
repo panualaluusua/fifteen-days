@@ -1,0 +1,38 @@
+[
+ {
+  "label": "start",
+  "t": 1.267
+ },
+ {
+  "label": "select",
+  "t": 5.014
+ },
+ {
+  "label": "approve",
+  "t": 9.127
+ },
+ {
+  "label": "confirm",
+  "t": 39.298
+ },
+ {
+  "label": "create",
+  "t": 40.256
+ },
+ {
+  "label": "keys",
+  "t": 44.784
+ },
+ {
+  "label": "open-jira",
+  "t": 48.999
+ },
+ {
+  "label": "jira",
+  "t": 58.179
+ },
+ {
+  "label": "end",
+  "t": 64.181
+ }
+]

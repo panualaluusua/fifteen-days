@@ -37,7 +37,7 @@ bd.GROUP_LABELS = {
 FOOT_FI = ("Kortit samoilla paikoilla kaikissa kuvissa: ABB vs. SBB vertailtavissa laatikko laatikolta. "
            "Tila julkisista lähteistä 11/2026, tarkista ennen asiakaskäyttöä.")
 FOOT_EN = ("Cards sit in the same place in every diagram, so ABB and SBB compare box by box. "
-           "Status from public Atlassian docs, 30 Nov 2026; verified again in the technical spike.")
+           "Status from Atlassian docs (30 Nov 2026), verified by deploying the app (1 Dec 2026).")
 COMMON = {
     FOOT_FI: FOOT_EN,
     ">PYYNTÖPOLKU<": ">REQUEST PATH<",

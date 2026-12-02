@@ -9,3 +9,4 @@ app/dist/
 app/coverage/
 app/static/workbench/build/
 app/static/workbench/dev/case.json
+__pycache__/

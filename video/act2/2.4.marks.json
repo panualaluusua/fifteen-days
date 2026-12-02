@@ -1,0 +1,50 @@
+[
+ {
+  "label": "start",
+  "t": 0.17
+ },
+ {
+  "label": "build",
+  "t": 2.475
+ },
+ {
+  "label": "built",
+  "t": 3.195
+ },
+ {
+  "label": "draft",
+  "t": 16.216
+ },
+ {
+  "label": "gap",
+  "t": 20.651
+ },
+ {
+  "label": "refused",
+  "t": 28.371
+ },
+ {
+  "label": "type0",
+  "t": 36.658
+ },
+ {
+  "label": "type1",
+  "t": 45.859
+ },
+ {
+  "label": "type2",
+  "t": 58.212
+ },
+ {
+  "label": "approve",
+  "t": 66.678
+ },
+ {
+  "label": "approved",
+  "t": 68.597
+ },
+ {
+  "label": "end",
+  "t": 72.606
+ }
+]

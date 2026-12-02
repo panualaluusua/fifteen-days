@@ -1,0 +1,34 @@
+[
+ {
+  "label": "start",
+  "t": 0.02
+ },
+ {
+  "label": "sent1",
+  "t": 6.817
+ },
+ {
+  "label": "answer1",
+  "t": 16.467
+ },
+ {
+  "label": "sent2",
+  "t": 25.302
+ },
+ {
+  "label": "answer2",
+  "t": 34.165
+ },
+ {
+  "label": "open-version",
+  "t": 41.874
+ },
+ {
+  "label": "version-page",
+  "t": 49.184
+ },
+ {
+  "label": "end",
+  "t": 54.187
+ }
+]

@@ -18,7 +18,8 @@ Note: the demo site `one-atlas-qtdv` expires 1 Mar 2027, after judging. The `app
 - [ ] **Project** built on Forge, integrating with at least one Atlassian product. ✅ Confluence, Jira, Rovo.
 - [ ] **Category:** Apps for Specialized Industries.
 - [ ] **Video** under 5:00, **public on YouTube**, showing the app working, no third-party trademarks or copyrighted
-      music without permission. Script: [`demo-script.md`](demo-script.md).
+      music without permission. Script: [`demo-script.md`](demo-script.md). **Rough cut 4:21 done 2 Dec**
+      (`video/out/`); still to do: Panu's review, outsider test, YouTube upload.
 - [x] **Installation link** for judges (sharing on 1 Dec 2026, production 2.0.0; copy the link from Developer console >
       Distribution; it covers Confluence and Jira). Made by "Start sharing your app":
   1. Panu's OK for the production deploy (CLAUDE.md: no production before 18 Dec without asking).
@@ -65,4 +66,4 @@ data for developers.
 - [x] Repository public: https://github.com/panualaluusua/fifteen-days (checked 1 Dec: no `.env`, no tokens in history,
       commit emails are the GitHub noreply address).
 - [ ] Screenshots for the Devpost gallery: Rovo split, SOP version answer, Workbench evidence, draft with gaps,
-      Jira tasks, MCP call.
+      Jira tasks, MCP call. Architecture PNGs ready in `docs/gallery/` (overview + C4 dynamic write path, 2 Dec).

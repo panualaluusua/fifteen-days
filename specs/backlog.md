@@ -39,3 +39,12 @@ Scope is locked on 7 Dec. Anything new goes below, not into a slice.
 - **SOP search is site-wide.** Two copies of the sample set on one site make every SOP ambiguous (developer site now
   has QMS + SAMPLE). Option: limit SOP search to the letter's space or a configured QMS space.
 - ~~Developer site test data~~ SAMPLE space and SQ project deleted 1 Dec 2026 (Panu's OK).
+
+## Added 2 Dec 2026 (demo video)
+- **Evidence lists the case's own commitment tasks.** After tasks are created, gather-evidence shows QE-16..18 as
+  "corrections after the finding". Correctly labelled, but noisy: exclude issues labelled `commitment` for the same
+  letter from evidence.
+- **Personal names on screen:** "By Panu Alaluusua", Rovo's greeting and Jira Reporter show the developer's name in
+  the video (the story's user is the fictional Maya). Accepted for the hackathon.
+- **Commitment tasks are created unassigned.** The video caption says "with a due date", not "an owner". Optional:
+  assign to the approver, or let the approver pick an owner in the Workbench.

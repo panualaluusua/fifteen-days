@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fifteen Days – Act 3 draft</title>
+<style>
+  :root{
+    --bg:#F4F5F7; --navy:#172B4D; --ink:#2C3E5D; --grey:#DFE1E6; --grey2:#A5ADBA; --grey3:#C1C7D0;
+    --blue:#0C66E4; --red:#C9372C; --redbg:#FFECEB; --white:#fff; --green:#1F845A; --greenbg:#DCFFF1;
+    --ease:cubic-bezier(.4,0,.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--navy)}
+
+  /* ---------- Calendar strip (same geometry as Act 1) ---------- */
+  #cal{position:absolute;left:50%;top:330px;transform:translateX(-50%);width:1560px;opacity:0;
+    transition:opacity .8s var(--ease), top 1.2s var(--ease), transform 1.2s var(--ease)}
+  #cal.on{opacity:1}
+  #cal.top{top:46px;transform:translateX(-50%) scale(.62);transform-origin:50% 0}
+  #cal .ttl{font-size:26px;font-weight:700;margin-bottom:14px;display:flex;justify-content:space-between}
+  #cal .ttl small{font-size:18px;font-weight:600;color:var(--grey2);align-self:end}
+  #cells{display:grid;grid-template-columns:repeat(15,1fr);gap:8px;position:relative}
+  .cell{height:92px;border-radius:8px;background:var(--white);border:2px solid var(--grey);display:flex;align-items:flex-start;
+    justify-content:flex-start;padding:8px 10px;font-size:18px;font-weight:700;color:var(--grey2);
+    transition:background .5s var(--ease), border-color .5s var(--ease), color .5s, box-shadow .8s var(--ease)}
+  .cell.done{border-color:var(--green);color:var(--green);background:var(--greenbg)}
+  .cell.glow{border-color:var(--blue);color:var(--blue);box-shadow:0 0 0 4px rgba(12,102,228,.18),0 8px 24px rgba(12,102,228,.22)}
+  #blocks{position:absolute;left:0;right:0;top:40px;height:46px;pointer-events:none}
+  .blk{position:absolute;top:0;height:46px;border-radius:6px;display:flex;align-items:center;padding:0 14px;
+    font-size:17px;font-weight:600;color:var(--white);white-space:nowrap;overflow:hidden;
+    clip-path:inset(0 100% 0 0);transition:clip-path .9s var(--ease)}
+  .blk.on{clip-path:inset(0 0 0 0)}
+  .blk.gr{background:var(--green)}
+  .blk.bl{background:var(--blue)}
+  #illu{margin-top:12px;font-size:16px;color:var(--grey2);font-style:italic;opacity:0;transition:opacity .6s}
+  #illu.on{opacity:1}
+
+  /* ---------- Signed response + audit trail ---------- */
+  #sign{position:absolute;left:0;right:0;top:300px;height:600px;opacity:0;transition:opacity .8s var(--ease)}
+  #sign.on{opacity:1}
+  #audit{position:absolute;left:250px;top:40px;width:760px;background:var(--white);border:2px solid var(--grey);border-radius:10px;
+    padding:26px 30px;opacity:0;transform:translateX(30px);transition:opacity .9s var(--ease), transform .9s var(--ease)}
+  #audit.on{opacity:1;transform:none}
+  #audit h3{font-size:22px;font-weight:700;color:var(--ink);margin-bottom:16px}
+  .row{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:11px 0;border-top:1.5px solid var(--grey);font-size:19px;
+    color:var(--ink);opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease), transform .5s var(--ease)}
+  .row.on{opacity:1;transform:none}
+  .row b{color:var(--grey2);font-weight:600}
+  .row code{font-family:Consolas,monospace;font-size:17px;background:#F1F2F4;border-radius:4px;padding:1px 6px;color:var(--blue)}
+  #doc{position:absolute;left:1060px;top:0;width:620px;height:520px;background:var(--white);border-radius:6px;
+    box-shadow:0 24px 60px rgba(9,30,66,.16),0 0 1px rgba(9,30,66,.3);padding:44px 50px;
+    transform:translateY(40px);opacity:0;transition:transform 1s var(--ease), opacity .8s var(--ease)}
+  #doc.on{transform:none;opacity:1}
+  #doc .bar{position:absolute;left:0;right:0;top:0;height:12px;background:var(--green);border-radius:6px 6px 0 0}
+  #doc h2{font-size:30px;font-weight:800;color:var(--navy);margin-bottom:6px}
+  #doc .sub{font-size:18px;color:var(--grey2);margin-bottom:28px}
+  #doc .line{height:11px;margin:0 0 15px;background:var(--grey);border-radius:6px}
+  #doc .cite{display:inline-block;height:11px;width:54px;margin-left:8px;background:#CCE0FF;border-radius:6px;vertical-align:middle}
+  #doc .lr{display:flex;align-items:center;margin-bottom:15px}
+  #doc .lr .line{margin:0}
+  #doc .sig{position:absolute;left:50px;right:50px;bottom:56px;border-top:2px solid var(--grey3);padding-top:10px;
+    font-size:18px;color:var(--grey2);display:flex;justify-content:space-between}
+  #pen{position:absolute;left:44px;bottom:66px}
+  #pen path{fill:none;stroke:var(--navy);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 1.8s var(--ease)}
+  #pen.on path{stroke-dashoffset:0}
+  #stamp{position:absolute;right:46px;top:40px;font-size:16px;font-weight:700;letter-spacing:1px;color:var(--green);
+    border:2px solid var(--green);border-radius:4px;padding:4px 10px;opacity:0;transform:scale(1.2);
+    transition:opacity .5s var(--ease), transform .5s var(--ease)}
+  #stamp.on{opacity:1;transform:none}
+
+  /* ---------- Caption ---------- */
+  #cap{position:absolute;left:50%;bottom:80px;transform:translate(-50%,10px);max-width:1700px;white-space:nowrap;text-align:center;
+    font-size:40px;font-weight:600;color:var(--navy);opacity:0;transition:opacity .45s var(--ease), transform .45s var(--ease)}
+  #cap.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- Title card ---------- */
+  #title{position:absolute;inset:0;background:var(--white);display:flex;flex-direction:column;align-items:center;justify-content:center;
+    opacity:0;transition:opacity 1s var(--ease)}
+  #title.on{opacity:1}
+  #title .mark{display:grid;grid-template-columns:repeat(5,26px);gap:6px;margin-bottom:34px}
+  #title .mark i{display:block;width:26px;height:26px;border-radius:5px;background:var(--grey)}
+  #title .mark i.g{background:var(--green)} #title .mark i.b{background:var(--blue)}
+  #title h1{font-size:110px;font-weight:800;letter-spacing:-1px;color:var(--navy)}
+  #title .tag{font-size:34px;font-weight:600;color:var(--ink);margin-top:14px}
+  #title .tech{font-size:26px;font-weight:600;color:var(--grey2);margin-top:30px;letter-spacing:.5px}
+  #title .fine{position:absolute;bottom:56px;font-size:19px;color:var(--grey2)}
+  #title .by{font-size:22px;font-weight:600;color:var(--grey2);margin-top:44px}
+</style>
+</head>
+<body>
+
+<!-- Calendar strip: the new way -->
+<div id="cal">
+  <div class="ttl"><span>Fifteen working days</span><small id="calsub">Day 3 of 15</small></div>
+  <div id="cells"></div>
+  <div id="illu">Illustrative</div>
+</div>
+
+<!-- Signature and audit trail -->
+<div id="sign">
+  <div id="audit">
+    <h3>Audit trail</h3>
+    <div class="row"><b>Day 1</b><span>Letter split · 2 problems · due date set</span></div>
+    <div class="row"><b>Day 2</b><span>Evidence gathered · <code>SOP-042 v3.0</code> <code>QE-1</code> <code>QE-8</code></span></div>
+    <div class="row"><b>Day 3</b><span>Gaps written by Maya, Head of Quality</span></div>
+    <div class="row"><b>Day 3</b><span>Approved by Maya · source versions recorded</span></div>
+    <div class="row"><b>Day 3</b><span>Promises → Jira tasks, after approval</span></div>
+  </div>
+  <div id="doc">
+    <div class="bar"></div>
+    <div id="stamp">APPROVED</div>
+    <h2>Response to warning letter</h2>
+    <div class="sub">Northbridge Pharma (fictional) · Day 3</div>
+    <div class="lr"><div class="line" style="width:70%"></div><span class="cite"></span></div>
+    <div class="lr"><div class="line" style="width:62%"></div><span class="cite"></span></div>
+    <div class="line" style="width:84%"></div>
+    <div class="lr"><div class="line" style="width:58%"></div><span class="cite"></span></div>
+    <div class="lr"><div class="line" style="width:74%"></div><span class="cite"></span></div>
+    <div class="line" style="width:66%"></div>
+    <svg id="pen" width="360" height="90" viewBox="0 0 360 90">
+      <path d="M8 62 C 30 20, 46 18, 50 52 S 66 80, 82 40 S 104 20, 108 58 C 112 74, 130 70, 140 46 C 148 28, 160 30, 160 52
+               C 160 66, 176 66, 188 44 C 196 30, 206 34, 208 54 C 210 70, 232 62, 246 40 C 254 30, 262 40, 270 50
+               C 290 70, 320 50, 350 44"/>
+    </svg>
+    <div class="sig"><span>Maya, Head of Quality</span><span>Signed</span></div>
+  </div>
+</div>
+
+<div id="cap"></div>
+
+<!-- Title card -->
+<div id="title">
+  <div class="mark"><i class="g"></i><i class="g"></i><i class="g"></i><i class="b"></i><i class="b"></i></div>
+  <h1>Fifteen Days</h1>
+  <div class="tag">Answer the letter with proof. Spend the days on the fix.</div>
+  <div class="tech">Runs on Atlassian · Rovo · Forge · MCP</div>
+  <div class="by">Built by Panu Alaluusua · linkedin.com/in/panu-alaluusua</div>
+  <div class="fine">Letter excerpt: public FDA document. Company, people and records are fictional.</div>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const cells = $("#cells");
+for (let i = 1; i <= 15; i++) { const c = document.createElement("div"); c.className = "cell"; c.textContent = i; cells.appendChild(c); }
+const blocks = (() => { const b = document.createElement("div"); b.id = "blocks"; cells.appendChild(b); return b; })();
+const colW = (1560 - 14 * 8) / 15;
+function addBlock(from, to, label, cls) {
+  const b = document.createElement("div");
+  b.className = "blk " + cls;
+  b.style.left = ((from - 1) * (colW + 8)) + "px";
+  b.style.width = ((to - from + 1) * colW + (to - from) * 8) + "px";
+  b.textContent = label; blocks.appendChild(b); return b;
+}
+const B = [addBlock(1, 3, "Proof gathered, answer drafted", "gr"), addBlock(4, 15, "Fix the root cause", "bl")];
+
+let capT;
+function cap(text) {
+  const c = $("#cap"); c.classList.remove("on");
+  clearTimeout(capT);
+  capT = setTimeout(() => { if (text) { c.innerHTML = text; c.classList.add("on"); } }, text && c.textContent ? 450 : 0);
+}
+
+const T = [
+  [200,   () => $("#cal").classList.add("on")],
+  [700,   () => { for (let i = 0; i < 3; i++) setTimeout(() => cells.children[i].classList.add("done"), i * 180); }],
+  [900,   () => { B[0].classList.add("on"); cap("Day 3. The answer is drafted, every claim sourced."); }],
+  [2200,  () => { B[1].classList.add("on"); $("#illu").classList.add("on"); }],
+  [6600,  () => { $("#cal").classList.add("top"); $("#sign").classList.add("on"); $("#doc").classList.add("on"); }],
+  [7400,  () => { $("#pen").classList.add("on"); cap("A person signs. Every step is on record."); }],
+  [8200,  () => $("#audit").classList.add("on")],
+  [8600,  () => document.querySelectorAll(".row").forEach((r, i) => setTimeout(() => r.classList.add("on"), i * 350))],
+  [9400,  () => $("#stamp").classList.add("on")],
+  [12600, () => { $("#sign").classList.remove("on"); $("#cal").classList.remove("top"); }],
+  [13400, () => { for (let i = 3; i < 15; i++) setTimeout(() => cells.children[i].classList.add("glow"), (i - 3) * 70);
+                  cap("Spend the fifteen days on the fix, not the search."); }],
+  [18000, () => { cap(""); $("#title").classList.add("on"); }],
+];
+window.start = () => { for (const [t, f] of T) setTimeout(f, t); };
+window.DURATION = 25000;
+if (location.hash === "#play") window.start();
+</script>
+</body>
+</html>

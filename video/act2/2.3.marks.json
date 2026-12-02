@@ -1,0 +1,30 @@
+[
+ {
+  "label": "start",
+  "t": 0.043
+ },
+ {
+  "label": "case",
+  "t": 3.537
+ },
+ {
+  "label": "gather",
+  "t": 8.854
+ },
+ {
+  "label": "gathered",
+  "t": 14.295
+ },
+ {
+  "label": "obs1",
+  "t": 19.97
+ },
+ {
+  "label": "evidence",
+  "t": 27.074
+ },
+ {
+  "label": "end",
+  "t": 34.82
+ }
+]

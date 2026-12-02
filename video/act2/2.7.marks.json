@@ -1,0 +1,22 @@
+[
+ {
+  "label": "start",
+  "t": 0.007
+ },
+ {
+  "label": "review",
+  "t": 9.334
+ },
+ {
+  "label": "list",
+  "t": 16.373
+ },
+ {
+  "label": "confirm-shown",
+  "t": 18.772
+ },
+ {
+  "label": "end",
+  "t": 21.785
+ }
+]

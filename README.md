@@ -30,6 +30,8 @@ runs on Atlassian (no external servers or LLM APIs). See the constitution in [`C
 | 5 | `create-commitments` (Jira, after approval) | built, tested live on the demo site |
 | 6 | "Set up sample data" for judges on an empty site | built, tested live |
 
+Demo video: rough cut (4:21) built from `video/` (see `video/README.md`, script `docs/demo-script.md`).
+
 119 unit tests pass. The app is deployed to the Forge `development` and `production` environments. Development is
 installed on two sites:
 

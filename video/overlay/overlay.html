@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Strip overlay (Act 2)</title>
+<style>
+  /* Same cells as Act 1, scaled to ~30 % of 1920 px. Transparent page; white card for readability on screen recordings. */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:transparent}body{display:inline-block;padding:16px;background:transparent;font-family:"Segoe UI",system-ui,sans-serif}
+  #card{display:inline-block;padding:14px 16px 12px;background:rgba(255,255,255,.94);border-radius:12px;
+    box-shadow:0 6px 20px rgba(9,30,66,.22),0 0 1px rgba(9,30,66,.4);width:600px}
+  .ttl{font-size:15px;font-weight:700;color:#172B4D;margin-bottom:8px;display:flex;justify-content:space-between}
+  .ttl small{font-size:13px;font-weight:600;color:#C9372C}
+  #cells{display:grid;grid-template-columns:repeat(15,1fr);gap:4px}
+  .cell{height:34px;border-radius:5px;background:#fff;border:1.5px solid #DFE1E6;padding:3px 5px;font-size:12px;font-weight:700;color:#A5ADBA}
+  .cell.today{border-color:#C9372C;color:#C9372C;background:#FFECEB}
+  .cell.done{border-color:#1F845A;color:#1F845A;background:#DCFFF1}
+</style></head>
+<body><div id="card"><div class="ttl"><span>Fifteen working days</span><small id="lbl">Day 1 of 15</small></div><div id="cells"></div></div>
+<script>
+const day=+(new URLSearchParams(location.search).get("day")||1);
+document.getElementById("lbl").textContent=`Day ${day} of 15`;
+const c=document.getElementById("cells");
+for(let i=1;i<=15;i++){const d=document.createElement("div");d.className="cell"+(i<day?" done":i===day?" today":"");d.textContent=i;c.appendChild(d);}
+</script></body></html>
