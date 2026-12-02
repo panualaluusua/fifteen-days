@@ -1,4 +1,4 @@
-# Codegeist 2026 submission checklist
+﻿# Codegeist 2026 submission checklist
 
 Source: official rules at codegeist2026.devpost.com/rules, read 1 Dec 2026.
 
@@ -55,6 +55,9 @@ judge, then opens the letter with records searched in the chosen project. Seed s
 data for developers.
 
 - [ ] Mention it in the Devpost testing instructions: "Confluence > Apps > 483 Response Workbench > Set up sample data".
+- [ ] Testing instructions must say: **on the install screen, select Jira as well as Confluence** (Jira is optional in the
+      manifest, so it is not pre-selected; found in the install-link test on 2 Dec 2026). Without Jira the app finds no
+      quality records and cannot create tasks.
 - Known limit: SOP search is site-wide. Loading the set into two spaces on one site makes every SOP ambiguous
   (reported as a gap, never guessed). Instructions: load once per site.
 

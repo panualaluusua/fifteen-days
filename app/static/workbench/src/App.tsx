@@ -77,7 +77,26 @@ export function App() {
   };
 
   async function loadSample(pageId: string, projectKey: string) {
-    await run('Opening the sample letter', 'openCase', { pageId, recordProjects: projectKey });
+    // The sample letter is dated in the past; start its 15-day clock today so a new user does not open a case that is
+    // already "late". The date stays editable in the case header.
+    setBusy('Opening the sample letter');
+    setError(null);
+    setNotice(null);
+    try {
+      let r = await call<Res>('openCase', { pageId, recordProjects: projectKey });
+      if (r.ok && !r.case.receivedOn) {
+        const d = new Date();
+        const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const s = await call<Res>('setReceived', { caseId: r.case.id, receivedOn: today });
+        if (s.ok) r = s;
+      }
+      if (r.ok) setCase(r.case);
+      else return setError(r.error);
+    } catch (e) {
+      return setError(String(e));
+    } finally {
+      setBusy(null);
+    }
     setNotice(
       `Sample data loaded. Quality records are searched in ${projectKey}. Confluence search can take a minute to index ` +
         'the new pages: if Gather evidence finds no procedures, wait a moment and gather again.',

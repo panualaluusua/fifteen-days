@@ -48,3 +48,17 @@ Deadline: **Tue 22 Dec 2026 22:00 Helsinki** (Devpost). Judging 5 Jan – 3 Feb 
 
 - Delete duplicates QE-15..QE-21 on the old developer site (permanent; needs Panu's OK).
 - Backlog items found while filming: see `specs/backlog.md` "Added 2 Dec 2026".
+
+## Install-link test, 2 Dec 2026 (production 2.0.0 on panualaluusua.atlassian.net, Free plan)
+
+- Install via the sharing link works. **Jira is not pre-selected** on the install screen (optional product); added
+  to the judges' instructions in `submission-checklist.md`.
+- "Set up sample data" (personal space + project KAN): 10 SOP pages / 17 versions, 14 Jira records, letter page;
+  done in ~60 s. Gather evidence (after ~45 s indexing wait) and Build draft work, evidence shows SOP versions in
+  force on 2026-05-11 and KAN records before/after the finding. Approve/Create tasks not re-tested here (tested on
+  the demo site 1 Dec).
+- **Finding:** right after loading, the case shows "5 business days late" (letter date 2026-11-02, Received on
+  empty). Fix: sample setup sets Received on = today, or the judges' instructions say "set Received on to today".
+- Rovo eval on the production install not possible: the Free site has no Rovo. Rows 1–8 passed on development
+  3.5.0 (same code as production 2.0.0) on the demo site.
+- Jira status names appear in the site language (e.g. "Tekemättä" on a Finnish site); fine for judges.
