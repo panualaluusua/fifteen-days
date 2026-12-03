@@ -91,7 +91,7 @@ New cut `video/out/fifteen-days-demo.mp4` (3:58, was 4:21), built with `node edi
 - 2.6 ends on the first MCP answer (the next prompt was Claude Code's own suggestion); 2.5b Jira task has a caption;
   2.7 captions at the top, second caption explains the review list; idle time trimmed; architecture end hold longer;
   calendar strip smaller on a white patch. Gallery PNGs in `docs/gallery/devpost/` regenerated from the new cut.
-- Code (development 3.7.x, NOT yet in production): "Approved by you" labels, dev-only case reset (refused outside
+- Code (production 2.3.0, deployed by Panu 3 Dec; letter list checked on panualaluusua): "Approved by you" labels, dev-only case reset (refused outside
   development), open-record notes use the status category (site language independent), published responses are
-  not listed as letters. Production deploy: Panu runs `npx forge deploy -e production` in `app/` (Claude is blocked).
+  not listed as letters.
 - Re-upload to YouTube is Panu's call; the Devpost video link changes if a new video is uploaded.
