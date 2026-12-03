@@ -1,9 +1,9 @@
-// Scene 2.5 – approve two commitments of observation 2, create Jira tasks, open one in Jira.
+﻿// Scene 2.5 – approve two commitments of observation 2, create Jira tasks, open one in Jira.
 import fs from "node:fs";
-import { open, record, overlay, polish, clickL, marker, sidebarCollapsed, WORKBENCH, wb, scrollTo, waitIdle, sleep, lib } from "./site.mjs";
+import { open, record, overlay, polish, clickL, marker, sidebarCollapsed, WORKBENCH, waitWb, wb, scrollTo, waitIdle, sleep, lib } from "./site.mjs";
 
 const { browser, page } = await open();
-await page.goto(WORKBENCH); await page.waitForTimeout(7000);
+await page.goto(WORKBENCH); await waitWb(page); await page.waitForTimeout(1500);
 await sidebarCollapsed(page); await polish(page); await overlay(page);
 const f = wb(page);
 await f.getByRole("button", { name: "320-27-18", exact: true }).click();

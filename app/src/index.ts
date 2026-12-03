@@ -5,8 +5,8 @@ import { appendAudit, kvsRevisionCache } from './audit/log';
 import { forgeReader } from './confluence/forgeReader';
 import { forgePlatform } from './platform/forgePlatform';
 import {
-  approve, approveCommitmentIds, createCommitmentTasks, draftResponse, gatherEvidence, openCase, publishResponse, setReceived,
-  updateCommitment, updateSection, type Outcome,
+  approve, approveCommitmentIds, createCommitmentTasks, draftResponse, gatherEvidence, openCase, publishResponse, resetCase,
+  setReceived, updateCommitment, updateSection, type Outcome,
 } from './service/caseService';
 import { draftView, evidenceView, letterView } from './service/views';
 import { runSampleStep, samplePlan, sampleTargets } from './service/sampleService';
@@ -127,13 +127,13 @@ export async function createCommitmentsAction(payload: ActionPayload, context: A
 // ---- Workbench resolver ---------------------------------------------------------------------------------------
 
 const resolver = new Resolver();
-type Req = { payload: Record<string, any>; context: { accountId?: string } };
+type Req = { payload: Record<string, any>; context: { accountId?: string; environmentType?: string } };
 const actor = (req: Req) => req.context?.accountId ?? null;
 const out = <T>(r: Outcome<T>) => (r.ok ? { ok: true, case: r.value } : { ok: false, error: r.error });
 
 resolver.define('listCases', async () => forgePlatform().store.list());
 resolver.define('findLetters', async () => {
-  const cql = 'type=page AND (title ~ "warning letter" OR title ~ "483" OR text ~ "\\"WARNING LETTER\\"" OR text ~ "\\"OBSERVATION 1\\"") ORDER BY lastmodified DESC';
+  const cql = 'type=page AND (title ~ "warning letter" OR title ~ "483" OR text ~ "\\"WARNING LETTER\\"" OR text ~ "\\"OBSERVATION 1\\"") AND NOT title ~ "\\"Response to\\"" ORDER BY lastmodified DESC';
   const res = await forgeReader.searchPages(cql);
   return (res.body?.results ?? []).map((h) => ({ id: h.content?.id, title: h.content?.title })).filter((x) => x.id);
 });
@@ -181,6 +181,13 @@ resolver.define('createCommitments', async (req: Req) => {
   const requested = req.payload.projectKey ? String(req.payload.projectKey) : null;
   const r = await createCommitmentTasks(forgePlatform(), String(req.payload.caseId), requested, actor(req));
   return r.ok ? { ok: true, case: r.value.case, report: r.value.report } : { ok: false, error: r.error };
+});
+// Demo re-takes only: never available to customers or judges (production/staging installs refuse it).
+resolver.define('devResetCase', async (req: Req) => {
+  if (req.context?.environmentType !== 'DEVELOPMENT') return { ok: false, error: 'Reset is only available in the development environment.' };
+  const r = await resetCase(forgePlatform(), String(req.payload.caseId), actor(req));
+  logDecision('dev-reset-case', { caseId: req.payload.caseId, ok: r.ok });
+  return out(r);
 });
 resolver.define('publishResponse', async (req: Req) => {
   const r = await publishResponse(forgePlatform(), String(req.payload.caseId), actor(req));

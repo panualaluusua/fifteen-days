@@ -34,6 +34,8 @@ export interface CaseStore {
   get(id: string): Promise<ResponseCase | undefined>;
   put(c: ResponseCase): Promise<void>;
   list(): Promise<Array<{ id: string; title: string; createdAt: string; reference: string | null }>>;
+  /** Development only: forget a case (see resetCase). */
+  remove?(id: string): Promise<void>;
 }
 
 /** Writes the approved response page as the user. Optional: scripts and tests may leave it out. */
@@ -420,4 +422,19 @@ export async function publishResponse(p: Platform, caseId: string, who: string |
     await p.store.put(c);
     return c;
   });
+}
+
+/**
+ * Development only (demo re-takes): starts a case over from the letter page, keeping the receipt date and record
+ * projects. Jira tasks already created stay in Jira; they are labelled and never count as evidence. The resolver
+ * refuses this outside the development environment.
+ */
+export async function resetCase(p: Platform, caseId: string, who: string | null): Promise<Outcome<ResponseCase>> {
+  if (!p.store.remove) return fail('Reset is not available here.');
+  const old = await p.store.get(caseId);
+  if (!old) return fail(`No case for page ${caseId}.`);
+  await p.store.remove(caseId);
+  const r = await openCase(p, caseId, who, { rulePack: old.rulePack, recordProjects: old.recordProjects });
+  if (!r.ok || !old.receivedOn) return r;
+  return setReceived(p, caseId, old.receivedOn, who);
 }

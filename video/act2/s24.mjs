@@ -1,6 +1,6 @@
-// Scene 2.4 – rebuild the draft, show [GAP]s, approval refused, Maya writes the gaps, approval recorded.
+﻿// Scene 2.4 – rebuild the draft, show [GAP]s, approval refused, Maya writes the gaps, approval recorded.
 import fs from "node:fs";
-import { open, record, overlay, polish, clickL, marker, sidebarCollapsed, WORKBENCH, wb, scrollTo, wheel, waitIdle, sleep, lib } from "./site.mjs";
+import { open, record, overlay, polish, clickL, marker, sidebarCollapsed, WORKBENCH, waitWb, wb, scrollTo, wheel, waitIdle, sleep, lib } from "./site.mjs";
 
 const GAPS = [
   ["State the root cause", "QC analysts invalidated OOS results without a documented lab root cause; SOP-031 v1.0 did not extend investigations to manufacturing."],
@@ -8,7 +8,7 @@ const GAPS = [
   ["Define how and when effectiveness", "Monthly review of all OOS investigations for 12 months: every invalidation must cite a documented lab root cause."],
 ];
 const { browser, page } = await open();
-await page.goto(WORKBENCH); await page.waitForTimeout(7000);
+await page.goto(WORKBENCH); await waitWb(page); await page.waitForTimeout(1500);
 await sidebarCollapsed(page); await polish(page); await overlay(page);
 let f = wb(page);
 await f.getByRole("button", { name: "320-27-18", exact: true }).click();

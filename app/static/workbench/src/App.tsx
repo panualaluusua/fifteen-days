@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
-import { invoke, router } from '@forge/bridge';
+import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { invoke, router, view } from '@forge/bridge';
 import type { ResponseCase } from '../../../src/core/case';
 import type { Commitment, DraftSection } from '../../../src/core/draft';
 import type { EvidenceMap } from '../../../src/core/evidence';
@@ -35,7 +35,15 @@ function Link({ href, children }: { href: string; children: React.ReactNode }) {
   );
 }
 
+/** Who is looking: approvals by the viewer read "you" instead of an account id. */
+const Viewer = createContext<{ me: string | null; dev: boolean }>({ me: null, dev: false });
+function personLabel(id: string | null, me: string | null): string {
+  if (!id) return 'unknown';
+  return id === me ? 'you' : `a colleague (${id.slice(0, 8)}…)`;
+}
+
 export function App() {
+  const [viewer, setViewer] = useState<{ me: string | null; dev: boolean }>({ me: null, dev: false });
   const [cases, setCases] = useState<Listed[]>([]);
   const [letters, setLetters] = useState<{ id: string; title: string }[]>([]);
   const [pageInput, setPageInput] = useState('');
@@ -45,6 +53,8 @@ export function App() {
   const [notice, setNotice] = useState<string | null>(null);
 
   useEffect(() => {
+    view.getContext().then((x: { accountId?: string; environmentType?: string }) =>
+      setViewer({ me: x.accountId ?? null, dev: x.environmentType === 'DEVELOPMENT' })).catch(() => undefined);
     call<Listed[]>('listCases').then(setCases).catch(() => undefined);
     call<{ id: string; title: string }[]>('findLetters').then(setLetters).catch(() => undefined);
   }, []);
@@ -103,6 +113,7 @@ export function App() {
   }
 
   return (
+    <Viewer.Provider value={viewer}>
     <div className="wb">
       <header className="wb-head">
         <div>
@@ -151,6 +162,7 @@ export function App() {
 
       {c && <CaseView c={c} busy={!!busy} run={run} onClose={() => setCase(null)} onRefresh={() => openPage(c.id, true)} />}
     </div>
+    </Viewer.Provider>
   );
 }
 
@@ -211,6 +223,7 @@ function CaseView({ c, busy, run, onClose, onRefresh }: {
   useEffect(() => setReceived(c.receivedOn ?? ''), [c.id, c.receivedOn]);
   const blockers = publishBlockers(c);
   const approvedCount = c.draft?.commitments.filter((k) => k.status === 'approved' && !k.jiraKey).length ?? 0;
+  const { me, dev } = useContext(Viewer);
 
   return (
     <>
@@ -361,10 +374,18 @@ function CaseView({ c, busy, run, onClose, onRefresh }: {
             <thead><tr><th>When</th><th>Who</th><th>Event</th><th>Detail</th></tr></thead>
             <tbody>
               {[...c.audit].reverse().map((a, i) => (
-                <tr key={i}><td>{a.at.replace('T', ' ').slice(0, 19)}</td><td>{a.who ?? '–'}</td><td>{a.event}</td><td className="mono">{JSON.stringify(a.detail)}</td></tr>
+                <tr key={i}><td>{a.at.replace('T', ' ').slice(0, 19)}</td><td>{personLabel(a.who, me)}</td><td>{a.event}</td><td className="mono">{JSON.stringify(a.detail)}</td></tr>
               ))}
             </tbody>
           </table>
+          {dev && (
+            <p className="small">
+              <button disabled={busy} onClick={() => run('Resetting the case (development only)', 'devResetCase', { caseId: c.id })}>
+                Reset this case (development only)
+              </button>{' '}
+              <span className="muted">Starts the case over for a re-take; Jira tasks already created stay in Jira.</span>
+            </p>
+          )}
         </details>
       </section>
     </>
@@ -430,12 +451,13 @@ function SectionEditor({ c, part, s, busy, run }: { c: ResponseCase; part: strin
 
 function ApproveBar({ c, part, busy, run }: { c: ResponseCase; part: string; busy: boolean; run: (l: string, f: string, p: Record<string, unknown>) => void }) {
   const a = c.approvals[part];
+  const { me } = useContext(Viewer);
   const sections = part === 'doc' ? c.draft?.documentSections ?? [] : c.draft?.observations.find((o) => String(o.number) === part)?.sections ?? [];
   const gaps = sections.filter((s) => s.text.includes(GAP)).length;
   return (
     <div className="approve row spread">
       {a ? (
-        <span className="ok">✓ Approved by {a.who ?? 'unknown'} at {a.at.replace('T', ' ').slice(0, 16)} · {a.sources.length} source version(s) recorded</span>
+        <span className="ok">✓ Approved by {personLabel(a.who, me)} at {a.at.replace('T', ' ').slice(0, 16)} · {a.sources.length} source version(s) recorded</span>
       ) : (
         <span className={gaps ? 'warn' : 'muted'}>{gaps ? `${gaps} section(s) still contain [GAP] markers. Write that text yourself before approving.` : 'Ready for your approval.'}</span>
       )}

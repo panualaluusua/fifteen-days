@@ -1,9 +1,9 @@
-// Scene 2.3 – Workbench: open the case, gather evidence, read observation 1's evidence.
+﻿// Scene 2.3 – Workbench: open the case, gather evidence, read observation 1's evidence.
 import fs from "node:fs";
-import { open, record, overlay, polish, clickL, marker, sidebarCollapsed, WORKBENCH, wb, scrollTo, wheel, waitIdle, sleep, lib } from "./site.mjs";
+import { open, record, overlay, polish, clickL, marker, sidebarCollapsed, WORKBENCH, waitWb, wb, scrollTo, wheel, waitIdle, sleep, lib } from "./site.mjs";
 
 const { browser, page } = await open();
-await page.goto(WORKBENCH); await page.waitForTimeout(7000);
+await page.goto(WORKBENCH); await waitWb(page); await page.waitForTimeout(1500);
 await sidebarCollapsed(page); await polish(page); await overlay(page);
 let f = wb(page);
 const m = marker();

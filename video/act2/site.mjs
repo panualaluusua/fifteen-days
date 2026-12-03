@@ -142,3 +142,6 @@ export async function waitIdle(frame, timeout = 120000) {
     if (!busy) return; await new Promise((r) => setTimeout(r, 300));
   }
 }
+
+// Waits until the Workbench iframe exists (the app loads slower on some runs).
+export async function waitWb(page, ms = 45000) { const t0 = Date.now(); while (Date.now() - t0 < ms) { const f = wb(page); if (f && (await f.locator('h1').count().catch(() => 0))) return f; await page.waitForTimeout(500); } throw new Error('Workbench frame did not load'); }

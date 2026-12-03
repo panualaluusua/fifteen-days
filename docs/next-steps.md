@@ -82,3 +82,16 @@ before re-filming; the page can be deleted with Panu's OK.
 **Production 2.2.0** deployed by Panu 2 Dec 20:57 and tested on panualaluusua.atlassian.net: Jira project field
 defaults to KAN, all parts approved, tasks KAN-15/16 created in KAN and not listed as evidence on re-gather, response
 published as page 1114122 under the letter.
+
+## Demo video fixes, 3 Dec 2026 (external video review)
+
+New cut `video/out/fifteen-days-demo.mp4` (3:58, was 4:21), built with `node edit/build.mjs`:
+- 2.3–2.5 re-taken from a clean case (development-only "Reset this case" in the Workbench audit section; new tasks
+  QE-21/22); evidence no longer lists the app's own tasks; approvals read "Approved by you".
+- 2.6 ends on the first MCP answer (the next prompt was Claude Code's own suggestion); 2.5b Jira task has a caption;
+  2.7 captions at the top, second caption explains the review list; idle time trimmed; architecture end hold longer;
+  calendar strip smaller on a white patch. Gallery PNGs in `docs/gallery/devpost/` regenerated from the new cut.
+- Code (development 3.7.x, NOT yet in production): "Approved by you" labels, dev-only case reset (refused outside
+  development), open-record notes use the status category (site language independent), published responses are
+  not listed as letters. Production deploy: Panu runs `npx forge deploy -e production` in `app/` (Claude is blocked).
+- Re-upload to YouTube is Panu's call; the Devpost video link changes if a new video is uploaded.

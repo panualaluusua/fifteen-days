@@ -61,4 +61,7 @@ export async function invoke(name: string, p: Record<string, any> = {}): Promise
 }
 
 export const router = { open: async (url: string) => void window.open(url, '_blank') };
-export const view = { theme: { enable: async () => undefined } };
+export const view = {
+  theme: { enable: async () => undefined },
+  getContext: async () => ({ accountId: me, environmentType: 'DEVELOPMENT' }),
+};

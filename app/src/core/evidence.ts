@@ -174,7 +174,8 @@ export function buildEvidenceMap(input: BuildInput): EvidenceMap {
   for (const { rec, score, matched, strength } of scored) {
     const timing: Timing = !rec.eventDate ? 'unknown' : rec.eventDate < findingDate ? 'before-finding' : 'after-finding';
     const notes: string[] = [];
-    if (rec.statusCategory !== 'done') notes.push(`Still open (${rec.statusName}).`);
+    // Status category, not the status name: names come back in the site's language and differ per workflow.
+    if (rec.statusCategory !== 'done') notes.push(`Still open (${rec.statusCategory === 'new' ? 'To Do' : 'In Progress'}).`);
     if (timing === 'after-finding') notes.push('Created after the finding date (counts as a correction, not as prior evidence).');
     items.push({
       kind: 'issue', id: rec.key, title: rec.summary, url: rec.url, labels: rec.labels, date: rec.eventDate, timing,

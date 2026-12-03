@@ -1,6 +1,6 @@
 ﻿import { describe, expect, it } from 'vitest';
 import type { ResponseCase } from '../core/case';
-import { createCommitmentTasks, gatherEvidence, issueSearchJql, openCase, publishResponse, recordProjects, sopSearchCql, type Platform } from './caseService';
+import { createCommitmentTasks, gatherEvidence, issueSearchJql, openCase, publishResponse, recordProjects, resetCase, sopSearchCql, type Platform } from './caseService';
 
 describe('issueSearchJql', () => {
   it('limits the search to the quality record projects', () => {
@@ -156,5 +156,30 @@ describe('review fixes (2 Dec 2026)', () => {
     const again = await publishResponse(p, '7', 'a');
     expect(again.ok && again.value.published?.version).toBe(2);
     expect(pages).toHaveLength(1);
+  });
+});
+describe('resetCase (development re-takes)', () => {
+  it('starts the case over and keeps receipt date and record projects', async () => {
+    const mem = new Map<string, ResponseCase>();
+    const letterText = '<p>WARNING LETTER</p><p>Reference number: 320-27-18</p><p>November 2, 2026</p><p>1. Your firm failed to investigate (21 CFR 211.192).</p>';
+    const p: Platform = {
+      confluence: {
+        searchPages: async () => ({ status: 200, body: { results: [] } }),
+        listVersions: async () => ({ status: 200, body: { results: [] } }),
+        getPage: async () => ({ status: 200, body: { id: '7', title: 'Letter', version: { number: 1 }, body: { storage: { value: letterText } }, _links: { base: 'https://x.atlassian.net/wiki' } } }),
+      } as unknown as Platform['confluence'],
+      jira: {} as Platform['jira'],
+      store: { get: async (id) => mem.get(id), put: async (c) => void mem.set(c.id, c), list: async () => [], remove: async (id) => void mem.delete(id) },
+      cache: { get: async () => undefined, set: async () => undefined },
+      now: () => new Date('2026-12-03T10:00:00Z'),
+    };
+    await openCase(p, '7', 'a', { recordProjects: 'QE' });
+    const c = mem.get('7')!;
+    c.receivedOn = '2026-12-01';
+    c.draft = { responseDue: null, documentSections: [], observations: [], commitments: [{ id: '1.1', observationNumber: 1, text: 'x', source: 'requested-action', dueDate: '2027-01-01', status: 'created', jiraKey: 'QE-15' }] };
+    const r = await resetCase(p, '7', 'a');
+    expect(r.ok && r.value.draft).toBeNull();
+    expect(r.ok && r.value.recordProjects).toEqual(['QE']);
+    expect(r.ok && r.value.receivedOn).toBe('2026-12-01');
   });
 });

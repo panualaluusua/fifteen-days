@@ -58,6 +58,11 @@ export const kvsCaseStore: CaseStore = {
   async list() {
     return (await kvs.get<IndexEntry[]>(INDEX_KEY)) ?? [];
   },
+  async remove(id) {
+    await kvs.delete(`case:${id}`);
+    const index = (await kvs.get<IndexEntry[]>(INDEX_KEY)) ?? [];
+    await kvs.set(INDEX_KEY, index.filter((e) => e.id !== id));
+  },
 };
 
 const JSON_HEADERS = { Accept: 'application/json', 'Content-Type': 'application/json' };
